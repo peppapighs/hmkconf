@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { InfoIcon } from "@lucide/svelte"
+  import InfoIcon from "@lucide/svelte/icons/info"
   import CommitSlider from "$lib/components/commit-slider.svelte"
   import { tickRateQueryContext } from "$lib/configurator/queries/tick-rate-query.svelte"
   import { DEFAULT_TICK_RATE } from "$lib/libhmk/advanced-keys"

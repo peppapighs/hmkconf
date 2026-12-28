@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { GripVerticalIcon } from "@lucide/svelte"
+  import GripVerticalIcon from "@lucide/svelte/icons/grip-vertical"
   import {
     DKS_ACTION_SIZE,
     getDKSIntervalLeft,

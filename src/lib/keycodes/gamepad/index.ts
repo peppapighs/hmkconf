@@ -13,17 +13,15 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  ArrowDownIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowUpIcon,
-  CrossIcon,
-  Gamepad2Icon,
-  MenuIcon,
-  StepBackIcon,
-  StepForwardIcon,
-} from "@lucide/svelte"
+import ArrowDownIcon from "@lucide/svelte/icons/arrow-down"
+import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left"
+import ArrowRightIcon from "@lucide/svelte/icons/arrow-right"
+import ArrowUpIcon from "@lucide/svelte/icons/arrow-up"
+import CrossIcon from "@lucide/svelte/icons/cross"
+import Gamepad2Icon from "@lucide/svelte/icons/gamepad-2"
+import MenuIcon from "@lucide/svelte/icons/menu"
+import StepBackIcon from "@lucide/svelte/icons/step-back"
+import StepForwardIcon from "@lucide/svelte/icons/step-forward"
 import { HMK_GamepadButton } from "$lib/libhmk/gamepad"
 import { Keycode } from "$lib/libhmk/keycodes"
 import type { KeycodeMetadata } from ".."

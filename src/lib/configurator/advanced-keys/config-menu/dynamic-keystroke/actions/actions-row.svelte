@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { PlusIcon } from "@lucide/svelte"
+  import PlusIcon from "@lucide/svelte/icons/plus"
   import {
     DKS_ACTION_SIZE,
     getDKSIntervalLeft,

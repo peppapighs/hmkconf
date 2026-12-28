@@ -13,24 +13,22 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  AlarmClockIcon,
-  ArrowBigLeftIcon,
-  ArrowBigRightIcon,
-  BookmarkIcon,
-  CalculatorIcon,
-  EarthIcon,
-  FolderClosedIcon,
-  Grid3x3Icon,
-  LayoutDashboardIcon,
-  MailIcon,
-  MoonIcon,
-  PowerIcon,
-  RefreshCwIcon,
-  SearchIcon,
-  SunDimIcon,
-  SunIcon,
-} from "@lucide/svelte"
+import AlarmClockIcon from "@lucide/svelte/icons/alarm-clock"
+import ArrowBigLeftIcon from "@lucide/svelte/icons/arrow-big-left"
+import ArrowBigRightIcon from "@lucide/svelte/icons/arrow-big-right"
+import BookmarkIcon from "@lucide/svelte/icons/bookmark"
+import CalculatorIcon from "@lucide/svelte/icons/calculator"
+import EarthIcon from "@lucide/svelte/icons/earth"
+import FolderClosedIcon from "@lucide/svelte/icons/folder-closed"
+import Grid3x3Icon from "@lucide/svelte/icons/grid-3x3"
+import LayoutDashboardIcon from "@lucide/svelte/icons/layout-dashboard"
+import MailIcon from "@lucide/svelte/icons/mail"
+import MoonIcon from "@lucide/svelte/icons/moon"
+import PowerIcon from "@lucide/svelte/icons/power"
+import RefreshCwIcon from "@lucide/svelte/icons/refresh-cw"
+import SearchIcon from "@lucide/svelte/icons/search"
+import SunIcon from "@lucide/svelte/icons/sun"
+import SunDimIcon from "@lucide/svelte/icons/sun-dim"
 import { Keycode, MO } from "$lib/libhmk/keycodes"
 import type { KeycodeMetadata } from "."
 

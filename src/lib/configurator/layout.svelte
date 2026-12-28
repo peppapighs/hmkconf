@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { MonitorIcon } from "@lucide/svelte"
+  import MonitorIcon from "@lucide/svelte/icons/monitor"
   import GithubLink from "$lib/components/github-link.svelte"
   import ThemeSwitcher from "$lib/components/theme-switcher.svelte"
   import * as Sidebar from "$lib/components/ui/sidebar"

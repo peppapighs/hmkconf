@@ -14,12 +14,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import {
-    CableIcon,
-    ChevronsUpDownIcon,
-    KeyboardIcon,
-    LogOutIcon,
-  } from "@lucide/svelte"
+  import CableIcon from "@lucide/svelte/icons/cable"
+  import ChevronsUpDownIcon from "@lucide/svelte/icons/chevrons-up-down"
+  import KeyboardIcon from "@lucide/svelte/icons/keyboard"
+  import LogOutIcon from "@lucide/svelte/icons/log-out"
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu"
   import * as Sidebar from "$lib/components/ui/sidebar"
   import { displayUInt16 } from "$lib/integer"

@@ -14,7 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { SquarePenIcon, TrashIcon } from "@lucide/svelte"
+  import SquarePenIcon from "@lucide/svelte/icons/square-pen"
+  import TrashIcon from "@lucide/svelte/icons/trash"
   import * as KeycodeButton from "$lib/components/keycode-button"
   import { Button } from "$lib/components/ui/button"
   import { HMK_AKType, type HMK_AdvancedKey } from "$lib/libhmk/advanced-keys"

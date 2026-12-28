@@ -13,16 +13,14 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  MusicIcon,
-  PlayIcon,
-  SkipBackIcon,
-  SkipForwardIcon,
-  SquareIcon,
-  Volume1Icon,
-  Volume2Icon,
-  VolumeOffIcon,
-} from "@lucide/svelte"
+import MusicIcon from "@lucide/svelte/icons/eighth-notes"
+import PlayIcon from "@lucide/svelte/icons/play"
+import SkipBackIcon from "@lucide/svelte/icons/skip-back"
+import SkipForwardIcon from "@lucide/svelte/icons/skip-forward"
+import SquareIcon from "@lucide/svelte/icons/square"
+import Volume1Icon from "@lucide/svelte/icons/volume-1"
+import Volume2Icon from "@lucide/svelte/icons/volume-2"
+import VolumeOffIcon from "@lucide/svelte/icons/volume-off"
 import { Keycode } from "$lib/libhmk/keycodes"
 import type { KeycodeMetadata } from "."
 

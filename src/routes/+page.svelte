@@ -14,7 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { CableIcon, ShapesIcon } from "@lucide/svelte"
+  import CableIcon from "@lucide/svelte/icons/cable"
+  import ShapesIcon from "@lucide/svelte/icons/shapes"
   import screenshotDark from "$lib/assets/screenshot-dark.png"
   import screenshot from "$lib/assets/screenshot.png"
   import Footer from "$lib/components/footer.svelte"

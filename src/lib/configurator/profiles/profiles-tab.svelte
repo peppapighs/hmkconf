@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { EllipsisVerticalIcon } from "@lucide/svelte"
+  import EllipsisVerticalIcon from "@lucide/svelte/icons/ellipsis-vertical"
   import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
   import { Badge } from "$lib/components/ui/badge"
   import { Button } from "$lib/components/ui/button"

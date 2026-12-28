@@ -13,18 +13,16 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  ArrowDownFromLineIcon,
-  ArrowDownToLineIcon,
-  ArrowUpFromLineIcon,
-  ArrowUpToLineIcon,
-  FileQuestionMarkIcon,
-  LayersIcon,
-  LayoutTemplateIcon,
-  MoveHorizontalIcon,
-  ToggleLeftIcon,
-  WorkflowIcon,
-} from "@lucide/svelte"
+import ArrowDownFromLineIcon from "@lucide/svelte/icons/arrow-down-from-line"
+import ArrowDownToLineIcon from "@lucide/svelte/icons/arrow-down-to-line"
+import ArrowUpFromLineIcon from "@lucide/svelte/icons/arrow-up-from-line"
+import ArrowUpToLineIcon from "@lucide/svelte/icons/arrow-up-to-line"
+import FileQuestionMarkIcon from "@lucide/svelte/icons/file-question-mark"
+import LayersIcon from "@lucide/svelte/icons/layers"
+import LayoutTemplateIcon from "@lucide/svelte/icons/layout-template"
+import MoveHorizontalIcon from "@lucide/svelte/icons/move-horizontal"
+import ToggleLeftIcon from "@lucide/svelte/icons/toggle-left"
+import WorkflowIcon from "@lucide/svelte/icons/workflow"
 import { displayUInt8 } from "$lib/integer"
 import type { KeyboardMetadata } from "$lib/keyboard/metadata"
 import type { Feature } from "$lib/libhmk"

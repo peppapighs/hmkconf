@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { XIcon } from "@lucide/svelte"
+  import XIcon from "@lucide/svelte/icons/x"
   import { keyboardContext } from "$lib/keyboard"
   import {
     getCategorizedKeycodes,

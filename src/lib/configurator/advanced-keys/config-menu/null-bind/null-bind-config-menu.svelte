@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { InfoIcon } from "@lucide/svelte"
+  import InfoIcon from "@lucide/svelte/icons/info"
   import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
   import Switch from "$lib/components/switch.svelte"
   import { Label } from "$lib/components/ui/label"

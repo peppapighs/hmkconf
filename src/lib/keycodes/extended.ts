@@ -13,13 +13,11 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  ArrowDownIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowUpIcon,
-  ChevronsDownIcon,
-} from "@lucide/svelte"
+import ArrowDownIcon from "@lucide/svelte/icons/arrow-down"
+import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left"
+import ArrowRightIcon from "@lucide/svelte/icons/arrow-right"
+import ArrowUpIcon from "@lucide/svelte/icons/arrow-up"
+import ChevronsDownIcon from "@lucide/svelte/icons/chevrons-down"
 import { Keycode } from "$lib/libhmk/keycodes"
 import type { KeycodeMetadata } from "."
 

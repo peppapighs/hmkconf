@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { InfoIcon } from "@lucide/svelte"
+  import InfoIcon from "@lucide/svelte/icons/info"
   import DistanceSlider from "$lib/components/distance-slider.svelte"
   import { actuationQueryContext } from "$lib/configurator/queries/actuation-query.svelte"
   import { distanceToUnit } from "$lib/distance"

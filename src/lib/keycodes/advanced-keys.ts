@@ -13,14 +13,12 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  ArrowBigLeftDashIcon,
-  ArrowBigRightDashIcon,
-  LayersIcon,
-  LayoutTemplateIcon,
-  ToggleLeftIcon,
-  WorkflowIcon,
-} from "@lucide/svelte"
+import ArrowBigLeftDashIcon from "@lucide/svelte/icons/arrow-big-left-dash"
+import ArrowBigRightDashIcon from "@lucide/svelte/icons/arrow-big-right-dash"
+import LayersIcon from "@lucide/svelte/icons/layers"
+import LayoutTemplateIcon from "@lucide/svelte/icons/layout-template"
+import ToggleLeftIcon from "@lucide/svelte/icons/toggle-left"
+import WorkflowIcon from "@lucide/svelte/icons/workflow"
 import { Keycode } from "$lib/libhmk/keycodes"
 import type { KeycodeMetadata } from "."
 

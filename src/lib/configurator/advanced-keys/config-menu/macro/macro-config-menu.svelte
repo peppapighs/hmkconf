@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { PlusIcon } from "@lucide/svelte"
+  import PlusIcon from "@lucide/svelte/icons/plus"
   import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
   import { Button } from "$lib/components/ui/button"
   import * as Empty from "$lib/components/ui/empty"

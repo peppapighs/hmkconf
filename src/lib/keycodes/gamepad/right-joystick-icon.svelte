@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { JoystickIcon } from "@lucide/svelte"
+  import JoystickIcon from "@lucide/svelte/icons/joystick"
 </script>
 
 <span class="flex items-center">

@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { TrashIcon } from "@lucide/svelte"
+  import TrashIcon from "@lucide/svelte/icons/trash"
   import { KeycodeButton } from "$lib/components/keycode-button"
   import { Button } from "$lib/components/ui/button"
   import { Input } from "$lib/components/ui/input"
