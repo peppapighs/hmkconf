@@ -26,8 +26,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { Snippet } from "svelte"
   import type { HTMLAttributes } from "svelte/elements"
-  import { keymapQueryContext } from "../queries/keymap-query.svelte"
-  import { macrosQueryContext } from "../queries/macros-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import AdvancedKeysDeleteDialog from "./advanced-keys-delete-dialog.svelte"
   import { advancedKeysStateContext } from "./context.svelte"
   import {
@@ -48,8 +47,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   const advancedKeysState = advancedKeysStateContext.get()
 
-  const { current: keymap } = $derived(keymapQueryContext.get().keymap)
-  const { current: macros } = $derived(macrosQueryContext.get().macros)
+  const keyboardData = keyboardDataContext.get()
+  const { current: keymap } = $derived(keyboardData.keymap)
+  const { current: macros } = $derived(keyboardData.macros)
 
   const { layer, key, action } = $derived(advancedKey)
   const { icon: Icon } = $derived(getAdvancedKeyMetadata(action.type))

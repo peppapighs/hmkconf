@@ -21,7 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     type HMK_AdvancedKey,
   } from "#lib/libhmk/advanced-keys.js"
   import type { ComponentProps } from "svelte"
-  import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { advancedKeysStateContext } from "./context.svelte"
   import { getAdvancedKeyMetadata } from "./metadata"
 
@@ -38,7 +38,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const advancedKeysState = advancedKeysStateContext.get()
   const { index: currentIndex } = $derived(advancedKeysState)
 
-  const advancedKeysQuery = advancedKeysQueryContext.get()
+  const keyboardData = keyboardDataContext.get()
 
   const { title } = $derived(getAdvancedKeyMetadata(advancedKey.action.type))
 </script>
@@ -63,7 +63,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           if (index === currentIndex) {
             advancedKeysState.setIndex(null)
           }
-          advancedKeysQuery.set({
+          keyboardData.advancedKeys.set({
             offset: index,
             data: [defaultAdvancedKey],
           })

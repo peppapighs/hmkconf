@@ -16,8 +16,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
   import KeycodeAccordion from "#lib/components/keycode-accordion.svelte"
-  import { keymapQueryContext } from "../queries/keymap-query.svelte"
   import { displayLayoutContext } from "../state/display-layout.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { remapStateContext } from "./context.svelte"
 
   const allKeys = $derived(
@@ -27,14 +27,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const remapState = remapStateContext.get()
   const { layer, key } = $derived(remapState)
 
-  const keymapQuery = keymapQueryContext.get()
+  const keyboardData = keyboardDataContext.get()
 </script>
 
 <FixedScrollArea class="p-4">
   <KeycodeAccordion
     onKeycodeSelected={(keycode) => {
       if (key === null) return
-      keymapQuery.set({ layer, offset: key, data: [keycode] })
+      keyboardData.keymap.set({ layer, offset: key, data: [keycode] })
       const index = allKeys.indexOf(key)
       remapState.key =
         index !== -1 && index + 1 < allKeys.length ? allKeys[index + 1] : null

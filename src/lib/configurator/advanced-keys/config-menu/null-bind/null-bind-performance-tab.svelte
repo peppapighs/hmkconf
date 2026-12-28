@@ -16,7 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import DistanceSlider from "#lib/components/distance-slider.svelte"
   import Switch from "#lib/components/switch.svelte"
-  import { actuationQueryContext } from "#lib/configurator/queries/actuation-query.svelte.js"
+  import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import { distanceToUnit, SWITCH_DISTANCE_UNIT } from "#lib/distance.js"
   import {
     DEFAULT_ACTUATION_POINT,
@@ -42,8 +42,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const { key } = $derived(configMenuState.advancedKey)
   const action = $derived(configMenuState.advancedKey.action as HMK_AKNullBind)
 
-  const actuationQuery = actuationQueryContext.get()
-  const { current: actuationMap } = $derived(actuationQuery.actuationMap)
+  const keyboardData = keyboardDataContext.get()
+  const { current: actuationMap } = $derived(keyboardData.actuationMap)
 
   const { disabled, currentActuation, rtEnabled } = $derived.by(() => {
     if (!actuationMap) {
@@ -61,7 +61,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const updateActuation = (f: (actuation: HMK_Actuation) => HMK_Actuation) =>
     !disabled &&
     setToIntervals(new Set([key, action.secondaryKey])).map(([offset, len]) =>
-      actuationQuery.set({
+      keyboardData.actuationMap.set({
         offset,
         data: Array(len).fill(f(currentActuation)),
       }),

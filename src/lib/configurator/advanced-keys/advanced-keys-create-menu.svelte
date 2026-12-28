@@ -23,8 +23,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { unitToStyle } from "#lib/ui.js"
   import { stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
-  import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
-  import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { advancedKeysStateContext } from "./context.svelte"
   import { createAdvancedKey, getAdvancedKeyMetadata } from "./metadata"
 
@@ -33,9 +32,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const { layer, create } = $derived(advancedKeysState)
   const { type, keyIndex, keys } = $derived(create!)
 
-  const advancedKeysQuery = advancedKeysQueryContext.get()
-  const { current: advancedKeys } = $derived(advancedKeysQuery.advancedKeys)
-  const { current: keymap } = $derived(keymapQueryContext.get().keymap)
+  const keyboardData = keyboardDataContext.get()
+  const { current: advancedKeys } = $derived(keyboardData.advancedKeys)
+  const { current: keymap } = $derived(keyboardData.keymap)
 
   const { title, description, numKeys } = $derived(getAdvancedKeyMetadata(type))
 </script>
@@ -59,7 +58,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             ({ action: { type } }) => type === HMK_AKType.NONE,
           )
           if (index !== -1) {
-            advancedKeysQuery.set({
+            keyboardData.advancedKeys.set({
               offset: index,
               data: [
                 createAdvancedKey(metadata, {

@@ -25,7 +25,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import type { HTMLAttributes } from "svelte/elements"
   import z from "zod"
   import { KeyboardConfig } from "../profile-file/keyboard-config.svelte"
-  import { profileQueryContext } from "../queries/profile-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
 
   const {
     class: className,
@@ -34,8 +34,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   const { name, numProfiles } = keyboardContext.get().metadata
 
-  const profileQuery = profileQueryContext.get()
-  const { current: currentProfile } = $derived(profileQuery.profile)
+  const keyboardData = keyboardDataContext.get()
+  const { currentProfile } = $derived(keyboardData)
   const keyboardConfig = new KeyboardConfig()
 
   let fileRef: HTMLInputElement | null = $state(null)
@@ -142,7 +142,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
                         {#if srcProfile !== profile}
                           <DropdownMenu.Item
                             onSelect={() =>
-                              profileQuery.duplicateProfile({
+                              keyboardData.duplicateProfile({
                                 profile,
                                 srcProfile,
                               })}
@@ -154,7 +154,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
                     </DropdownMenu.SubContent>
                   </DropdownMenu.Sub>
                   <DropdownMenu.Item
-                    onSelect={() => profileQuery.resetProfile({ profile })}
+                    onSelect={() => keyboardData.resetProfile({ profile })}
                   >
                     Restore Default
                   </DropdownMenu.Item>

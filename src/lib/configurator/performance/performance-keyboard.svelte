@@ -18,18 +18,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import * as KeycodeButton from "#lib/components/keycode-button/index.js"
   import { ToggleGroup } from "bits-ui"
   import { KeyboardEditorKeyboard } from "../keyboard-editor"
-  import { actuationQueryContext } from "../queries/actuation-query.svelte"
-  import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { performanceStateContext } from "./context.svelte"
   import PerformanceKeyButton from "./performance-key-button.svelte"
 
   const performanceState = performanceStateContext.get()
   const { keys, showKeymap } = $derived(performanceState)
 
-  const { current: keymap } = $derived(keymapQueryContext.get().keymap)
-  const { current: actuationMap } = $derived(
-    actuationQueryContext.get().actuationMap,
-  )
+  const keyboardData = keyboardDataContext.get()
+  const { current: keymap } = $derived(keyboardData.keymap)
+  const { current: actuationMap } = $derived(keyboardData.actuationMap)
 
   let isDragging = $state(false)
 </script>

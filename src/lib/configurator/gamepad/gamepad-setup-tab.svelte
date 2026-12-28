@@ -21,7 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { unitToStyle } from "#lib/ui.js"
   import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
-  import { gamepadQueryContext } from "../queries/gamepad-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { gamepadStateContext } from "./context.svelte"
   import { gamepadButtons } from "./metadata"
 
@@ -33,8 +33,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const gamepadState = gamepadStateContext.get()
   const { key } = $derived(gamepadState)
 
-  const gamepadQuery = gamepadQueryContext.get()
-  const { current: options } = $derived(gamepadQuery.gamepadOptions)
+  const keyboardData = keyboardDataContext.get()
+  const { current: options } = $derived(keyboardData.gamepadOptions)
 </script>
 
 <div class={cn("grid grid-cols-[minmax(0,1fr)_28rem]", className)} {...props}>
@@ -52,7 +52,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             keycode={gamepadButtonToKeycode(button)}
             onclick={() => {
               if (key === null) return
-              gamepadQuery.setButtons({ offset: key, data: [button] })
+              keyboardData.gamepadButtons.set({ offset: key, data: [button] })
               gamepadState.key = null
             }}
             showTooltip
@@ -67,7 +67,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         () => options?.keyboardEnabled ?? false,
         (v) =>
           options &&
-          gamepadQuery.setOptions({
+          keyboardData.gamepadOptions.set({
             data: { ...options, keyboardEnabled: v, gamepadOverride: false },
           })
       }
@@ -81,7 +81,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         () => options?.gamepadOverride ?? false,
         (v) =>
           options &&
-          gamepadQuery.setOptions({
+          keyboardData.gamepadOptions.set({
             data: { ...options, gamepadOverride: v },
           })
       }

@@ -18,17 +18,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { defaultAdvancedKey, HMK_AKType } from "#lib/libhmk/advanced-keys.js"
   import { Toggle } from "bits-ui"
   import { KeyboardEditorKeyboard } from "../keyboard-editor"
-  import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
-  import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { advancedKeysStateContext } from "./context.svelte"
   import { getAdvancedKeyMetadata } from "./metadata"
 
   const advancedKeysState = advancedKeysStateContext.get()
   const { layer, index, create } = $derived(advancedKeysState)
 
-  const advancedKeysQuery = advancedKeysQueryContext.get()
-  const { current: advancedKeys } = $derived(advancedKeysQuery.advancedKeys)
-  const { current: keymap } = $derived(keymapQueryContext.get().keymap)
+  const keyboardData = keyboardDataContext.get()
+  const { current: advancedKeys } = $derived(keyboardData.advancedKeys)
+  const { current: keymap } = $derived(keyboardData.keymap)
 
   const { disabled, advancedKeymap, indexMatrix } = $derived.by(() => {
     if (!advancedKeys || !keymap) {
@@ -86,7 +85,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           if (indexMatrix[layer][key] === index) {
             advancedKeysState.setIndex(null)
           }
-          advancedKeysQuery.set({
+          keyboardData.advancedKeys.set({
             offset: indexMatrix[layer][key],
             data: [defaultAdvancedKey],
           })

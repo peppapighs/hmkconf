@@ -20,6 +20,7 @@ import {
   type HMK_SendCommand,
 } from "#lib/libhmk/commands/index.js"
 import { isFeatureAvailable } from "#lib/libhmk/index.js"
+import { ConnectionClosedError } from "./errors"
 
 const COMMAND_TIMEOUT = 4000
 const PENDING_RESPONSE_TIMEOUT = 1000
@@ -74,13 +75,13 @@ export class Commander {
   async close() {
     this.#isClosed = true
     this.hidDevice.oninputreport = null
-    this.#pendingRequest?.reject(new Error("The connection was closed."))
+    this.#pendingRequest?.reject(new ConnectionClosedError())
     await this.#lastTask
   }
 
   #assertSession(sessionId: number) {
     if (this.#isClosed) {
-      throw new Error("The connection was closed.")
+      throw new ConnectionClosedError()
     }
     if (sessionId !== this.#sessionId) {
       throw new Error(

@@ -17,11 +17,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import * as KeyButton from "#lib/components/key-button/index.js"
   import { displayDistance } from "#lib/distance.js"
   import { KeyboardEditorKeyboard } from "../keyboard-editor"
-  import { analogInfoQueryContext } from "../queries/analog-info-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
 
-  const { current: analogInfo } = $derived(
-    analogInfoQueryContext.get().analogInfo,
-  )
+  const keyboardData = keyboardDataContext.get()
+  const { analogInfo } = $derived(keyboardData)
 </script>
 
 <KeyboardEditorKeyboard>

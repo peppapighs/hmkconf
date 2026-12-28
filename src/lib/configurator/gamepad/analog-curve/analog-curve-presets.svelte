@@ -15,12 +15,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import { Button } from "#lib/components/ui/button/index.js"
-  import { gamepadQueryContext } from "#lib/configurator/queries/gamepad-query.svelte.js"
+  import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import { HMK_MAX_DISTANCE, HMK_MIN_DISTANCE } from "#lib/libhmk/index.js"
   import { analogCurvePresets } from "../metadata"
 
-  const gamepadQuery = gamepadQueryContext.get()
-  const { current: options } = $derived(gamepadQuery.gamepadOptions)
+  const keyboardData = keyboardDataContext.get()
+  const { current: options } = $derived(keyboardData.gamepadOptions)
 </script>
 
 <div class="flex flex-wrap gap-2">
@@ -30,7 +30,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       disabled={!options}
       onclick={() =>
         options &&
-        gamepadQuery.setOptions({ data: { ...options, analogCurve: curve } })}
+        keyboardData.gamepadOptions.set({
+          data: { ...options, analogCurve: curve },
+        })}
       size="icon"
       variant="outline"
     >

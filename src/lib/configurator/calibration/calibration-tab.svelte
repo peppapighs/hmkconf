@@ -14,12 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { keyboardContext } from "#lib/keyboard/index.js"
   import type { WithoutChildren } from "#lib/utils.js"
   import type { ComponentProps } from "svelte"
   import * as KeyboardEditor from "../keyboard-editor"
-  import { analogInfoQueryContext } from "../queries/analog-info-query.svelte"
-  import { globalStateContext } from "../state/global.svelte"
   import CalibrationKeyboard from "./calibration-keyboard.svelte"
   import CalibrationMenu from "./calibration-menu.svelte"
   import CalibrationMenubar from "./calibration-menubar.svelte"
@@ -27,16 +24,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const {
     ...props
   }: WithoutChildren<ComponentProps<typeof KeyboardEditor.Root>> = $props()
-
-  const { tab } = $derived(globalStateContext.get())
-  const { demo } = keyboardContext.get()
-
-  const analogInfoQuery = analogInfoQueryContext.get()
-
-  $effect(() => {
-    if (demo) return
-    analogInfoQuery.enabled = tab === "calibration"
-  })
 </script>
 
 <KeyboardEditor.Root {...props}>

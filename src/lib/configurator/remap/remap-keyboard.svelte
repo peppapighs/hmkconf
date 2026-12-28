@@ -19,14 +19,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { numberNullable, stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
   import { KeyboardEditorKeyboard } from "../keyboard-editor"
-  import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { remapStateContext } from "./context.svelte"
 
   const remapState = remapStateContext.get()
   const { layer, key } = $derived(remapState)
 
-  const keymapQuery = keymapQueryContext.get()
-  const { current: keymap } = $derived(keymapQuery.keymap)
+  const keyboardData = keyboardDataContext.get()
+  const { current: keymap } = $derived(keyboardData.keymap)
 </script>
 
 <ToggleGroup.Root
@@ -44,7 +44,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           <ToggleGroup.Item
             oncontextmenu={(e) => {
               e.preventDefault()
-              keymapQuery.set({ layer, offset: key, data: [Keycode.KC_NO] })
+              keyboardData.keymap.set({
+                layer,
+                offset: key,
+                data: [Keycode.KC_NO],
+              })
             }}
             value={String(key)}
           >

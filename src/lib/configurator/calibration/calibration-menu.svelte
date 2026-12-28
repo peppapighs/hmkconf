@@ -21,23 +21,17 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Button } from "#lib/components/ui/button/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
   import { isFeatureAvailable } from "#lib/libhmk/index.js"
-  import { toast } from "svelte-sonner"
-  import { analogInfoQueryContext } from "../queries/analog-info-query.svelte"
-  import { calibrationQueryContext } from "../queries/calibration.query.svelte"
-  import { optionsQueryContext } from "../queries/options-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
 
-  const keyboard = keyboardContext.get()
   const {
     demo,
     version,
     metadata: { adcResolution },
-  } = keyboard
+  } = keyboardContext.get()
 
-  const analogInfoQuery = analogInfoQueryContext.get()
-  const calibrationQuery = calibrationQueryContext.get()
-  const optionsQuery = optionsQueryContext.get()
-  const { current: calibration } = $derived(calibrationQuery.calibration)
-  const { current: options } = $derived(optionsQuery.options)
+  const keyboardData = keyboardDataContext.get()
+  const { current: calibration } = $derived(keyboardData.calibration)
+  const { current: options } = $derived(keyboardData.options)
 </script>
 
 <div class="grid size-full grid-cols-[minmax(0,1fr)_24rem]">
@@ -48,7 +42,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           () => options?.saveBottomOutThreshold ?? false,
           (v) =>
             options &&
-            optionsQuery.set({
+            keyboardData.options.set({
               data: { ...options, saveBottomOutThreshold: v },
             })
         }
@@ -63,7 +57,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         () => calibration?.initialRestValue ?? 0,
         (v) =>
           calibration &&
-          calibrationQuery.set({
+          keyboardData.calibration.set({
             data: {
               ...calibration,
               initialRestValue: v,
@@ -83,7 +77,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           calibration?.initialBottomOutThreshold ?? (1 << adcResolution) - 1,
         (v) =>
           calibration &&
-          calibrationQuery.set({
+          keyboardData.calibration.set({
             data: {
               ...calibration,
               initialBottomOutThreshold: v,
@@ -100,7 +94,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     <div class="flex gap-2">
       <Button
         disabled={demo}
-        onclick={() => analogInfoQuery.recalibrate()}
+        onclick={() => keyboardData.recalibrate()}
         size="sm"
         variant="destructive"
       >
@@ -109,10 +103,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       {#if isFeatureAvailable("saveCalibrationThreshold", version)}
         <Button
           disabled={demo}
-          onclick={async () => {
-            await keyboard.saveCalibrationThreshold()
-            toast.success("Successfully saved calibration threshold.")
-          }}
+          onclick={() => keyboardData.saveCalibrationThreshold()}
           size="sm"
         >
           Save Current Threshold

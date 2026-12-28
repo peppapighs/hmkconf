@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { advancedKeysQueryContext } from "#lib/configurator/queries/advanced-keys-query.svelte.js"
+import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
 import type { HMK_AdvancedKey } from "#lib/libhmk/advanced-keys.js"
 import type { HMK_MacroNode } from "#lib/libhmk/macro.js"
 import { Context } from "runed"
@@ -30,7 +30,7 @@ export class ConfigMenuState {
   macros: HMK_MacroNode[]
 
   #index: number
-  #advancedKeysQuery = advancedKeysQueryContext.get()
+  #keyboardData = keyboardDataContext.get()
 
   constructor(props: () => ConfigMenuStateProps) {
     const { index, advancedKeys, macros } = $derived(props())
@@ -41,7 +41,7 @@ export class ConfigMenuState {
   }
 
   updateAction(action: HMK_AdvancedKey["action"]) {
-    return this.#advancedKeysQuery.set({
+    return this.#keyboardData.advancedKeys.set({
       offset: this.#index,
       data: [{ ...this.advancedKey, action }],
     })

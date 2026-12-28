@@ -23,13 +23,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     type HMK_Actuation,
   } from "#lib/libhmk/actuation.js"
   import { setToIntervals } from "#lib/utils.js"
-  import { actuationQueryContext } from "../queries/actuation-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { performanceStateContext } from "./context.svelte"
 
   const { keys } = $derived(performanceStateContext.get())
 
-  const actuationQuery = actuationQueryContext.get()
-  const { current: actuationMap } = $derived(actuationQuery.actuationMap)
+  const keyboardData = keyboardDataContext.get()
+  const { current: actuationMap } = $derived(keyboardData.actuationMap)
 
   const { disabled, currentActuation, rtEnabled, separatedRT } = $derived.by(
     () => {
@@ -51,7 +51,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const updateActuation = (f: (actuation: HMK_Actuation) => HMK_Actuation) =>
     !disabled &&
     setToIntervals(keys).map(([offset, len]) =>
-      actuationQuery.set({
+      keyboardData.actuationMap.set({
         offset,
         data: Array(len).fill(f(currentActuation)),
       }),

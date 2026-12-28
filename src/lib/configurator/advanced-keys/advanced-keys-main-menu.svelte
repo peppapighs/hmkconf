@@ -20,7 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { keyboardContext } from "#lib/keyboard/index.js"
   import { HMK_AKType } from "#lib/libhmk/advanced-keys.js"
   import { isFeatureAvailable } from "#lib/libhmk/index.js"
-  import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import AdvancedKeysActiveBinding from "./advanced-keys-active-binding.svelte"
   import { advancedKeysStateContext } from "./context.svelte"
   import { advancedKeyMetadata } from "./metadata"
@@ -31,8 +31,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     version,
   } = keyboardContext.get()
 
-  const advancedKeysQuery = advancedKeysQueryContext.get()
-  const { current: advancedKeys } = $derived(advancedKeysQuery.advancedKeys)
+  const keyboardData = keyboardDataContext.get()
+  const { current: advancedKeys } = $derived(keyboardData.advancedKeys)
 
   const count = $derived(
     advancedKeys?.reduce(

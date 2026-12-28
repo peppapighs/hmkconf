@@ -45,7 +45,7 @@ export function clamp(v: number, bound: [number, number]) {
 }
 
 export function setToIntervals(set: Set<number>) {
-  const arr = [...set].toSorted()
+  const arr = [...set].toSorted((a, b) => a - b)
   const ret: [number, number][] = []
 
   for (const x of arr) {

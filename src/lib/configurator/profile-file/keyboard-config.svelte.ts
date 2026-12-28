@@ -20,13 +20,8 @@ import {
   isFeatureAvailable,
 } from "#lib/libhmk/index.js"
 import { SvelteDate } from "svelte/reactivity"
-import { actuationQueryContext } from "../queries/actuation-query.svelte"
-import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
-import { gamepadQueryContext } from "../queries/gamepad-query.svelte"
-import { keymapQueryContext } from "../queries/keymap-query.svelte"
-import { macrosQueryContext } from "../queries/macros-query.svelte"
-import { tickRateQueryContext } from "../queries/tick-rate-query.svelte"
 import { globalStateContext } from "../state/global.svelte"
+import { keyboardDataContext } from "../state/keyboard-data.svelte"
 import { keyboardConfigSchema } from "./schema"
 
 export class KeyboardConfig {
@@ -122,12 +117,7 @@ export class KeyboardConfig {
   })
 
   #profile = $derived(globalStateContext.get().profile)
-  #keymapQuery = keymapQueryContext.get()
-  #actuationQuery = actuationQueryContext.get()
-  #advancedKeysQuery = advancedKeysQueryContext.get()
-  #macrosQuery = macrosQueryContext.get()
-  #gamepadQuery = gamepadQueryContext.get()
-  #tickRateQuery = tickRateQueryContext.get()
+  #keyboardData = keyboardDataContext.get()
 
   async getConfig(profile: number) {
     const version = this.#keyboard.version
@@ -175,7 +165,7 @@ export class KeyboardConfig {
           }),
         ),
       )
-      if (shouldRefetch) this.#keymapQuery.keymap.refetch()
+      if (shouldRefetch) this.#keyboardData.keymap.refetch()
     }
 
     if (actuationMap !== undefined) {
@@ -184,7 +174,7 @@ export class KeyboardConfig {
         offset: 0,
         data: actuationMap,
       })
-      if (shouldRefetch) this.#actuationQuery.actuationMap.refetch()
+      if (shouldRefetch) this.#keyboardData.actuationMap.refetch()
     }
 
     if (advancedKeys !== undefined) {
@@ -193,12 +183,12 @@ export class KeyboardConfig {
         offset: 0,
         data: advancedKeys,
       })
-      if (shouldRefetch) this.#advancedKeysQuery.advancedKeys.refetch()
+      if (shouldRefetch) this.#keyboardData.advancedKeys.refetch()
     }
 
     if (macros !== undefined) {
       await this.#keyboard.setMacros({ profile, offset: 0, data: macros })
-      if (shouldRefetch) this.#macrosQuery.macros.refetch()
+      if (shouldRefetch) this.#keyboardData.macros.refetch()
     }
 
     if (gamepadButtons !== undefined) {
@@ -207,17 +197,17 @@ export class KeyboardConfig {
         offset: 0,
         data: gamepadButtons,
       })
-      if (shouldRefetch) this.#gamepadQuery.gamepadButtons.refetch()
+      if (shouldRefetch) this.#keyboardData.gamepadButtons.refetch()
     }
 
     if (gamepadOptions !== undefined) {
       await this.#keyboard.setGamepadOptions({ profile, data: gamepadOptions })
-      if (shouldRefetch) this.#gamepadQuery.gamepadOptions.refetch()
+      if (shouldRefetch) this.#keyboardData.gamepadOptions.refetch()
     }
 
     if (tickRate !== undefined) {
       await this.#keyboard.setTickRate({ profile, data: tickRate })
-      if (shouldRefetch) this.#tickRateQuery.tickRate.refetch()
+      if (shouldRefetch) this.#keyboardData.tickRate.refetch()
     }
   }
 }

@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { gamepadQueryContext } from "#lib/configurator/queries/gamepad-query.svelte.js"
+import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
 import { Context } from "runed"
 import { analogCurvePresets, analogCurveToView } from "../metadata"
 
@@ -23,8 +23,9 @@ export class AnalogCurveState {
   )
 
   constructor() {
+    const keyboardData = keyboardDataContext.get()
     const analogCurve = $derived(
-      gamepadQueryContext.get().gamepadOptions.current?.analogCurve,
+      keyboardData.gamepadOptions.current?.analogCurve,
     )
 
     $effect(() => {

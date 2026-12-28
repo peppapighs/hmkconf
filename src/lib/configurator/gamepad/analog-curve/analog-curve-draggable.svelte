@@ -15,7 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import * as Tooltip from "#lib/components/ui/tooltip/index.js"
-  import { gamepadQueryContext } from "#lib/configurator/queries/gamepad-query.svelte.js"
+  import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import { displayDistance } from "#lib/distance.js"
   import { clamp } from "#lib/utils.js"
   import {
@@ -31,8 +31,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const { viewCurve } = $derived(analogCurveState)
   const analogCurve = $derived(viewCurveToAnalog(viewCurve))
 
-  const gamepadQuery = gamepadQueryContext.get()
-  const { current: options } = $derived(gamepadQuery.gamepadOptions)
+  const keyboardData = keyboardDataContext.get()
+  const { current: options } = $derived(keyboardData.gamepadOptions)
 
   let isDragging = $state(false)
   let tooltipOpen = $state(false)
@@ -52,7 +52,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     if (!isDragging) return
     isDragging = false
     if (options) {
-      gamepadQuery.setOptions({ data: { ...options, analogCurve } })
+      keyboardData.gamepadOptions.set({ data: { ...options, analogCurve } })
     }
   }
 </script>

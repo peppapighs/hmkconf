@@ -20,16 +20,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { numberNullable, stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
   import { KeyboardEditorKeyboard } from "../keyboard-editor"
-  import { gamepadQueryContext } from "../queries/gamepad-query.svelte"
-  import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { gamepadStateContext } from "./context.svelte"
 
   const gamepadState = gamepadStateContext.get()
   const { key } = $derived(gamepadState)
 
-  const gamepadQuery = gamepadQueryContext.get()
-  const { current: gamepadButtons } = $derived(gamepadQuery.gamepadButtons)
-  const { current: keymap } = $derived(keymapQueryContext.get().keymap)
+  const keyboardData = keyboardDataContext.get()
+  const { current: gamepadButtons } = $derived(keyboardData.gamepadButtons)
+  const { current: keymap } = $derived(keyboardData.keymap)
 </script>
 
 <ToggleGroup.Root
@@ -48,7 +47,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             oncontextmenu={(e) => {
               if (gamepadButtons[key] === HMK_GamepadButton.NONE) return
               e.preventDefault()
-              gamepadQuery.setButtons({
+              keyboardData.gamepadButtons.set({
                 offset: key,
                 data: [HMK_GamepadButton.NONE],
               })

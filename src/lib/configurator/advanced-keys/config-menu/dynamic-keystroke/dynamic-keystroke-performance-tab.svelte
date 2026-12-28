@@ -16,7 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import InfoIcon from "@lucide/svelte/icons/info"
   import DistanceSlider from "#lib/components/distance-slider.svelte"
-  import { actuationQueryContext } from "#lib/configurator/queries/actuation-query.svelte.js"
+  import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import { distanceToUnit } from "#lib/distance.js"
   import { DEFAULT_ACTUATION_POINT } from "#lib/libhmk/actuation.js"
   import type { HMK_AKDynamicKeystroke } from "#lib/libhmk/advanced-keys.js"
@@ -35,8 +35,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     configMenuState.advancedKey.action as HMK_AKDynamicKeystroke,
   )
 
-  const actuationQuery = actuationQueryContext.get()
-  const { current: actuationMap } = $derived(actuationQuery.actuationMap)
+  const keyboardData = keyboardDataContext.get()
+  const { current: actuationMap } = $derived(keyboardData.actuationMap)
 </script>
 
 <div class={cn("flex flex-col gap-4", className)} {...props}>
@@ -45,7 +45,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       () => actuationMap?.[key].actuationPoint ?? DEFAULT_ACTUATION_POINT,
       (v) =>
         actuationMap &&
-        actuationQuery.set({
+        keyboardData.actuationMap.set({
           offset: key,
           data: [{ ...actuationMap[key], actuationPoint: v }],
         })

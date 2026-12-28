@@ -16,10 +16,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import Switch from "#lib/components/switch.svelte"
   import * as KeyboardEditor from "../keyboard-editor"
-  import { optionsQueryContext } from "../queries/options-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
 
-  const optionsQuery = optionsQueryContext.get()
-  const { current: options } = $derived(optionsQuery.options)
+  const keyboardData = keyboardDataContext.get()
+  const { current: options } = $derived(keyboardData.options)
 </script>
 
 <KeyboardEditor.Menubar>
@@ -27,7 +27,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     bind:checked={
       () => options?.xInputEnabled ?? false,
       (v) =>
-        options && optionsQuery.set({ data: { ...options, xInputEnabled: v } })
+        options &&
+        keyboardData.options.set({ data: { ...options, xInputEnabled: v } })
     }
     disabled={!options}
     id="xinput-enabled"

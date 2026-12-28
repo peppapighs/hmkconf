@@ -20,7 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Input } from "#lib/components/ui/input/index.js"
   import * as ToggleGroupUI from "#lib/components/ui/toggle-group/index.js"
   import { macroActions } from "#lib/configurator/advanced-keys/metadata.js"
-  import { macrosQueryContext } from "#lib/configurator/queries/macros-query.svelte.js"
+  import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import type { HMK_AKMacro } from "#lib/libhmk/advanced-keys.js"
   import { Keycode } from "#lib/libhmk/keycodes.js"
   import { HMK_MAX_MACRO_DELAY } from "#lib/libhmk/macro.js"
@@ -44,7 +44,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const configMenuState = configMenuStateContext.get()
   const action = $derived(configMenuState.advancedKey.action as HMK_AKMacro)
   const { macros } = $derived(configMenuState)
-  const macrosQuery = macrosQueryContext.get()
+  const keyboardData = keyboardDataContext.get()
 
   const macroNode = $derived(macros[macroNodeId])
 
@@ -66,7 +66,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             keycode={macroNode.keycode}
             oncontextmenu={(e) => {
               e.preventDefault()
-              macrosQuery.set({
+              keyboardData.macros.set({
                 offset: macroNodeId,
                 data: [{ ...macroNode, keycode: Keycode.KC_NO }],
               })
@@ -85,7 +85,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       bind:value={
         () => String(macroNode.action),
         (v) => {
-          macrosQuery.set({
+          keyboardData.macros.set({
             offset: macroNodeId,
             data: [{ ...macroNode, action: Number(v) }],
           })
@@ -109,7 +109,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           (v) => {
             const result = delaySchema.safeParse(v)
             if (result.success) {
-              macrosQuery.set({
+              keyboardData.macros.set({
                 offset: macroNodeId,
                 data: [{ ...macroNode, delay: result.data }],
               })
@@ -128,7 +128,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         if (prevNodeId === null) {
           configMenuState.updateAction({ ...action, head: macroNode.next })
         } else {
-          macrosQuery.set({
+          keyboardData.macros.set({
             offset: prevNodeId,
             data: [{ ...macros[prevNodeId], next: macroNode.next }],
           })

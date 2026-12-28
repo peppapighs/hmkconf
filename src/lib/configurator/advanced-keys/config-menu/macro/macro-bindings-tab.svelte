@@ -15,15 +15,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import KeycodeAccordion from "#lib/components/keycode-accordion.svelte"
-  import { macrosQueryContext } from "#lib/configurator/queries/macros-query.svelte.js"
+  import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import { HMK_MACRO_NODE_NONE } from "#lib/libhmk/macro.js"
   import type { ComponentProps } from "svelte"
   import { macroConfigMenuStateContext } from "./context.svelte"
 
   const props: ComponentProps<typeof KeycodeAccordion> = $props()
 
-  const macroQuery = macrosQueryContext.get()
-  const { current: macros } = $derived(macroQuery.macros)
+  const keyboardData = keyboardDataContext.get()
+  const { current: macros } = $derived(keyboardData.macros)
 
   const macroConfigMenuState = macroConfigMenuStateContext.get()
   const { macroNodeId } = $derived(macroConfigMenuState)
@@ -32,7 +32,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <KeycodeAccordion
   onKeycodeSelected={(keycode) => {
     if (macroNodeId === null || !macros?.[macroNodeId]) return
-    macroQuery.set({
+    keyboardData.macros.set({
       offset: macroNodeId,
       data: [{ ...macros[macroNodeId], keycode }],
     })

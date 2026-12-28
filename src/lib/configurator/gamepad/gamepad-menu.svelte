@@ -16,7 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import { Badge } from "#lib/components/ui/badge/index.js"
   import * as Tabs from "#lib/components/ui/tabs/index.js"
-  import { optionsQueryContext } from "../queries/options-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { gamepadStateContext } from "./context.svelte"
   import GamepadAnalogTab from "./gamepad-analog-tab.svelte"
   import GamepadSetupTab from "./gamepad-setup-tab.svelte"
@@ -24,7 +24,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const gamepadState = gamepadStateContext.get()
   const { tab } = $derived(gamepadState)
 
-  const { current: options } = $derived(optionsQueryContext.get().options)
+  const keyboardData = keyboardDataContext.get()
+  const { current: options } = $derived(keyboardData.options)
 </script>
 
 <Tabs.Root

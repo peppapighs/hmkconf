@@ -18,8 +18,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Button } from "#lib/components/ui/button/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
   import * as KeyboardEditor from "../keyboard-editor"
-  import { keymapQueryContext } from "../queries/keymap-query.svelte"
   import { globalStateContext } from "../state/global.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { remapStateContext } from "./context.svelte"
 
   const { profile } = $derived(globalStateContext.get())
@@ -27,7 +27,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const { layer } = $derived(remapState)
   const { defaultKeymaps } = keyboardContext.get().metadata
 
-  const keymapQuery = keymapQueryContext.get()
+  const keyboardData = keyboardDataContext.get()
 </script>
 
 <KeyboardEditor.Menubar>
@@ -35,7 +35,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   <div class="flex items-center gap-2">
     <Button
       onclick={() =>
-        keymapQuery.set({
+        keyboardData.keymap.set({
           layer,
           offset: 0,
           data: defaultKeymaps[profile][layer],

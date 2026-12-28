@@ -17,7 +17,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { keyboardContext, type Keyboard } from "#lib/keyboard/index.js"
   import { Tabs } from "bits-ui"
   import ConfiguratorLayout from "./layout.svelte"
-  import { setConfiguratorQueryContext } from "./queries"
   import { setConfiguratorStateContext } from "./state"
 
   const { keyboard }: { keyboard: Keyboard } = $props()
@@ -33,7 +32,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   // svelte-ignore state_referenced_locally
   keyboardContext.set(keyboard)
   setConfiguratorStateContext()
-  setConfiguratorQueryContext()
 </script>
 
 <ConfiguratorLayout>

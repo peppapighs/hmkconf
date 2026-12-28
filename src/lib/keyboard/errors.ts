@@ -13,6 +13,12 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+export class ConnectionClosedError extends Error {
+  constructor() {
+    super("The connection was closed.")
+  }
+}
+
 export class KeyboardInUseError extends Error {
   constructor() {
     super("This keyboard is open in another tab.")

@@ -23,7 +23,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     findEmptyMacroNode,
     getMacroSequence,
   } from "#lib/configurator/advanced-keys/metadata.js"
-  import { macrosQueryContext } from "#lib/configurator/queries/macros-query.svelte.js"
+  import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import type { HMK_AKMacro } from "#lib/libhmk/advanced-keys.js"
   import { Keycode } from "#lib/libhmk/keycodes.js"
   import { HMK_MACRO_NODE_NONE, HMK_MacroAction } from "#lib/libhmk/macro.js"
@@ -47,7 +47,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const action = $derived(configMenuState.advancedKey.action as HMK_AKMacro)
   const { advancedKeys, macros } = $derived(configMenuState)
   const { macroNodeId } = $derived(macroConfigMenuState)
-  const macrosQuery = macrosQueryContext.get()
+  const keyboardData = keyboardDataContext.get()
 
   const macroSequence = $derived(getMacroSequence(macros, action.head))
   const emptyMacroNode = $derived(findEmptyMacroNode(macros, advancedKeys))
@@ -67,7 +67,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         disabled={emptyMacroNode === null}
         onclick={async () => {
           if (emptyMacroNode === null) return
-          await macrosQuery.set({
+          const isSuccessful = await keyboardData.macros.set({
             offset: emptyMacroNode,
             data: [
               {
@@ -78,6 +78,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
               },
             ],
           })
+          if (!isSuccessful) return
           if (macroSequence.length === 0) {
             await configMenuState.updateAction({
               ...action,
@@ -85,7 +86,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             })
           } else {
             const tail = macroSequence[macroSequence.length - 1]
-            await macrosQuery.set({
+            await keyboardData.macros.set({
               offset: tail,
               data: [{ ...macros[tail], next: emptyMacroNode }],
             })

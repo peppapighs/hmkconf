@@ -19,8 +19,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { defaultActuation } from "#lib/libhmk/actuation.js"
   import { setToIntervals } from "#lib/utils.js"
   import * as KeyboardEditor from "../keyboard-editor"
-  import { actuationQueryContext } from "../queries/actuation-query.svelte"
   import { displayLayoutContext } from "../state/display-layout.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { performanceStateContext } from "./context.svelte"
 
   const performanceState = performanceStateContext.get()
@@ -29,7 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     displayLayoutContext.get().displayKeys.map(({ key }) => key),
   )
 
-  const actuationQuery = actuationQueryContext.get()
+  const keyboardData = keyboardDataContext.get()
 </script>
 
 <KeyboardEditor.Menubar>
@@ -63,7 +63,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       disabled={keys.size === 0}
       onclick={() => {
         setToIntervals(keys).map(([offset, len]) =>
-          actuationQuery.set({
+          keyboardData.actuationMap.set({
             offset,
             data: [...Array(len)].map(() => ({ ...defaultActuation })),
           }),

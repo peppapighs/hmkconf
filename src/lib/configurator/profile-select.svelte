@@ -18,16 +18,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import * as Select from "#lib/components/ui/select/index.js"
   import * as Tooltip from "#lib/components/ui/tooltip/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
-  import { profileQueryContext } from "./queries/profile-query.svelte"
   import { globalStateContext } from "./state/global.svelte"
+  import { keyboardDataContext } from "./state/keyboard-data.svelte"
 
   const globalState = globalStateContext.get()
   const { profile } = $derived(globalState)
   const { numProfiles } = keyboardContext.get().metadata
 
-  const { current: keyboardProfile } = $derived(
-    profileQueryContext.get().profile,
-  )
+  const keyboardData = keyboardDataContext.get()
+  const { currentProfile } = $derived(keyboardData)
 </script>
 
 <Select.Root
@@ -37,7 +36,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   <Select.Trigger class="w-48" size="sm">
     <span class="flex items-center gap-2">
       Profile {profile}
-      {#if keyboardProfile === profile}
+      {#if currentProfile === profile}
         <KeyboardIcon />
       {/if}
     </span>
@@ -47,7 +46,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       <Select.Item value={String(i)}>
         <span class="flex items-center gap-2">
           Profile {i}
-          {#if keyboardProfile === i}
+          {#if currentProfile === i}
             <Tooltip.Root>
               <Tooltip.Trigger>
                 <KeyboardIcon />

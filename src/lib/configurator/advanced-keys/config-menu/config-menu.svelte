@@ -15,8 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import { Button } from "#lib/components/ui/button/index.js"
-  import { advancedKeysQueryContext } from "#lib/configurator/queries/advanced-keys-query.svelte.js"
-  import { macrosQueryContext } from "#lib/configurator/queries/macros-query.svelte.js"
+  import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
   import AdvancedKeysDeleteDialog from "../advanced-keys-delete-dialog.svelte"
   import { advancedKeysStateContext } from "../context.svelte"
@@ -27,10 +26,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const advancedKeysState = advancedKeysStateContext.get()
   const { index } = $derived(advancedKeysState)
 
-  const { current: advancedKeys } = $derived(
-    advancedKeysQueryContext.get().advancedKeys,
-  )
-  const { current: macros } = $derived(macrosQueryContext.get().macros)
+  const keyboardData = keyboardDataContext.get()
+  const { current: advancedKeys } = $derived(keyboardData.advancedKeys)
+  const { current: macros } = $derived(keyboardData.macros)
 </script>
 
 {#if !advancedKeys || !macros}

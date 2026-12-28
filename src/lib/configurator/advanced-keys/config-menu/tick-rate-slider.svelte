@@ -16,7 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import InfoIcon from "@lucide/svelte/icons/info"
   import CommitSlider from "#lib/components/commit-slider.svelte"
-  import { tickRateQueryContext } from "#lib/configurator/queries/tick-rate-query.svelte.js"
+  import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import { DEFAULT_TICK_RATE } from "#lib/libhmk/advanced-keys.js"
   import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
@@ -26,14 +26,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     ...props
   }: WithoutChildren<HTMLAttributes<HTMLDivElement>> = $props()
 
-  const tickRateQuery = tickRateQueryContext.get()
-  const { current: tickRate } = $derived(tickRateQuery.tickRate)
+  const keyboardData = keyboardDataContext.get()
+  const { current: tickRate } = $derived(keyboardData.tickRate)
 </script>
 
 <div class={cn("flex flex-col gap-4", className)} {...props}>
   <CommitSlider
     bind:committed={
-      () => tickRate ?? DEFAULT_TICK_RATE, (v) => tickRateQuery.set({ data: v })
+      () => tickRate ?? DEFAULT_TICK_RATE,
+      (v) => keyboardData.tickRate.set({ data: v })
     }
     description="The tick rate determines the delay between two consecutive actions performed by Advanced Keys. For example, a tap action performs a key press and release consecutively. A lower tick rate means less delay, but may result in missed inputs if the game or application cannot keep up with processing the inputs."
     disabled={tickRate === undefined}

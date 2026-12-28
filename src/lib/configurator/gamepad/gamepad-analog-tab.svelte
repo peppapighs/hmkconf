@@ -3,7 +3,7 @@
   import Switch from "#lib/components/switch.svelte"
   import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
-  import { gamepadQueryContext } from "../queries/gamepad-query.svelte"
+  import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import AnalogCurve from "./analog-curve/analog-curve.svelte"
 
   const {
@@ -11,8 +11,8 @@
     ...props
   }: WithoutChildren<HTMLAttributes<HTMLDivElement>> = $props()
 
-  const gamepadQuery = gamepadQueryContext.get()
-  const { current: options } = $derived(gamepadQuery.gamepadOptions)
+  const keyboardData = keyboardDataContext.get()
+  const { current: options } = $derived(keyboardData.gamepadOptions)
 </script>
 
 <div class={cn("grid grid-cols-[minmax(0,1fr)_28rem]", className)} {...props}>
@@ -33,7 +33,7 @@
         () => options?.squareJoystick ?? false,
         (v) =>
           options &&
-          gamepadQuery.setOptions({
+          keyboardData.gamepadOptions.set({
             data: { ...options, squareJoystick: v },
           })
       }
@@ -47,7 +47,7 @@
         () => options?.snappyJoystick ?? false,
         (v) =>
           options &&
-          gamepadQuery.setOptions({
+          keyboardData.gamepadOptions.set({
             data: { ...options, snappyJoystick: v },
           })
       }
