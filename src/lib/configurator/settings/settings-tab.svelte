@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { keyboardContext } from "#lib/keyboard/index.js"
   import { isFeatureAvailable } from "#lib/libhmk/index.js"
   import { cn, type WithoutChildren } from "#lib/utils.js"
+  import { toast } from "svelte-sonner"
   import type { HTMLAttributes } from "svelte/elements"
   import { optionsQueryContext } from "../queries/options-query.svelte"
   import { profileQueryContext } from "../queries/profile-query.svelte"
@@ -40,6 +41,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const profileQuery = profileQueryContext.get()
   const optionsQuery = optionsQueryContext.get()
   const { current: options } = $derived(optionsQuery.options)
+
+  const handleRestart = async (restart: () => Promise<void>) => {
+    try {
+      await restart()
+    } catch (err) {
+      toast.error(String(err))
+    }
+  }
 </script>
 
 <div
@@ -73,7 +82,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       <div>
         <Button
           disabled={demo}
-          onclick={() => keyboard.reboot()}
+          onclick={() => handleRestart(() => keyboard.reboot())}
           size="sm"
           variant="outline"
         >
@@ -92,7 +101,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       <div>
         <Button
           disabled={demo}
-          onclick={() => keyboard.bootloader()}
+          onclick={() => handleRestart(() => keyboard.bootloader())}
           size="sm"
           variant="outline"
         >

@@ -21,30 +21,105 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import Footer from "#lib/components/footer.svelte"
   import { Button } from "#lib/components/ui/button/index.js"
   import Configurator from "#lib/configurator/configurator.svelte"
-  import { connect } from "#lib/keyboard/hmk-keyboard.svelte.js"
+  import {
+    connect,
+    getHidDevices,
+    requestHidDevice,
+  } from "#lib/keyboard/connect.js"
+  import { KeyboardInUseError } from "#lib/keyboard/errors.js"
   import type { Keyboard } from "#lib/keyboard/index.js"
   import { HMK_FIRMWARE_MAX_VERSION } from "#lib/libhmk/index.js"
+  import { onDestroy } from "svelte"
   import { toast } from "svelte-sonner"
+  import KeyboardInUseDialog from "./keyboard-in-use-dialog.svelte"
+  import SelectKeyboardDialog from "./select-keyboard-dialog.svelte"
 
   let keyboard: Keyboard | null = $state(null)
+  let isConnecting = $state(false)
+  let isDestroyed = false
 
-  const handleConnect = async () => {
+  let hidDevices: HIDDevice[] = $state.raw([])
+  let isSelectOpen = $state(false)
+
+  let hidDeviceInUse: HIDDevice | null = $state.raw(null)
+  let isInUseOpen = $state(false)
+
+  const handleDisconnect = (
+    { metadata: { name } }: Keyboard,
+    isStolen: boolean,
+  ) => {
+    if (isStolen) toast.info(`${name} is now used in another tab.`)
+    else toast.success(`${name} disconnected.`)
+    keyboard = null
+  }
+
+  const handleError = (err: unknown, hidDevice: HIDDevice | null) => {
+    if (isDestroyed) return
+    if (err instanceof KeyboardInUseError) {
+      hidDeviceInUse = hidDevice
+      isInUseOpen = true
+      return
+    }
+    toast.error(
+      String(err),
+      hidDevice
+        ? {
+            action: {
+              label: "Select Another",
+              onClick: () => handleConnect(requestHidDevice),
+            },
+          }
+        : undefined,
+    )
+  }
+
+  const selectHidDevice = async () => {
+    hidDevices = await getHidDevices()
+    if (hidDevices.length > 1) {
+      isSelectOpen = true
+      return null
+    }
+    return hidDevices[0] ?? requestHidDevice()
+  }
+
+  const handleConnect = async (
+    getHidDevice: () => HIDDevice | null | Promise<HIDDevice | null>,
+    steal = false,
+  ) => {
+    if (keyboard || isConnecting || isDestroyed) return
+
+    isConnecting = true
+    let hidDevice: HIDDevice | null = null
     try {
-      keyboard = await connect(({ metadata: { name } }) => {
-        toast.success(`${name} disconnected.`)
-        keyboard = null
+      hidDevice = await getHidDevice()
+      if (!hidDevice || isDestroyed) return
+
+      const connectedKeyboard = await connect(hidDevice, {
+        steal,
+        onDisconnect: handleDisconnect,
       })
-      if (keyboard) {
-        let message = `Successfully connected to ${keyboard.metadata.name}.`
-        if (keyboard.version < HMK_FIRMWARE_MAX_VERSION) {
-          message += " Newer version of the firmware is available."
-        }
-        toast.success(message)
+      if (isDestroyed) {
+        await connectedKeyboard.disconnect()
+        return
       }
+
+      keyboard = connectedKeyboard
+      let message = `Successfully connected to ${keyboard.metadata.name}.`
+      if (keyboard.version < HMK_FIRMWARE_MAX_VERSION) {
+        message += " Newer version of the firmware is available."
+      }
+      toast.success(message)
     } catch (err) {
-      toast.error(String(err))
+      handleError(err, hidDevice)
+    } finally {
+      isConnecting = false
     }
   }
+
+  onDestroy(() => {
+    isDestroyed = true
+    keyboard?.disconnect()
+  })
 </script>
 
 {#if keyboard}
@@ -59,7 +134,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           bindings, adjust actuation points, enable Rapid Trigger, and more.
         </p>
         <div class="mt-6 flex items-center justify-center gap-4">
-          <Button onclick={() => handleConnect()} size="lg">
+          <Button
+            disabled={isConnecting}
+            onclick={() => handleConnect(selectHidDevice)}
+            size="lg"
+          >
             <CableIcon /> Connect Keyboard
           </Button>
           <Button href="/demo" size="lg" variant="outline">
@@ -88,4 +167,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     </div>
   </main>
   <Footer />
+  <SelectKeyboardDialog
+    bind:open={isSelectOpen}
+    {hidDevices}
+    onSelect={(hidDevice) => handleConnect(() => hidDevice)}
+    onSelectAnother={() => handleConnect(requestHidDevice)}
+  />
+  <KeyboardInUseDialog
+    bind:open={isInUseOpen}
+    hidDevice={hidDeviceInUse}
+    onUseHere={() => handleConnect(() => hidDeviceInUse, true)}
+    onSelectAnother={() => handleConnect(requestHidDevice)}
+  />
 {/if}

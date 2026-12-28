@@ -50,11 +50,12 @@ export class Commander {
   #lastTask: Promise<unknown> = Promise.resolve()
   #pendingRequest: PendingRequest | null = null
   #isClosed = false
-  #maybePendingResponse = false
+  #maybePendingResponse: boolean
   #sessionId = 0
 
-  constructor(hidDevice: HIDDevice) {
+  constructor(hidDevice: HIDDevice, { maybePendingResponse = false } = {}) {
     this.hidDevice = hidDevice
+    this.#maybePendingResponse = maybePendingResponse
     this.hidDevice.oninputreport = (e) => this.#handleResponse(e.data)
   }
 

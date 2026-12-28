@@ -13,7 +13,6 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { displayUInt16 } from "#lib/integer.js"
 import {
   getActuationMap,
   setActuationMap,
@@ -31,7 +30,6 @@ import {
   setCalibration,
 } from "#lib/libhmk/commands/calibration.js"
 import { factoryReset } from "#lib/libhmk/commands/factory-reset.js"
-import { firmwareVersion } from "#lib/libhmk/commands/firmware-version.js"
 import {
   getGamepadButtons,
   setGamepadButtons,
@@ -40,9 +38,9 @@ import {
   getGamepadOptions,
   setGamepadOptions,
 } from "#lib/libhmk/commands/gamepad-options.js"
+import type { HMK_SendCommand } from "#lib/libhmk/commands/index.js"
 import { getKeymap, setKeymap } from "#lib/libhmk/commands/keymap.js"
 import { getMacros, setMacros } from "#lib/libhmk/commands/macros.js"
-import { getMetadata } from "#lib/libhmk/commands/metadata.js"
 import { getOptions, setOptions } from "#lib/libhmk/commands/options.js"
 import type {
   DuplicateProfileParams,
@@ -70,64 +68,89 @@ import {
   resetProfile,
 } from "#lib/libhmk/commands/profile.js"
 import { reboot } from "#lib/libhmk/commands/reboot.js"
-import { getSerial } from "#lib/libhmk/commands/serial.js"
 import { getTickRate, setTickRate } from "#lib/libhmk/commands/tick-rate.js"
-import {
-  HMK_DEVICE_USAGE_ID,
-  HMK_DEVICE_USAGE_PAGE,
-  HMK_FIRMWARE_MIN_VERSION,
-} from "#lib/libhmk/index.js"
 import type { KeyboardMetadata } from "#lib/libhmk/metadata.js"
-import { displayVersion, isWebHIDSSupported } from "#lib/utils.js"
 import type { Keyboard } from "."
-import { Commander } from "./commander"
+import type { Commander } from "./commander"
 
-type HMKKeyboardProps = {
+const DISCONNECT_TIMEOUT = 1000
+
+export type HMKKeyboardProps = {
   id: string
   version: number
   metadata: KeyboardMetadata
   commander: Commander
-  onDisconnect?: (keyboard: Keyboard) => void
+  release: () => void
+  onDisconnect?: (keyboard: Keyboard, isStolen: boolean) => void
 }
 
-class HMKKeyboard implements Keyboard {
+export class HMKKeyboard implements Keyboard {
   id: string
   demo = false
   version: number
   metadata: KeyboardMetadata
   commander: Commander
-  onDisconnect?: (keyboard: Keyboard) => void
+  release: () => void
+  onDisconnect?: (keyboard: Keyboard, isStolen: boolean) => void
+
+  #isDisconnected = false
+  #disconnected = Promise.withResolvers<void>()
 
   constructor({
     id,
     version,
     metadata,
     commander,
+    release,
     onDisconnect,
   }: HMKKeyboardProps) {
     this.id = id
     this.version = version
     this.metadata = metadata
     this.commander = commander
+    this.release = release
     this.onDisconnect = onDisconnect
   }
 
-  async disconnect() {
-    await this.commander.close()
-    await this.commander.hidDevice.close()
-    this.onDisconnect?.(this)
+  disconnect(isStolen = false) {
+    return this.#close(() => this.commander.hidDevice.close(), isStolen)
   }
-  async forget() {
-    await this.commander.close()
-    await this.commander.hidDevice.forget()
-    this.onDisconnect?.(this)
+  forget() {
+    return this.#close(() => this.commander.hidDevice.forget())
+  }
+
+  async #close(closeDevice: () => Promise<void>, isStolen = false) {
+    if (this.#isDisconnected) return this.#disconnected.promise
+    this.#isDisconnected = true
+
+    try {
+      await this.commander.close()
+      await closeDevice()
+    } catch (err) {
+      console.error(err)
+    }
+    this.release()
+    this.#disconnected.resolve()
+    this.onDisconnect?.(this, isStolen)
+  }
+
+  async #restart(task: (sendCommand: HMK_SendCommand) => Promise<void>) {
+    try {
+      await this.commander.run(task)
+    } catch (err) {
+      if (this.#isDisconnected) return
+      await new Promise<void>((resolve, reject) => {
+        this.#disconnected.promise.then(resolve)
+        setTimeout(() => reject(err), DISCONNECT_TIMEOUT)
+      })
+    }
   }
 
   reboot() {
-    return this.commander.run(reboot)
+    return this.#restart(reboot)
   }
   bootloader() {
-    return this.commander.run(bootloader)
+    return this.#restart(bootloader)
   }
   factoryReset() {
     return this.commander.run(factoryReset)
@@ -234,68 +257,5 @@ class HMKKeyboard implements Keyboard {
     return this.commander.run((sendCommand) =>
       setMacros(this.version, sendCommand, params),
     )
-  }
-}
-
-export async function connect(
-  onDisconnect?: (keyboard: Keyboard) => void,
-): Promise<Keyboard | null> {
-  if (!isWebHIDSSupported()) {
-    throw new Error("WebHID is not supported in this browser.")
-  }
-
-  const devices = (await navigator.hid.getDevices()).filter(
-    (device) =>
-      device.collections[0].usagePage === HMK_DEVICE_USAGE_PAGE &&
-      device.collections[0].usage === HMK_DEVICE_USAGE_ID,
-  )
-
-  if (devices.length === 0) {
-    devices.push(
-      ...(await navigator.hid.requestDevice({
-        filters: [
-          { usagePage: HMK_DEVICE_USAGE_PAGE, usage: HMK_DEVICE_USAGE_ID },
-        ],
-      })),
-    )
-  }
-
-  if (devices.length === 0) return null
-
-  const commander = new Commander(devices[0])
-  if (!commander.hidDevice.opened) {
-    await commander.hidDevice.open()
-  }
-
-  try {
-    const version = await commander.run(firmwareVersion)
-    commander.firmwareVersion = version
-    if (version < HMK_FIRMWARE_MIN_VERSION) {
-      throw new Error(
-        `Device firmware version ${displayVersion(version)} is outdated. Please update the firmware to ${displayVersion(HMK_FIRMWARE_MIN_VERSION)} or later.`,
-      )
-    }
-
-    const serial = await commander.run(getSerial)
-    const metadata = await commander.run(getMetadata)
-    const keyboard = new HMKKeyboard({
-      id: `${displayUInt16(commander.hidDevice.vendorId)}-${displayUInt16(commander.hidDevice.productId)}-${serial}`,
-      version,
-      metadata,
-      commander,
-      onDisconnect,
-    })
-
-    navigator.hid.addEventListener("disconnect", async function handler() {
-      navigator.hid.removeEventListener("disconnect", handler)
-      await keyboard.disconnect()
-    })
-
-    return keyboard
-  } catch (err) {
-    await commander.close()
-    await commander.hidDevice.forget()
-
-    throw err
   }
 }
