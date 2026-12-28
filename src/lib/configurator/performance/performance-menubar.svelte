@@ -40,8 +40,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       disabled={allKeys.every((key) => keys.has(key))}
       onclick={() => allKeys.forEach((key) => keys.add(key))}
       size="sm"
-      variant="outline">Select All</Button
+      variant="outline"
     >
+      Select All
+    </Button>
     <Button
       disabled={keys.size === 0}
       onclick={() => performanceState.keys.clear()}
