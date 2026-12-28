@@ -35,17 +35,16 @@
     {@render children?.()}
     <TooltipPrimitive.Arrow>
       {#snippet child({ props })}
-        <div
-          class={cn(
-            "z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground",
-            "data-[side=top]:translate-x-1/2 data-[side=top]:translate-y-[calc(-50%+2px)]",
-            "data-[side=bottom]:-translate-x-1/2 data-[side=bottom]:-translate-y-[calc(-50%+1px)]",
-            "data-[side=right]:translate-x-[calc(50%+2px)] data-[side=right]:translate-y-1/2",
-            "data-[side=left]:-translate-y-[calc(50%-3px)]",
-            arrowClasses,
-          )}
-          {...props}
-        ></div>
+        <!-- Like Radix: the wrapper takes the popper transforms, only the inner square rotates. -->
+        <div {...props}>
+          <div
+            class={cn(
+              "z-50 size-2.5 translate-y-[calc(-50%_-_2px)] translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground",
+              arrowClasses,
+            )}
+            data-side={props["data-side"]}
+          ></div>
+        </div>
       {/snippet}
     </TooltipPrimitive.Arrow>
   </TooltipPrimitive.Content>

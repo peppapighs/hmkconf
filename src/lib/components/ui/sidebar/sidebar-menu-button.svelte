@@ -7,7 +7,7 @@
       variant: {
         default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         outline:
-          "bg-background hover:bg-sidebar-accent hover:text-sidebar-accent-foreground shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
+          "bg-background hover:bg-sidebar-accent hover:text-sidebar-accent-foreground shadow-[0_0_0_1px_var(--sidebar-border)] hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
       },
       size: {
         default: "h-8 text-sm",
@@ -76,7 +76,7 @@
 </script>
 
 {#snippet Button({ props }: { props?: Record<string, unknown> })}
-  {@const mergedProps = mergeProps(buttonProps, props)}
+  {const mergedProps = $derived(mergeProps(buttonProps, props))}
   {#if child}
     {@render child({ props: mergedProps })}
   {:else}

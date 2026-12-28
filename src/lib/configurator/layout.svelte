@@ -56,7 +56,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           <div class="flex flex-1 items-center gap-2">
             <Sidebar.Trigger class="-ml-1" />
             <Sidebar.Separator
-              class="mr-2 data-[orientation=vertical]:h-4"
+              class="mr-2 data-vertical:h-4 data-vertical:self-auto"
               orientation="vertical"
             />
             <ProfileSelect />
