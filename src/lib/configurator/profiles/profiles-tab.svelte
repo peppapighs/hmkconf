@@ -23,71 +23,51 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { cn, type WithoutChildren } from "#lib/utils.js"
   import { toast } from "svelte-sonner"
   import type { HTMLAttributes } from "svelte/elements"
-  import z from "zod"
-  import { KeyboardConfig } from "../profile-file/keyboard-config.svelte"
+  import { showKeyboardError } from "../errors"
+  import { readProfile } from "../exported-profile/exported-profile"
+  import { profileSectionNames } from "../exported-profile/schema"
   import { keyboardDataContext } from "../state/keyboard-data.svelte"
+  import ImportProfileDialog from "./import-profile-dialog.svelte"
 
   const {
     class: className,
     ...props
   }: WithoutChildren<HTMLAttributes<HTMLDivElement>> = $props()
 
-  const { name, numProfiles } = keyboardContext.get().metadata
+  const keyboard = keyboardContext.get()
+  const { name, numProfiles } = keyboard.metadata
 
   const keyboardData = keyboardDataContext.get()
   const { currentProfile } = $derived(keyboardData)
-  const keyboardConfig = new KeyboardConfig()
 
-  let fileRef: HTMLInputElement | null = $state(null)
+  let importDialogRef: ImportProfileDialog | null = $state(null)
   let anchorRef: HTMLAnchorElement | null = $state(null)
-
-  const importProfile = async (profile: number) => {
-    if (!fileRef) return
-    fileRef.onchange = null
-    fileRef.value = ""
-    fileRef.onchange = async (e) => {
-      const file = (e.target as HTMLInputElement).files?.[0]
-      if (!file) return
-      try {
-        const json = JSON.parse(await file.text())
-        await keyboardConfig.setConfig(profile, json)
-        toast.success(`Successfully imported Profile ${profile}.`)
-      } catch (err) {
-        if (err instanceof SyntaxError) {
-          toast.error("The selected file is not a valid JSON.")
-        } else if (err instanceof z.ZodError) {
-          toast.error(
-            "The selected file is not a valid keyboard metadata. See console for details.",
-          )
-          console.error(z.treeifyError(err))
-        } else {
-          toast.error(String(err))
-        }
-      }
-    }
-    fileRef.click()
-  }
 
   const exportProfile = async (profile: number) => {
     if (!anchorRef) return
     try {
-      const config = await keyboardConfig.getConfig(profile)
-      const blob = new Blob([JSON.stringify(config)], {
+      const { exportedProfile, invalidSections } = await readProfile(
+        keyboard,
+        profile,
+      )
+      const blob = new Blob([JSON.stringify(exportedProfile)], {
         type: "application/json",
       })
       anchorRef.href = URL.createObjectURL(blob)
       anchorRef.download = `${name}-profile-${profile}.json`
       anchorRef.click()
-      toast.success(`Successfully exported Profile ${profile}.`)
-    } catch (err) {
-      if (err instanceof z.ZodError) {
-        toast.error(
-          "Unexpected keyboard configuration schema error. See console for details.",
-        )
-        console.error(z.treeifyError(err))
+      if (invalidSections.length === 0) {
+        toast.success(`Successfully exported Profile ${profile}.`)
       } else {
-        toast.error(String(err))
+        const names = invalidSections.map(
+          ({ section }) => profileSectionNames[section],
+        )
+        toast.warning(
+          `Exported Profile ${profile}, but this version of hmkconf cannot parse some values in ${names.join(", ")}. These sections may not be importable.`,
+        )
       }
+    } catch (err) {
+      showKeyboardError(err)
     }
   }
 </script>
@@ -127,7 +107,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
               </DropdownMenu.Trigger>
               <DropdownMenu.Content align="start" class="w-40">
                 <DropdownMenu.Group>
-                  <DropdownMenu.Item onSelect={() => importProfile(profile)}>
+                  <DropdownMenu.Item
+                    onSelect={() => importDialogRef?.selectFile(profile)}
+                  >
                     Import
                   </DropdownMenu.Item>
                   <DropdownMenu.Item onSelect={() => exportProfile(profile)}>
@@ -167,11 +149,5 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     </div>
   </FixedScrollArea>
 </div>
-<input
-  bind:this={fileRef}
-  accept="application/json"
-  aria-hidden="true"
-  hidden
-  type="file"
-/>
+<ImportProfileDialog bind:this={importDialogRef} />
 <a bind:this={anchorRef} aria-hidden="true" hidden href="#0"></a>

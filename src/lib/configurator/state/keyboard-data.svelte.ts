@@ -139,15 +139,15 @@ export class KeyboardData {
     await this.#run(() => this.#keyboard.factoryReset())
     this.calibration.refetch()
     this.options.refetch()
-    this.#refetchProfile()
+    this.refetchProfile(this.#globalState.profile)
   }
   async resetProfile(params: ResetProfileParams) {
     await this.#run(() => this.#keyboard.resetProfile(params))
-    if (this.#globalState.profile === params.profile) this.#refetchProfile()
+    this.refetchProfile(params.profile)
   }
   async duplicateProfile(params: DuplicateProfileParams) {
     await this.#run(() => this.#keyboard.duplicateProfile(params))
-    if (this.#globalState.profile === params.profile) this.#refetchProfile()
+    this.refetchProfile(params.profile)
   }
   async recalibrate() {
     await this.#run(() => this.#keyboard.recalibrate())
@@ -158,6 +158,17 @@ export class KeyboardData {
     }
   }
 
+  refetchProfile(profile: number) {
+    if (this.#globalState.profile !== profile) return
+    this.keymap.refetch()
+    this.actuationMap.refetch()
+    this.advancedKeys.refetch()
+    this.macros.refetch()
+    this.gamepadButtons.refetch()
+    this.gamepadOptions.refetch()
+    this.tickRate.refetch()
+  }
+
   async #run(task: () => Promise<void>) {
     try {
       await task()
@@ -166,16 +177,6 @@ export class KeyboardData {
       showKeyboardError(err)
       return false
     }
-  }
-
-  #refetchProfile() {
-    this.keymap.refetch()
-    this.actuationMap.refetch()
-    this.advancedKeys.refetch()
-    this.macros.refetch()
-    this.gamepadButtons.refetch()
-    this.gamepadOptions.refetch()
-    this.tickRate.refetch()
   }
 }
 

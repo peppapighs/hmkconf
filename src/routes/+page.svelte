@@ -104,6 +104,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       }
 
       keyboard = connectedKeyboard
+      if (keyboard.version > HMK_FIRMWARE_MAX_VERSION) {
+        toast.warning(
+          `Connected to ${keyboard.metadata.name}. Its firmware is newer than this version of hmkconf, which may not support all of its settings.`,
+        )
+        return
+      }
       let message = `Successfully connected to ${keyboard.metadata.name}.`
       if (keyboard.version < HMK_FIRMWARE_MAX_VERSION) {
         message += " Newer version of the firmware is available."
