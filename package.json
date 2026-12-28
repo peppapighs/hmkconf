@@ -14,8 +14,7 @@
     "lint": "prettier --check . && eslint ."
   },
   "devDependencies": {
-    "@eslint/compat": "^2.1.1",
-    "@eslint/js": "^9.39.5",
+    "@eslint/js": "^10.0.1",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@internationalized/date": "^3.12.4",
     "@lucide/svelte": "^1.96.0",
@@ -26,7 +25,7 @@
     "@types/w3c-web-hid": "^1.0.7",
     "bits-ui": "^2.24.4",
     "clsx": "^2.1.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-svelte": "^3.24.1",

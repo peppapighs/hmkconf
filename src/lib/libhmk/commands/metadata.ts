@@ -58,10 +58,14 @@ export async function getMetadata(commander: Commander) {
     return keyboardMetadataSchema.parse(JSON.parse(metadataStr))
   } catch (err) {
     if (err instanceof SyntaxError) {
-      throw new Error("The keyboard metadata is not a valid JSON.")
+      throw new Error("The keyboard metadata is not a valid JSON.", {
+        cause: err,
+      })
     } else if (err instanceof z.ZodError) {
       console.error(z.treeifyError(err))
-      throw new Error("The keyboard metadata is not a valid metadata.")
+      throw new Error("The keyboard metadata is not a valid metadata.", {
+        cause: err,
+      })
     }
     throw err
   }
