@@ -8,6 +8,50 @@ import ts from "typescript-eslint"
 
 const gitignorePath = fileURLToPath(new URL("./.gitignore", import.meta.url))
 
+const lucideRoot = {
+  name: "@lucide/svelte",
+  message: "Import icons from @lucide/svelte/icons/... instead.",
+}
+
+const forbiddenImports = {
+  "src/lib/*": ["keyboard", "keycodes", "components", "configurator"],
+  "src/lib/libhmk/**": [
+    "keyboard",
+    "keycodes/.*",
+    "components",
+    "configurator",
+  ],
+  "src/lib/keyboard/**": ["keycodes", "components", "configurator"],
+  "src/lib/keycodes/**": ["components", "configurator"],
+  "src/lib/components/**": ["configurator"],
+  "src/lib/components/ui/**": [
+    "configurator",
+    "keyboard",
+    "keycodes",
+    "libhmk",
+  ],
+}
+
+const importDirections = Object.entries(forbiddenImports).map(
+  ([files, forbidden]) => ({
+    files: [files],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [lucideRoot],
+          patterns: [
+            {
+              regex: `^(#lib|\\.{1,2}(/\\.\\.)*)/(${forbidden.join("|")})(/|$)`,
+              message: "Imports must be strictly bottom-up.",
+            },
+          ],
+        },
+      ],
+    },
+  }),
+)
+
 export default defineConfig(
   includeIgnoreFile(gitignorePath),
   js.configs.recommended,
@@ -24,8 +68,10 @@ export default defineConfig(
       // see: https://typescript-eslint.io/troubleshooting/faqs/eslint/#i-get-errors-from-the-no-undef-rule-about-global-variables-not-being-defined-even-though-there-are-no-typescript-errors
       "no-undef": "off",
       "svelte/no-navigation-without-resolve": "off",
+      "no-restricted-imports": ["error", { paths: [lucideRoot] }],
     },
   },
+  importDirections,
   {
     files: ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"],
     languageOptions: {

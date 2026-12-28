@@ -26,6 +26,10 @@ export const featureVersionMap = {
 } as const
 export type Feature = keyof typeof featureVersionMap
 
+export function isFeatureAvailable(feature: Feature, version: number) {
+  return featureVersionMap[feature] <= version
+}
+
 export const HMK_DEVICE_USAGE_PAGE = 0xffab
 export const HMK_DEVICE_USAGE_ID = 0xab
 

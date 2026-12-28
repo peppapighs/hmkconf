@@ -14,18 +14,17 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type { GetMacrosParams, SetMacrosParams } from "#lib/keyboard/index.js"
-import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
-import { isFeatureAvailable } from "#lib/utils.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
+import { isFeatureAvailable } from ".."
 import type { HMK_MacroNode } from "../macro"
+import type { KeyboardMetadata } from "../metadata"
+import type { GetMacrosParams, SetMacrosParams } from "./params"
 
 const MACRO_NODE_SIZE = 4
 
 export async function getMacros(
   firmwareVersion: number,
-  commander: Commander,
+  commander: HMK_Commander,
   keyboardMetadata: KeyboardMetadata,
   { profile }: GetMacrosParams,
 ) {
@@ -66,7 +65,7 @@ const SET_MACROS_BYTES_PER_PACKET = 59
 
 export async function setMacros(
   firmwareVersion: number,
-  commander: Commander,
+  commander: HMK_Commander,
   { profile, offset, data }: SetMacrosParams,
 ) {
   if (!isFeatureAvailable("advancedKeyMacro", firmwareVersion)) return

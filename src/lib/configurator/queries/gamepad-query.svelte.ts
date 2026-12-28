@@ -13,15 +13,15 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  keyboardContext,
-  type SetGamepadButtonsParams,
-  type SetGamepadOptionsParams,
-} from "#lib/keyboard/index.js"
+import { keyboardContext } from "#lib/keyboard/index.js"
+import type {
+  SetGamepadButtonsParams,
+  SetGamepadOptionsParams,
+} from "#lib/libhmk/commands/params.js"
 import type { HMK_GamepadOptions } from "#lib/libhmk/gamepad.js"
 import { Context, resource, type ResourceReturn } from "runed"
 import { optimisticUpdate } from "."
-import { globalStateContext } from "../context.svelte"
+import { globalStateContext } from "../state/global.svelte"
 
 export class GamepadQuery {
   gamepadButtons: ResourceReturn<number[]>

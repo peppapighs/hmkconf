@@ -24,7 +24,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { toast } from "svelte-sonner"
   import type { HTMLAttributes } from "svelte/elements"
   import z from "zod"
-  import { KeyboardConfig } from "../lib/keyboard-config.svelte"
+  import { KeyboardConfig } from "../profile-file/keyboard-config.svelte"
   import { profileQueryContext } from "../queries/profile-query.svelte"
 
   const {

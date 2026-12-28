@@ -15,14 +15,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import * as Tooltip from "#lib/components/ui/tooltip/index.js"
+  import { gamepadQueryContext } from "#lib/configurator/queries/gamepad-query.svelte.js"
+  import { displayDistance } from "#lib/distance.js"
+  import { clamp } from "#lib/utils.js"
   import {
     CURVE_VIEW_HEIGHT,
     CURVE_VIEW_WIDTH,
     viewCurveToAnalog,
-  } from "#lib/configurator/lib/gamepad.js"
-  import { gamepadQueryContext } from "#lib/configurator/queries/gamepad-query.svelte.js"
-  import { displayDistance } from "#lib/distance.js"
-  import { clamp } from "#lib/utils.js"
+  } from "../metadata"
   import { analogCurveStateContext } from "./context.svelte"
 
   const { index }: { index: number } = $props()

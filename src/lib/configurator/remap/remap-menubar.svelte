@@ -14,12 +14,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyboardEditor from "#lib/components/keyboard-editor/index.js"
   import LayerSelect from "#lib/components/layer-select.svelte"
   import { Button } from "#lib/components/ui/button/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
-  import { globalStateContext, remapStateContext } from "../context.svelte"
+  import * as KeyboardEditor from "../keyboard-editor"
   import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { globalStateContext } from "../state/global.svelte"
+  import { remapStateContext } from "./context.svelte"
 
   const { profile } = $derived(globalStateContext.get())
   const remapState = remapStateContext.get()

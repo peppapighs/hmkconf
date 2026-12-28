@@ -14,15 +14,14 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type { GetKeymapParams, SetKeymapParams } from "#lib/keyboard/index.js"
-import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
+import type { KeyboardMetadata } from "../metadata"
+import type { GetKeymapParams, SetKeymapParams } from "./params"
 
 const GET_KEYMAP_MAX_ENTRIES = 63
 
 export async function getKeymap(
-  commander: Commander,
+  commander: HMK_Commander,
   { numLayers, numKeys }: KeyboardMetadata,
   { profile }: GetKeymapParams,
 ) {
@@ -50,7 +49,7 @@ export async function getKeymap(
 const SET_KEYMAP_MAX_ENTRIES = 59
 
 export async function setKeymap(
-  commander: Commander,
+  commander: HMK_Commander,
   { profile, layer, offset, data }: SetKeymapParams,
 ) {
   for (let i = 0; i < data.length; i += SET_KEYMAP_MAX_ENTRIES) {

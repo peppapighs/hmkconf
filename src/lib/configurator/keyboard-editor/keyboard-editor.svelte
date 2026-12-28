@@ -14,9 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
+  import { ResizablePaneGroup } from "#lib/components/ui/resizable/index.js"
   import { cn } from "#lib/utils.js"
   import type { ComponentProps } from "svelte"
-  import { ResizablePaneGroup } from "../ui/resizable"
 
   const {
     children,

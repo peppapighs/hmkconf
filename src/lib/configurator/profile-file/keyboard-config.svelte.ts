@@ -13,19 +13,21 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardConfigSchema } from "#lib/keyboard/config.js"
 import { keyboardContext } from "#lib/keyboard/index.js"
 import { HMK_AKType } from "#lib/libhmk/advanced-keys.js"
-import { HMK_FIRMWARE_MAX_VERSION } from "#lib/libhmk/index.js"
-import { isFeatureAvailable } from "#lib/utils.js"
+import {
+  HMK_FIRMWARE_MAX_VERSION,
+  isFeatureAvailable,
+} from "#lib/libhmk/index.js"
 import { SvelteDate } from "svelte/reactivity"
-import { globalStateContext } from "../context.svelte"
 import { actuationQueryContext } from "../queries/actuation-query.svelte"
 import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
 import { gamepadQueryContext } from "../queries/gamepad-query.svelte"
 import { keymapQueryContext } from "../queries/keymap-query.svelte"
 import { macrosQueryContext } from "../queries/macros-query.svelte"
 import { tickRateQueryContext } from "../queries/tick-rate-query.svelte"
+import { globalStateContext } from "../state/global.svelte"
+import { keyboardConfigSchema } from "./schema"
 
 export class KeyboardConfig {
   #keyboard = keyboardContext.get()

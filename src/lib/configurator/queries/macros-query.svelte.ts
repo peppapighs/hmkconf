@@ -13,11 +13,12 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardContext, type SetMacrosParams } from "#lib/keyboard/index.js"
+import { keyboardContext } from "#lib/keyboard/index.js"
+import type { SetMacrosParams } from "#lib/libhmk/commands/params.js"
 import type { HMK_MacroNode } from "#lib/libhmk/macro.js"
 import { Context, resource, type ResourceReturn } from "runed"
 import { optimisticUpdate } from "."
-import { globalStateContext } from "../context.svelte"
+import { globalStateContext } from "../state/global.svelte"
 
 export class MacrosQuery {
   macros: ResourceReturn<HMK_MacroNode[]>

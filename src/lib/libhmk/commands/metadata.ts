@@ -15,14 +15,13 @@
 
 import { DataViewReader } from "#lib/data-view-reader.js"
 import { uint32ToUInt8s } from "#lib/integer.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import { keyboardMetadataSchema } from "#lib/keyboard/metadata.js"
 import z from "zod"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
+import { keyboardMetadataSchema } from "../metadata"
 
 const GET_METADATA_MAX_ENTRIES = 59
 
-export async function getMetadata(commander: Commander) {
+export async function getMetadata(commander: HMK_Commander) {
   const compressedMetadata: number[] = []
   while (true) {
     const reader = new DataViewReader(

@@ -16,8 +16,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import * as Sidebar from "#lib/components/ui/sidebar/index.js"
   import { Tabs } from "bits-ui"
-  import { globalStateContext } from "../context.svelte"
-  import { sidebarTabGroups } from "../lib/layout"
+  import { globalStateContext } from "../state/global.svelte"
+  import { sidebarTabGroups } from "./tabs"
 
   const { tab } = $derived(globalStateContext.get())
 </script>

@@ -20,7 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import Switch from "#lib/components/switch.svelte"
   import { Button } from "#lib/components/ui/button/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
-  import { isFeatureAvailable } from "#lib/utils.js"
+  import { isFeatureAvailable } from "#lib/libhmk/index.js"
   import { toast } from "svelte-sonner"
   import { analogInfoQueryContext } from "../queries/analog-info-query.svelte"
   import { calibrationQueryContext } from "../queries/calibration.query.svelte"

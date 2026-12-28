@@ -21,7 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import * as RadioGroup from "#lib/components/ui/radio-group/index.js"
   import * as Tabs from "#lib/components/ui/tabs/index.js"
   import * as Tooltip from "#lib/components/ui/tooltip/index.js"
-  import { nullBindBehaviorMetadata } from "#lib/configurator/lib/advanced-keys.js"
+  import { nullBindBehaviorMetadata } from "#lib/configurator/advanced-keys/metadata.js"
   import {
     DEFAULT_BOTTOM_OUT_POINT,
     type HMK_AKNullBind,

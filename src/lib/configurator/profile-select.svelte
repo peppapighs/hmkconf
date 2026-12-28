@@ -18,8 +18,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import * as Select from "#lib/components/ui/select/index.js"
   import * as Tooltip from "#lib/components/ui/tooltip/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
-  import { globalStateContext } from "./context.svelte"
   import { profileQueryContext } from "./queries/profile-query.svelte"
+  import { globalStateContext } from "./state/global.svelte"
 
   const globalState = globalStateContext.get()
   const { profile } = $derived(globalState)

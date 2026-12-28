@@ -15,10 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import * as Tooltip from "#lib/components/ui/tooltip/index.js"
-  import {
-    CURVE_VIEW_HEIGHT,
-    CURVE_VIEW_WIDTH,
-  } from "#lib/configurator/lib/gamepad.js"
+  import { CURVE_VIEW_HEIGHT, CURVE_VIEW_WIDTH } from "../metadata"
   import { analogCurveStateContext } from "./context.svelte"
 
   const { viewCurve } = $derived(analogCurveStateContext.get())

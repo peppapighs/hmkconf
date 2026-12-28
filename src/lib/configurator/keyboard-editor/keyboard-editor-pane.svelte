@@ -14,8 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
+  import { ResizablePane } from "#lib/components/ui/resizable/index.js"
   import type { ComponentProps } from "svelte"
-  import { ResizablePane } from "../ui/resizable"
 
   const { children, ...props }: ComponentProps<typeof ResizablePane> = $props()
 </script>

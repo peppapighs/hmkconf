@@ -13,22 +13,12 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { analogCurvePresets } from "#lib/configurator/lib/gamepad.js"
 import { defaultActuation, type HMK_Actuation } from "#lib/libhmk/actuation.js"
 import {
   DEFAULT_TICK_RATE,
   defaultAdvancedKey,
   type HMK_AdvancedKey,
 } from "#lib/libhmk/advanced-keys.js"
-import {
-  HMK_GamepadButton,
-  type HMK_GamepadOptions,
-} from "#lib/libhmk/gamepad.js"
-import {
-  HMK_FIRMWARE_MAX_VERSION,
-  type HMK_Options,
-} from "#lib/libhmk/index.js"
-import { defaultMacroNode, type HMK_MacroNode } from "#lib/libhmk/macro.js"
 import type {
   DuplicateProfileParams,
   GetActuationMapParams,
@@ -38,7 +28,6 @@ import type {
   GetKeymapParams,
   GetMacrosParams,
   GetTickRateParams,
-  Keyboard,
   ResetProfileParams,
   SetActuationMapParams,
   SetAdvancedKeysParams,
@@ -48,8 +37,19 @@ import type {
   SetMacrosParams,
   SetOptionsParams,
   SetTickRateParams,
-} from "."
-import { demoMetadata } from "./metadata"
+} from "#lib/libhmk/commands/params.js"
+import {
+  defaultAnalogCurve,
+  HMK_GamepadButton,
+  type HMK_GamepadOptions,
+} from "#lib/libhmk/gamepad.js"
+import {
+  HMK_FIRMWARE_MAX_VERSION,
+  type HMK_Options,
+} from "#lib/libhmk/index.js"
+import { defaultMacroNode, type HMK_MacroNode } from "#lib/libhmk/macro.js"
+import type { Keyboard } from "."
+import { demoMetadata } from "./demo-metadata"
 
 const {
   adcResolution,
@@ -78,7 +78,7 @@ function defaultProfile(profile: number): DemoKeyboardProfileState {
     macros: Array(numMacroNodes).fill(defaultMacroNode),
     gamepadButtons: Array(numKeys).fill(HMK_GamepadButton.NONE),
     gamepadOptions: {
-      analogCurve: analogCurvePresets[0].curve,
+      analogCurve: defaultAnalogCurve,
       keyboardEnabled: true,
       gamepadOverride: false,
       squareJoystick: false,

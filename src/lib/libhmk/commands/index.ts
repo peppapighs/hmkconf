@@ -54,6 +54,14 @@ export enum HMK_Command {
 
 export const HMK_RAW_HID_EP_SIZE = 64
 
+export type HMK_Commander = {
+  sendCommand(options: {
+    command: HMK_Command
+    payload?: number[]
+    timeout?: number
+  }): Promise<DataView>
+}
+
 export const hmkAnalogInfoSchema = z.object({
   adcValue: uint16Schema,
   distance: uint8Schema,

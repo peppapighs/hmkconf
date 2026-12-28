@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { DKS_BIT_COLUMN_WIDTH } from "#lib/configurator/lib/advanced-keys.js"
+  import { DKS_BIT_COLUMN_WIDTH } from "#lib/configurator/advanced-keys/metadata.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
   import { numberNullable, stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"

@@ -14,15 +14,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyboardEditor from "#lib/components/keyboard-editor/index.js"
   import type { WithoutChildren } from "#lib/utils.js"
   import type { ComponentProps } from "svelte"
-  import { advancedKeysStateContext } from "../context.svelte"
+  import * as KeyboardEditor from "../keyboard-editor"
   import AdvancedKeysCreateMenu from "./advanced-keys-create-menu.svelte"
   import AdvancedKeysKeyboard from "./advanced-keys-keyboard.svelte"
   import AdvancedKeysMainMenu from "./advanced-keys-main-menu.svelte"
   import AdvancedKeysMenubar from "./advanced-keys-menubar.svelte"
   import AdvancedKeysConfigMenu from "./config-menu/config-menu.svelte"
+  import { advancedKeysStateContext } from "./context.svelte"
 
   const {
     ...props

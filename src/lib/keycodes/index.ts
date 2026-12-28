@@ -14,8 +14,8 @@
  */
 
 import { displayUInt16 } from "#lib/integer.js"
-import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
 import { Keycode, MO_GET_LAYER, PF_GET_PROFILE } from "#lib/libhmk/keycodes.js"
+import type { KeyboardMetadata } from "#lib/libhmk/metadata.js"
 import type { Component } from "svelte"
 import { advancedKeysKeycodeMetadata } from "./advanced-keys"
 import { basicKeycodeMetadata, basicKeycodes } from "./basic"

@@ -14,12 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import {
-    CURVE_VIEW_HEIGHT,
-    CURVE_VIEW_WIDTH,
-  } from "#lib/configurator/lib/gamepad.js"
   import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
+  import { CURVE_VIEW_HEIGHT, CURVE_VIEW_WIDTH } from "../metadata"
   import AnalogCurveDraggable from "./analog-curve-draggable.svelte"
   import AnalogCurveGraphic from "./analog-curve-graphic.svelte"
   import AnalogCurveLabels from "./analog-curve-labels.svelte"

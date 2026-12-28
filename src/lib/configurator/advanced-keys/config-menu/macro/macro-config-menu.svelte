@@ -22,7 +22,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import {
     findEmptyMacroNode,
     getMacroSequence,
-  } from "#lib/configurator/lib/advanced-keys.js"
+  } from "#lib/configurator/advanced-keys/metadata.js"
   import { macrosQueryContext } from "#lib/configurator/queries/macros-query.svelte.js"
   import type { HMK_AKMacro } from "#lib/libhmk/advanced-keys.js"
   import { Keycode } from "#lib/libhmk/keycodes.js"

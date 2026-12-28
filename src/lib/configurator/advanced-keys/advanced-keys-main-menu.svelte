@@ -19,11 +19,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import * as Empty from "#lib/components/ui/empty/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
   import { HMK_AKType } from "#lib/libhmk/advanced-keys.js"
-  import { isFeatureAvailable } from "#lib/utils.js"
-  import { advancedKeysStateContext } from "../context.svelte"
-  import { advancedKeyMetadata } from "../lib/advanced-keys"
+  import { isFeatureAvailable } from "#lib/libhmk/index.js"
   import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
   import AdvancedKeysActiveBinding from "./advanced-keys-active-binding.svelte"
+  import { advancedKeysStateContext } from "./context.svelte"
+  import { advancedKeyMetadata } from "./metadata"
 
   const advancedKeysState = advancedKeysStateContext.get()
   const {

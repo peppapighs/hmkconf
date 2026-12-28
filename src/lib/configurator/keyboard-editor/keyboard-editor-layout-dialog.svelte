@@ -15,13 +15,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import WrenchIcon from "@lucide/svelte/icons/wrench"
-  import { persistedStateContext } from "#lib/configurator/context.svelte.js"
+  import Switch from "#lib/components/switch.svelte"
+  import { buttonVariants } from "#lib/components/ui/button/index.js"
+  import { Label } from "#lib/components/ui/label/index.js"
+  import * as Popover from "#lib/components/ui/popover/index.js"
+  import * as Select from "#lib/components/ui/select/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
-  import Switch from "../switch.svelte"
-  import { buttonVariants } from "../ui/button"
-  import { Label } from "../ui/label"
-  import * as Popover from "../ui/popover"
-  import * as Select from "../ui/select"
+  import { persistedStateContext } from "../state/persisted"
 
   const persistedState = persistedStateContext.get()
   const { layoutOptions } = $derived(persistedState.current)

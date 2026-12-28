@@ -20,10 +20,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import * as Sidebar from "#lib/components/ui/sidebar/index.js"
   import { Tabs } from "bits-ui"
   import type { ComponentProps } from "svelte"
-  import { globalStateContext } from "./context.svelte"
-  import { MIN_WINDOW_HEIGHT, MIN_WINDOW_WIDTH } from "./lib/layout"
   import ProfileSelect from "./profile-select.svelte"
   import ConfiguratorSidebar from "./sidebar/sidebar.svelte"
+  import { globalStateContext } from "./state/global.svelte"
+
+  const MIN_WINDOW_WIDTH = 1024
+  const MIN_WINDOW_HEIGHT = 768
 
   const { children, ...props }: ComponentProps<typeof Sidebar.Provider> =
     $props()

@@ -14,9 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyboardEditor from "#lib/components/keyboard-editor/index.js"
   import type { WithoutChildren } from "#lib/utils.js"
   import type { ComponentProps } from "svelte"
+  import * as KeyboardEditor from "../keyboard-editor"
   import PerformanceKeyboard from "./performance-keyboard.svelte"
   import PerformanceMenu from "./performance-menu.svelte"
   import PerformanceMenubar from "./performance-menubar.svelte"

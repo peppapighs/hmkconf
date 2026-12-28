@@ -15,17 +15,16 @@
 
 import { DataViewReader } from "#lib/data-view-reader.js"
 import { uint16ToUInt8s } from "#lib/integer.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type { SetCalibrationParams } from "#lib/keyboard/index.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
 import type { HMK_Calibration } from ".."
+import type { SetCalibrationParams } from "./params"
 
-export async function recalibrate(commander: Commander) {
+export async function recalibrate(commander: HMK_Commander) {
   await commander.sendCommand({ command: HMK_Command.RECALIBRATE })
 }
 
 export async function getCalibration(
-  commander: Commander,
+  commander: HMK_Commander,
 ): Promise<HMK_Calibration> {
   const reader = new DataViewReader(
     await commander.sendCommand({ command: HMK_Command.GET_CALIBRATION }),
@@ -38,7 +37,7 @@ export async function getCalibration(
 }
 
 export async function setCalibration(
-  commander: Commander,
+  commander: HMK_Commander,
   {
     data: { initialRestValue, initialBottomOutThreshold },
   }: SetCalibrationParams,
@@ -52,7 +51,7 @@ export async function setCalibration(
   })
 }
 
-export async function saveCalibrationThreshold(commander: Commander) {
+export async function saveCalibrationThreshold(commander: HMK_Commander) {
   await commander.sendCommand({
     command: HMK_Command.SAVE_CALIBRATION_THRESHOLD,
     payload: [],

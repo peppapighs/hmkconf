@@ -14,14 +14,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import {
-    displayLayoutContext,
-    type DisplayLayout,
-  } from "#lib/configurator/context.svelte.js"
   import { unitToEM, unitToStyle } from "#lib/ui.js"
   import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { Snippet } from "svelte"
   import type { HTMLAttributes } from "svelte/elements"
+  import {
+    displayLayoutContext,
+    type DisplayLayout,
+  } from "../state/display-layout.svelte"
 
   const {
     class: className,

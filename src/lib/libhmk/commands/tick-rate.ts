@@ -14,15 +14,11 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type {
-  GetTickRateParams,
-  SetTickRateParams,
-} from "#lib/keyboard/index.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
+import type { GetTickRateParams, SetTickRateParams } from "./params"
 
 export async function getTickRate(
-  commander: Commander,
+  commander: HMK_Commander,
   { profile }: GetTickRateParams,
 ) {
   return new DataViewReader(
@@ -34,7 +30,7 @@ export async function getTickRate(
 }
 
 export async function setTickRate(
-  commander: Commander,
+  commander: HMK_Commander,
   { profile, data }: SetTickRateParams,
 ) {
   await commander.sendCommand({

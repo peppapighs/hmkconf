@@ -21,9 +21,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { unitToStyle } from "#lib/ui.js"
   import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
-  import { gamepadStateContext } from "../context.svelte"
-  import { gamepadButtons } from "../lib/gamepad"
   import { gamepadQueryContext } from "../queries/gamepad-query.svelte"
+  import { gamepadStateContext } from "./context.svelte"
+  import { gamepadButtons } from "./metadata"
 
   const {
     class: className,

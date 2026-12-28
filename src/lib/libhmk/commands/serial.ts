@@ -13,12 +13,11 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { Commander } from "#lib/keyboard/commander.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
 
 const SERIAL_MAX_LENGTH = 32
 
-export async function getSerial(commander: Commander) {
+export async function getSerial(commander: HMK_Commander) {
   const decoder = new TextDecoder("utf-8")
   const view = await commander.sendCommand({ command: HMK_Command.GET_SERIAL })
   return decoder

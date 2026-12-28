@@ -18,7 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import {
     DKS_ACTION_SIZE,
     getDKSIntervalLeft,
-  } from "#lib/configurator/lib/advanced-keys.js"
+  } from "#lib/configurator/advanced-keys/metadata.js"
   import type {
     HMK_AKDynamicKeystroke,
     HMK_DKSAction,

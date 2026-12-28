@@ -16,9 +16,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import { keyboardContext, type Keyboard } from "#lib/keyboard/index.js"
   import { Tabs } from "bits-ui"
-  import { setConfiguratorStateContext } from "./context.svelte"
   import ConfiguratorLayout from "./layout.svelte"
   import { setConfiguratorQueryContext } from "./queries"
+  import { setConfiguratorStateContext } from "./state"
 
   const { keyboard }: { keyboard: Keyboard } = $props()
 

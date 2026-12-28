@@ -14,19 +14,15 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type {
-  GetActuationMapParams,
-  SetActuationMapParams,
-} from "#lib/keyboard/index.js"
-import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
 import type { HMK_Actuation } from "../actuation"
+import type { KeyboardMetadata } from "../metadata"
+import type { GetActuationMapParams, SetActuationMapParams } from "./params"
 
 const GET_ACTUATION_MAP_MAX_ENTRIES = 15
 
 export async function getActuationMap(
-  commander: Commander,
+  commander: HMK_Commander,
   { numKeys }: KeyboardMetadata,
   { profile }: GetActuationMapParams,
 ) {
@@ -55,7 +51,7 @@ export async function getActuationMap(
 const SET_ACTUATION_MAP_MAX_ENTRIES = 15
 
 export async function setActuationMap(
-  commander: Commander,
+  commander: HMK_Commander,
   { profile, offset, data }: SetActuationMapParams,
 ) {
   for (let i = 0; i < data.length; i += SET_ACTUATION_MAP_MAX_ENTRIES) {

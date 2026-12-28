@@ -55,6 +55,13 @@ export const hmkGamepadAnalogCurveSchema = z
 
 export type HMK_GamepadAnalogCurve = z.infer<typeof hmkGamepadAnalogCurveSchema>
 
+export const defaultAnalogCurve: HMK_GamepadAnalogCurve = [
+  { x: 4, y: 20 },
+  { x: 85, y: 95 },
+  { x: 165, y: 170 },
+  { x: 255, y: 255 },
+]
+
 export const hmkGamepadOptionsSchema = z.object({
   analogCurve: hmkGamepadAnalogCurveSchema,
   keyboardEnabled: z.boolean(),

@@ -14,14 +14,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { KeyboardEditorKeyboard } from "#lib/components/keyboard-editor/index.js"
   import * as KeycodeButton from "#lib/components/keycode-button/index.js"
   import { defaultAdvancedKey, HMK_AKType } from "#lib/libhmk/advanced-keys.js"
   import { Toggle } from "bits-ui"
-  import { advancedKeysStateContext } from "../context.svelte"
-  import { getAdvancedKeyMetadata } from "../lib/advanced-keys"
+  import { KeyboardEditorKeyboard } from "../keyboard-editor"
   import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
   import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { advancedKeysStateContext } from "./context.svelte"
+  import { getAdvancedKeyMetadata } from "./metadata"
 
   const advancedKeysState = advancedKeysStateContext.get()
   const { layer, index, create } = $derived(advancedKeysState)

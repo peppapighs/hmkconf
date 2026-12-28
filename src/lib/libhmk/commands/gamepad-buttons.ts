@@ -14,18 +14,14 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type {
-  GetGamepadButtonsParams,
-  SetGamepadButtonsParams,
-} from "#lib/keyboard/index.js"
-import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
+import type { KeyboardMetadata } from "../metadata"
+import type { GetGamepadButtonsParams, SetGamepadButtonsParams } from "./params"
 
 const GET_GAMEPAD_BUTTONS_MAX_ENTRIES = 63
 
 export async function getGamepadButtons(
-  commander: Commander,
+  commander: HMK_Commander,
   { numKeys }: KeyboardMetadata,
   { profile }: GetGamepadButtonsParams,
 ) {
@@ -53,7 +49,7 @@ export async function getGamepadButtons(
 const SET_GAMEPAD_BUTTONS_MAX_ENTRIES = 59
 
 export async function setGamepadButtons(
-  commander: Commander,
+  commander: HMK_Commander,
   { profile, offset, data }: SetGamepadButtonsParams,
 ) {
   for (let i = 0; i < data.length; i += SET_GAMEPAD_BUTTONS_MAX_ENTRIES) {

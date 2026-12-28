@@ -13,13 +13,13 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  keyboardContext,
-  type DuplicateProfileParams,
-  type ResetProfileParams,
-} from "#lib/keyboard/index.js"
+import { keyboardContext } from "#lib/keyboard/index.js"
+import type {
+  DuplicateProfileParams,
+  ResetProfileParams,
+} from "#lib/libhmk/commands/params.js"
 import { Context, resource, type ResourceReturn } from "runed"
-import { globalStateContext } from "../context.svelte"
+import { globalStateContext } from "../state/global.svelte"
 import { actuationQueryContext } from "./actuation-query.svelte"
 import { advancedKeysQueryContext } from "./advanced-keys-query.svelte"
 import { calibrationQueryContext } from "./calibration.query.svelte"

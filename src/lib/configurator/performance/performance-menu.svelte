@@ -23,8 +23,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     type HMK_Actuation,
   } from "#lib/libhmk/actuation.js"
   import { setToIntervals } from "#lib/utils.js"
-  import { performanceStateContext } from "../context.svelte"
   import { actuationQueryContext } from "../queries/actuation-query.svelte"
+  import { performanceStateContext } from "./context.svelte"
 
   const { keys } = $derived(performanceStateContext.get())
 

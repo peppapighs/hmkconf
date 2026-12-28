@@ -14,16 +14,12 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type {
-  GetGamepadOptionsParams,
-  SetGamepadOptionsParams,
-} from "#lib/keyboard/index.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
 import type { HMK_GamepadOptions } from "../gamepad"
+import type { GetGamepadOptionsParams, SetGamepadOptionsParams } from "./params"
 
 export async function getGamepadOptions(
-  commander: Commander,
+  commander: HMK_Commander,
   { profile }: GetGamepadOptionsParams,
 ): Promise<HMK_GamepadOptions> {
   const reader = new DataViewReader(
@@ -49,7 +45,7 @@ export async function getGamepadOptions(
 }
 
 export async function setGamepadOptions(
-  commander: Commander,
+  commander: HMK_Commander,
   {
     profile,
     data: {

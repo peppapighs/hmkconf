@@ -13,10 +13,11 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardContext, type SetTickRateParams } from "#lib/keyboard/index.js"
+import { keyboardContext } from "#lib/keyboard/index.js"
+import type { SetTickRateParams } from "#lib/libhmk/commands/params.js"
 import { Context, resource, type ResourceReturn } from "runed"
 import { optimisticUpdate } from "."
-import { globalStateContext } from "../context.svelte"
+import { globalStateContext } from "../state/global.svelte"
 
 export class TickRateQuery {
   tickRate: ResourceReturn<number>

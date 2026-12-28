@@ -23,13 +23,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { unitToStyle } from "#lib/ui.js"
   import { stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
-  import { advancedKeysStateContext } from "../context.svelte"
-  import {
-    createAdvancedKey,
-    getAdvancedKeyMetadata,
-  } from "../lib/advanced-keys"
   import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
   import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { advancedKeysStateContext } from "./context.svelte"
+  import { createAdvancedKey, getAdvancedKeyMetadata } from "./metadata"
 
   const { metadata } = keyboardContext.get()
   const advancedKeysState = advancedKeysStateContext.get()

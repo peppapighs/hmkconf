@@ -13,10 +13,14 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { HMK_Command, HMK_RAW_HID_EP_SIZE } from "#lib/libhmk/commands/index.js"
+import {
+  HMK_Command,
+  HMK_RAW_HID_EP_SIZE,
+  type HMK_Commander,
+} from "#lib/libhmk/commands/index.js"
 import { TaskQueue } from "#lib/task-queue.js"
 
-export class Commander {
+export class Commander implements HMK_Commander {
   hidDevice: HIDDevice
   #taskQueue = new TaskQueue()
   #responseQueue: DataView[] = []

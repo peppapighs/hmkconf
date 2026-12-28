@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { bitmapToIntervals } from "#lib/configurator/lib/advanced-keys.js"
+import { bitmapToIntervals } from "#lib/configurator/advanced-keys/metadata.js"
 import { HMK_DKSAction } from "#lib/libhmk/advanced-keys.js"
 import { Context } from "runed"
 

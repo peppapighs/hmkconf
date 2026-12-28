@@ -16,44 +16,31 @@
 import type { HMK_Actuation } from "#lib/libhmk/actuation.js"
 import type { HMK_AdvancedKey } from "#lib/libhmk/advanced-keys.js"
 import type { HMK_AnalogInfo } from "#lib/libhmk/commands/index.js"
+import type {
+  DuplicateProfileParams,
+  GetActuationMapParams,
+  GetAdvancedKeysParams,
+  GetGamepadButtonsParams,
+  GetGamepadOptionsParams,
+  GetKeymapParams,
+  GetMacrosParams,
+  GetTickRateParams,
+  ResetProfileParams,
+  SetActuationMapParams,
+  SetAdvancedKeysParams,
+  SetCalibrationParams,
+  SetGamepadButtonsParams,
+  SetGamepadOptionsParams,
+  SetKeymapParams,
+  SetMacrosParams,
+  SetOptionsParams,
+  SetTickRateParams,
+} from "#lib/libhmk/commands/params.js"
 import type { HMK_GamepadOptions } from "#lib/libhmk/gamepad.js"
 import type { HMK_Calibration, HMK_Options } from "#lib/libhmk/index.js"
 import type { HMK_MacroNode } from "#lib/libhmk/macro.js"
+import type { KeyboardMetadata } from "#lib/libhmk/metadata.js"
 import { Context } from "runed"
-import type { KeyboardMetadata } from "./metadata"
-
-type SetParams<T> = { data: T }
-
-export type SetCalibrationParams = SetParams<HMK_Calibration>
-
-export type SetOptionsParams = SetParams<HMK_Options>
-
-export type ResetProfileParams = { profile: number }
-export type DuplicateProfileParams = { profile: number; srcProfile: number }
-
-type GetProfileParams = { profile: number }
-type SetProfileParams<T> = { profile: number; data: T }
-type SetProfileArrayParams<T> = { profile: number; offset: number; data: T[] }
-
-export type GetKeymapParams = GetProfileParams
-export type SetKeymapParams = SetProfileArrayParams<number> & { layer: number }
-
-export type GetActuationMapParams = GetProfileParams
-export type SetActuationMapParams = SetProfileArrayParams<HMK_Actuation>
-
-export type GetAdvancedKeysParams = GetProfileParams
-export type SetAdvancedKeysParams = SetProfileArrayParams<HMK_AdvancedKey>
-
-export type GetTickRateParams = GetProfileParams
-export type SetTickRateParams = SetProfileParams<number>
-
-export type GetMacrosParams = GetProfileParams
-export type SetMacrosParams = SetProfileArrayParams<HMK_MacroNode>
-
-export type GetGamepadButtonsParams = GetProfileParams
-export type SetGamepadButtonsParams = SetProfileArrayParams<number>
-export type GetGamepadOptionsParams = GetProfileParams
-export type SetGamepadOptionsParams = SetProfileParams<HMK_GamepadOptions>
 
 export type KeyboardState = {
   id: string

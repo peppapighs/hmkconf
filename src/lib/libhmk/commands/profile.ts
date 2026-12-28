@@ -14,21 +14,17 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type {
-  DuplicateProfileParams,
-  ResetProfileParams,
-} from "#lib/keyboard/index.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
+import type { DuplicateProfileParams, ResetProfileParams } from "./params"
 
-export async function getProfile(commander: Commander) {
+export async function getProfile(commander: HMK_Commander) {
   return new DataViewReader(
     await commander.sendCommand({ command: HMK_Command.GET_PROFILE }),
   ).uint8()
 }
 
 export async function resetProfile(
-  commander: Commander,
+  commander: HMK_Commander,
   { profile }: ResetProfileParams,
 ) {
   await commander.sendCommand({
@@ -38,7 +34,7 @@ export async function resetProfile(
 }
 
 export async function duplicateProfile(
-  commander: Commander,
+  commander: HMK_Commander,
   { profile, srcProfile }: DuplicateProfileParams,
 ) {
   await commander.sendCommand({

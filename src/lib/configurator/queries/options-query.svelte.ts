@@ -13,7 +13,8 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardContext, type SetOptionsParams } from "#lib/keyboard/index.js"
+import { keyboardContext } from "#lib/keyboard/index.js"
+import type { SetOptionsParams } from "#lib/libhmk/commands/params.js"
 import type { HMK_Options } from "#lib/libhmk/index.js"
 import { Context, resource, type ResourceReturn } from "runed"
 import { optimisticUpdate } from "."

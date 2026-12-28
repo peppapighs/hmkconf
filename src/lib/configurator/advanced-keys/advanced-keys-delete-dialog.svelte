@@ -21,9 +21,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     type HMK_AdvancedKey,
   } from "#lib/libhmk/advanced-keys.js"
   import type { ComponentProps } from "svelte"
-  import { advancedKeysStateContext } from "../context.svelte"
-  import { getAdvancedKeyMetadata } from "../lib/advanced-keys"
   import { advancedKeysQueryContext } from "../queries/advanced-keys-query.svelte"
+  import { advancedKeysStateContext } from "./context.svelte"
+  import { getAdvancedKeyMetadata } from "./metadata"
 
   const {
     children,

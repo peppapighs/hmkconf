@@ -14,14 +14,13 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
-import { HMK_Command, type HMK_AnalogInfo } from "."
+import { HMK_Command, type HMK_AnalogInfo, type HMK_Commander } from "."
+import type { KeyboardMetadata } from "../metadata"
 
 const ANALOG_INFO_MAX_ENTRIES = 21
 
 export async function analogInfo(
-  commander: Commander,
+  commander: HMK_Commander,
   { numKeys }: KeyboardMetadata,
 ): Promise<HMK_AnalogInfo[]> {
   const ret = []

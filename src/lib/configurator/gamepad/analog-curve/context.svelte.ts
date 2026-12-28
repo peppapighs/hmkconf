@@ -13,12 +13,9 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {
-  analogCurvePresets,
-  analogCurveToView,
-} from "#lib/configurator/lib/gamepad.js"
 import { gamepadQueryContext } from "#lib/configurator/queries/gamepad-query.svelte.js"
 import { Context } from "runed"
+import { analogCurvePresets, analogCurveToView } from "../metadata"
 
 export class AnalogCurveState {
   viewCurve: { x: number; y: number }[] = $state(

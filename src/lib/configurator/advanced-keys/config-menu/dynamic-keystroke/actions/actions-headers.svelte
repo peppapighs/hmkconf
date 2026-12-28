@@ -19,7 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     DKS_ACTION_SIZE,
     DKS_ROW_PADDING,
     dynamicKeystrokeHeaders,
-  } from "#lib/configurator/lib/advanced-keys.js"
+  } from "#lib/configurator/advanced-keys/metadata.js"
 </script>
 
 <div class="grid place-items-center" style:grid-area="bindings">

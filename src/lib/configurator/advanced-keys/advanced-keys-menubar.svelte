@@ -14,9 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyboardEditor from "#lib/components/keyboard-editor/index.js"
   import LayerSelect from "#lib/components/layer-select.svelte"
-  import { advancedKeysStateContext } from "../context.svelte"
+  import * as KeyboardEditor from "../keyboard-editor"
+  import { advancedKeysStateContext } from "./context.svelte"
 
   const advancedKeysState = advancedKeysStateContext.get()
   const { layer, index, create } = $derived(advancedKeysState)

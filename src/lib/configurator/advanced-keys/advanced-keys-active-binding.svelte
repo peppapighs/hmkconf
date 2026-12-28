@@ -26,15 +26,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { Snippet } from "svelte"
   import type { HTMLAttributes } from "svelte/elements"
-  import { advancedKeysStateContext } from "../context.svelte"
+  import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { macrosQueryContext } from "../queries/macros-query.svelte"
+  import AdvancedKeysDeleteDialog from "./advanced-keys-delete-dialog.svelte"
+  import { advancedKeysStateContext } from "./context.svelte"
   import {
     getAdvancedKeyMetadata,
     getMacroSequence,
     getNullBindBehaviorMetadata,
-  } from "../lib/advanced-keys"
-  import { keymapQueryContext } from "../queries/keymap-query.svelte"
-  import { macrosQueryContext } from "../queries/macros-query.svelte"
-  import AdvancedKeysDeleteDialog from "./advanced-keys-delete-dialog.svelte"
+  } from "./metadata"
 
   const {
     class: className,

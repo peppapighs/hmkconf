@@ -15,12 +15,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import AreaSelect from "#lib/components/area-select.svelte"
-  import { KeyboardEditorKeyboard } from "#lib/components/keyboard-editor/index.js"
   import * as KeycodeButton from "#lib/components/keycode-button/index.js"
   import { ToggleGroup } from "bits-ui"
-  import { performanceStateContext } from "../context.svelte"
+  import { KeyboardEditorKeyboard } from "../keyboard-editor"
   import { actuationQueryContext } from "../queries/actuation-query.svelte"
   import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { performanceStateContext } from "./context.svelte"
   import PerformanceKeyButton from "./performance-key-button.svelte"
 
   const performanceState = performanceStateContext.get()

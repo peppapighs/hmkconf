@@ -44,6 +44,26 @@ import { getKeymap, setKeymap } from "#lib/libhmk/commands/keymap.js"
 import { getMacros, setMacros } from "#lib/libhmk/commands/macros.js"
 import { getMetadata } from "#lib/libhmk/commands/metadata.js"
 import { getOptions, setOptions } from "#lib/libhmk/commands/options.js"
+import type {
+  DuplicateProfileParams,
+  GetActuationMapParams,
+  GetAdvancedKeysParams,
+  GetGamepadButtonsParams,
+  GetGamepadOptionsParams,
+  GetKeymapParams,
+  GetMacrosParams,
+  GetTickRateParams,
+  ResetProfileParams,
+  SetActuationMapParams,
+  SetAdvancedKeysParams,
+  SetCalibrationParams,
+  SetGamepadButtonsParams,
+  SetGamepadOptionsParams,
+  SetKeymapParams,
+  SetMacrosParams,
+  SetOptionsParams,
+  SetTickRateParams,
+} from "#lib/libhmk/commands/params.js"
 import {
   duplicateProfile,
   getProfile,
@@ -57,30 +77,10 @@ import {
   HMK_DEVICE_USAGE_PAGE,
   HMK_FIRMWARE_MIN_VERSION,
 } from "#lib/libhmk/index.js"
+import type { KeyboardMetadata } from "#lib/libhmk/metadata.js"
 import { displayVersion, isWebHIDSSupported } from "#lib/utils.js"
-import type {
-  DuplicateProfileParams,
-  GetActuationMapParams,
-  GetAdvancedKeysParams,
-  GetGamepadButtonsParams,
-  GetGamepadOptionsParams,
-  GetKeymapParams,
-  GetMacrosParams,
-  GetTickRateParams,
-  Keyboard,
-  ResetProfileParams,
-  SetActuationMapParams,
-  SetAdvancedKeysParams,
-  SetCalibrationParams,
-  SetGamepadButtonsParams,
-  SetGamepadOptionsParams,
-  SetKeymapParams,
-  SetMacrosParams,
-  SetOptionsParams,
-  SetTickRateParams,
-} from "."
+import type { Keyboard } from "."
 import { Commander } from "./commander"
-import type { KeyboardMetadata } from "./metadata"
 
 type HMKKeyboardProps = {
   id: string

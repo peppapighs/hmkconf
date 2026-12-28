@@ -13,9 +13,8 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { Commander } from "#lib/keyboard/commander.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
 
-export async function bootloader(commander: Commander) {
+export async function bootloader(commander: HMK_Commander) {
   await commander.sendCommand({ command: HMK_Command.BOOTLOADER })
 }

@@ -16,8 +16,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
   import KeycodeAccordion from "#lib/components/keycode-accordion.svelte"
-  import { displayLayoutContext, remapStateContext } from "../context.svelte"
   import { keymapQueryContext } from "../queries/keymap-query.svelte"
+  import { displayLayoutContext } from "../state/display-layout.svelte"
+  import { remapStateContext } from "./context.svelte"
 
   const allKeys = $derived(
     displayLayoutContext.get().displayKeys.map(({ key }) => key),

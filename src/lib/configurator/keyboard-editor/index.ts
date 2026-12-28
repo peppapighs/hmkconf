@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { ResizableHandle as Handle } from "../ui/resizable"
+import { ResizableHandle as Handle } from "#lib/components/ui/resizable/index.js"
 import Container from "./keyboard-editor-container.svelte"
 import Keyboard from "./keyboard-editor-keyboard.svelte"
 import LayoutDialog from "./keyboard-editor-layout-dialog.svelte"

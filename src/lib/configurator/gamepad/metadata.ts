@@ -14,6 +14,7 @@
  */
 
 import {
+  defaultAnalogCurve,
   HMK_GamepadButton,
   type HMK_GamepadAnalogCurve,
 } from "#lib/libhmk/gamepad.js"
@@ -58,12 +59,7 @@ export type GamepadAnalogCurvePreset = {
 export const analogCurvePresets: GamepadAnalogCurvePreset[] = [
   {
     name: "Linear",
-    curve: [
-      { x: 4, y: 20 },
-      { x: 85, y: 95 },
-      { x: 165, y: 170 },
-      { x: 255, y: 255 },
-    ],
+    curve: defaultAnalogCurve,
   },
   {
     name: "Aggressive",

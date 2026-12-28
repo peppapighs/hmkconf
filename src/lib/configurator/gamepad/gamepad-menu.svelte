@@ -16,8 +16,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import { Badge } from "#lib/components/ui/badge/index.js"
   import * as Tabs from "#lib/components/ui/tabs/index.js"
-  import { gamepadStateContext } from "../context.svelte"
   import { optionsQueryContext } from "../queries/options-query.svelte"
+  import { gamepadStateContext } from "./context.svelte"
   import GamepadAnalogTab from "./gamepad-analog-tab.svelte"
   import GamepadSetupTab from "./gamepad-setup-tab.svelte"
 

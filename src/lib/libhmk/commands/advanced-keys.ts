@@ -15,15 +15,11 @@
 
 import { DataViewReader } from "#lib/data-view-reader.js"
 import { uint16ToUInt8s } from "#lib/integer.js"
-import type { Commander } from "#lib/keyboard/commander.js"
-import type {
-  GetAdvancedKeysParams,
-  SetAdvancedKeysParams,
-} from "#lib/keyboard/index.js"
-import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
-import { isFeatureAvailable } from "#lib/utils.js"
-import { HMK_Command } from "."
+import { HMK_Command, type HMK_Commander } from "."
+import { isFeatureAvailable } from ".."
 import { HMK_AKType, type HMK_AdvancedKey } from "../advanced-keys"
+import type { KeyboardMetadata } from "../metadata"
+import type { GetAdvancedKeysParams, SetAdvancedKeysParams } from "./params"
 
 function getAdvancedKeySize(
   firmwareVersion: number,
@@ -47,7 +43,7 @@ function getAdvancedKeySize(
 
 export async function getAdvancedKeys(
   firmwareVersion: number,
-  commander: Commander,
+  commander: HMK_Commander,
   keyboardMetadata: KeyboardMetadata,
   { profile }: GetAdvancedKeysParams,
 ) {
@@ -166,7 +162,7 @@ export async function getAdvancedKeys(
 
 export async function setAdvancedKeys(
   firmwareVersion: number,
-  commander: Commander,
+  commander: HMK_Commander,
   keyboardMetadata: KeyboardMetadata,
   { profile, offset, data }: SetAdvancedKeysParams,
 ) {
