@@ -15,8 +15,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import WrenchIcon from "@lucide/svelte/icons/wrench"
-  import { persistedStateContext } from "$lib/configurator/context.svelte"
-  import { keyboardContext } from "$lib/keyboard"
+  import { persistedStateContext } from "#lib/configurator/context.svelte.js"
+  import { keyboardContext } from "#lib/keyboard/index.js"
   import Switch from "../switch.svelte"
   import { buttonVariants } from "../ui/button"
   import { Label } from "../ui/label"

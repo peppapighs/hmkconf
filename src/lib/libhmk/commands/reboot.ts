@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { Commander } from "$lib/keyboard/commander"
+import type { Commander } from "#lib/keyboard/commander.js"
 import { HMK_Command } from "."
 
 export async function reboot(commander: Commander) {

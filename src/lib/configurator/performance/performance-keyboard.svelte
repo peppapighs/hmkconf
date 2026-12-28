@@ -14,9 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import AreaSelect from "$lib/components/area-select.svelte"
-  import { KeyboardEditorKeyboard } from "$lib/components/keyboard-editor"
-  import * as KeycodeButton from "$lib/components/keycode-button"
+  import AreaSelect from "#lib/components/area-select.svelte"
+  import { KeyboardEditorKeyboard } from "#lib/components/keyboard-editor/index.js"
+  import * as KeycodeButton from "#lib/components/keycode-button/index.js"
   import { ToggleGroup } from "bits-ui"
   import { performanceStateContext } from "../context.svelte"
   import { actuationQueryContext } from "../queries/actuation-query.svelte"

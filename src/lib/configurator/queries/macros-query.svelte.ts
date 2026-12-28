@@ -13,8 +13,8 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardContext, type SetMacrosParams } from "$lib/keyboard"
-import type { HMK_MacroNode } from "$lib/libhmk/macro"
+import { keyboardContext, type SetMacrosParams } from "#lib/keyboard/index.js"
+import type { HMK_MacroNode } from "#lib/libhmk/macro.js"
 import { Context, resource, type ResourceReturn } from "runed"
 import { optimisticUpdate } from "."
 import { globalStateContext } from "../context.svelte"

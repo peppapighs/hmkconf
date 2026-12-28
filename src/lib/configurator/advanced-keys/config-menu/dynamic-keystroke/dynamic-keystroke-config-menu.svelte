@@ -14,8 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import * as Tabs from "$lib/components/ui/tabs"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import * as Tabs from "#lib/components/ui/tabs/index.js"
   import KeyTesterTab from "../key-tester-tab.svelte"
   import TickRateSlider from "../tick-rate-slider.svelte"
   import DynamicKeystrokeActions from "./actions/actions.svelte"

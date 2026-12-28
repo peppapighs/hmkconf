@@ -13,11 +13,11 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardContext } from "$lib/keyboard"
-import { keyboardConfigSchema } from "$lib/keyboard/config"
-import { HMK_FIRMWARE_MAX_VERSION } from "$lib/libhmk"
-import { HMK_AKType } from "$lib/libhmk/advanced-keys"
-import { isFeatureAvailable } from "$lib/utils"
+import { keyboardConfigSchema } from "#lib/keyboard/config.js"
+import { keyboardContext } from "#lib/keyboard/index.js"
+import { HMK_AKType } from "#lib/libhmk/advanced-keys.js"
+import { HMK_FIRMWARE_MAX_VERSION } from "#lib/libhmk/index.js"
+import { isFeatureAvailable } from "#lib/utils.js"
 import { SvelteDate } from "svelte/reactivity"
 import { globalStateContext } from "../context.svelte"
 import { actuationQueryContext } from "../queries/actuation-query.svelte"

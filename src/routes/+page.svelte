@@ -16,14 +16,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import CableIcon from "@lucide/svelte/icons/cable"
   import ShapesIcon from "@lucide/svelte/icons/shapes"
-  import screenshotDark from "$lib/assets/screenshot-dark.png"
-  import screenshot from "$lib/assets/screenshot.png"
-  import Footer from "$lib/components/footer.svelte"
-  import { Button } from "$lib/components/ui/button"
-  import Configurator from "$lib/configurator/configurator.svelte"
-  import type { Keyboard } from "$lib/keyboard"
-  import { connect } from "$lib/keyboard/hmk-keyboard.svelte"
-  import { HMK_FIRMWARE_MAX_VERSION } from "$lib/libhmk"
+  import screenshotDark from "#lib/assets/screenshot-dark.png"
+  import screenshot from "#lib/assets/screenshot.png"
+  import Footer from "#lib/components/footer.svelte"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import Configurator from "#lib/configurator/configurator.svelte"
+  import { connect } from "#lib/keyboard/hmk-keyboard.svelte.js"
+  import type { Keyboard } from "#lib/keyboard/index.js"
+  import { HMK_FIRMWARE_MAX_VERSION } from "#lib/libhmk/index.js"
   import { toast } from "svelte-sonner"
 
   let keyboard: Keyboard | null = $state(null)

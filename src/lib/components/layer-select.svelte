@@ -14,8 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { keyboardContext } from "$lib/keyboard"
-  import { cn, type WithoutChildren } from "$lib/utils"
+  import { keyboardContext } from "#lib/keyboard/index.js"
+  import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import * as ToggleGroup from "./ui/toggle-group"
 

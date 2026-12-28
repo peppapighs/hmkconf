@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { cn, type WithoutChildren } from "$lib/utils"
+  import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import FixedScrollArea from "../fixed-scroll-area.svelte"
   import { Badge } from "../ui/badge"

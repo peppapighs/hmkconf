@@ -14,10 +14,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { KeyButton } from "$lib/components/key-button"
-  import { displayDistance } from "$lib/distance"
-  import type { HMK_Actuation } from "$lib/libhmk/actuation"
-  import type { WithoutChildrenOrChild } from "$lib/utils"
+  import { KeyButton } from "#lib/components/key-button/index.js"
+  import { displayDistance } from "#lib/distance.js"
+  import type { HMK_Actuation } from "#lib/libhmk/actuation.js"
+  import type { WithoutChildrenOrChild } from "#lib/utils.js"
   import type { ComponentProps } from "svelte"
 
   const {

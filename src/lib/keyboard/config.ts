@@ -13,11 +13,11 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { uint8Schema, uint16Schema } from "$lib/integer"
-import { hmkActuationSchema } from "$lib/libhmk/actuation"
-import { hmkAdvancedKeySchema } from "$lib/libhmk/advanced-keys"
-import { hmkGamepadOptionsSchema } from "$lib/libhmk/gamepad"
-import { hmkMacroNodeSchema } from "$lib/libhmk/macro"
+import { uint8Schema, uint16Schema } from "#lib/integer.js"
+import { hmkActuationSchema } from "#lib/libhmk/actuation.js"
+import { hmkAdvancedKeySchema } from "#lib/libhmk/advanced-keys.js"
+import { hmkGamepadOptionsSchema } from "#lib/libhmk/gamepad.js"
+import { hmkMacroNodeSchema } from "#lib/libhmk/macro.js"
 import z from "zod"
 
 const ignoreOnError = <T>(schema: z.ZodType<T>) =>

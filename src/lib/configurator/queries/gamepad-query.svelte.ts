@@ -17,8 +17,8 @@ import {
   keyboardContext,
   type SetGamepadButtonsParams,
   type SetGamepadOptionsParams,
-} from "$lib/keyboard"
-import type { HMK_GamepadOptions } from "$lib/libhmk/gamepad"
+} from "#lib/keyboard/index.js"
+import type { HMK_GamepadOptions } from "#lib/libhmk/gamepad.js"
 import { Context, resource, type ResourceReturn } from "runed"
 import { optimisticUpdate } from "."
 import { globalStateContext } from "../context.svelte"

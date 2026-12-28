@@ -18,10 +18,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import ChevronsUpDownIcon from "@lucide/svelte/icons/chevrons-up-down"
   import KeyboardIcon from "@lucide/svelte/icons/keyboard"
   import LogOutIcon from "@lucide/svelte/icons/log-out"
-  import * as DropdownMenu from "$lib/components/ui/dropdown-menu"
-  import * as Sidebar from "$lib/components/ui/sidebar"
-  import { displayUInt16 } from "$lib/integer"
-  import { keyboardContext } from "$lib/keyboard"
+  import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js"
+  import * as Sidebar from "#lib/components/ui/sidebar/index.js"
+  import { displayUInt16 } from "#lib/integer.js"
+  import { keyboardContext } from "#lib/keyboard/index.js"
 
   const keyboard = keyboardContext.get()
   const {

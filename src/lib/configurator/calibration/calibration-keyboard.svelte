@@ -14,9 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyButton from "$lib/components/key-button"
-  import { KeyboardEditorKeyboard } from "$lib/components/keyboard-editor"
-  import { displayDistance } from "$lib/distance"
+  import * as KeyButton from "#lib/components/key-button/index.js"
+  import { KeyboardEditorKeyboard } from "#lib/components/keyboard-editor/index.js"
+  import { displayDistance } from "#lib/distance.js"
   import { analogInfoQueryContext } from "../queries/analog-info-query.svelte"
 
   const { current: analogInfo } = $derived(

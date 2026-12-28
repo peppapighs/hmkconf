@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn, type WithoutChildrenOrChild } from "$lib/utils.js"
+  import { cn, type WithoutChildrenOrChild } from "#lib/utils.js"
   import { Slider as SliderPrimitive } from "bits-ui"
 
   let {

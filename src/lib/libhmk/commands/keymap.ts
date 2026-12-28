@@ -13,10 +13,10 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
-import type { GetKeymapParams, SetKeymapParams } from "$lib/keyboard"
-import type { Commander } from "$lib/keyboard/commander"
-import type { KeyboardMetadata } from "$lib/keyboard/metadata"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import type { Commander } from "#lib/keyboard/commander.js"
+import type { GetKeymapParams, SetKeymapParams } from "#lib/keyboard/index.js"
+import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
 import { HMK_Command } from "."
 
 const GET_KEYMAP_MAX_ENTRIES = 63

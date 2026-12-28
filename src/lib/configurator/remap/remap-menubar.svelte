@@ -14,10 +14,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyboardEditor from "$lib/components/keyboard-editor"
-  import LayerSelect from "$lib/components/layer-select.svelte"
-  import { Button } from "$lib/components/ui/button"
-  import { keyboardContext } from "$lib/keyboard"
+  import * as KeyboardEditor from "#lib/components/keyboard-editor/index.js"
+  import LayerSelect from "#lib/components/layer-select.svelte"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import { keyboardContext } from "#lib/keyboard/index.js"
   import { globalStateContext, remapStateContext } from "../context.svelte"
   import { keymapQueryContext } from "../queries/keymap-query.svelte"
 

@@ -16,11 +16,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import SquarePenIcon from "@lucide/svelte/icons/square-pen"
   import TrashIcon from "@lucide/svelte/icons/trash"
-  import * as KeycodeButton from "$lib/components/keycode-button"
-  import { Button } from "$lib/components/ui/button"
-  import { HMK_AKType, type HMK_AdvancedKey } from "$lib/libhmk/advanced-keys"
-  import { unitToStyle } from "$lib/ui"
-  import { cn, type WithoutChildren } from "$lib/utils"
+  import * as KeycodeButton from "#lib/components/keycode-button/index.js"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import {
+    HMK_AKType,
+    type HMK_AdvancedKey,
+  } from "#lib/libhmk/advanced-keys.js"
+  import { unitToStyle } from "#lib/ui.js"
+  import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { Snippet } from "svelte"
   import type { HTMLAttributes } from "svelte/elements"
   import { advancedKeysStateContext } from "../context.svelte"

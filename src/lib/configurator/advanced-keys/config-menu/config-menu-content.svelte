@@ -14,9 +14,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { HMK_AKType, type HMK_AdvancedKey } from "$lib/libhmk/advanced-keys"
-  import type { HMK_MacroNode } from "$lib/libhmk/macro"
-  import { cn, type WithoutChildren } from "$lib/utils"
+  import {
+    HMK_AKType,
+    type HMK_AdvancedKey,
+  } from "#lib/libhmk/advanced-keys.js"
+  import type { HMK_MacroNode } from "#lib/libhmk/macro.js"
+  import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import { ConfigMenuState, configMenuStateContext } from "./context.svelte"
   import DynamicKeystrokeConfigMenu from "./dynamic-keystroke/dynamic-keystroke-config-menu.svelte"

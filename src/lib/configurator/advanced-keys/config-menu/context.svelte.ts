@@ -13,9 +13,9 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { advancedKeysQueryContext } from "$lib/configurator/queries/advanced-keys-query.svelte"
-import type { HMK_AdvancedKey } from "$lib/libhmk/advanced-keys"
-import type { HMK_MacroNode } from "$lib/libhmk/macro"
+import { advancedKeysQueryContext } from "#lib/configurator/queries/advanced-keys-query.svelte.js"
+import type { HMK_AdvancedKey } from "#lib/libhmk/advanced-keys.js"
+import type { HMK_MacroNode } from "#lib/libhmk/macro.js"
 import { Context } from "runed"
 
 export type ConfigMenuStateProps = {

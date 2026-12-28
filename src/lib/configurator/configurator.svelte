@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { keyboardContext, type Keyboard } from "$lib/keyboard"
+  import { keyboardContext, type Keyboard } from "#lib/keyboard/index.js"
   import { Tabs } from "bits-ui"
   import { setConfiguratorStateContext } from "./context.svelte"
   import ConfiguratorLayout from "./layout.svelte"

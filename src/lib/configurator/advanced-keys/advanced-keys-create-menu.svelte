@@ -14,14 +14,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import { KeyButton } from "$lib/components/key-button"
-  import * as KeycodeButton from "$lib/components/keycode-button"
-  import { Button } from "$lib/components/ui/button"
-  import { keyboardContext } from "$lib/keyboard"
-  import { HMK_AKType } from "$lib/libhmk/advanced-keys"
-  import { unitToStyle } from "$lib/ui"
-  import { stringNullable } from "$lib/utils"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import { KeyButton } from "#lib/components/key-button/index.js"
+  import * as KeycodeButton from "#lib/components/keycode-button/index.js"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import { keyboardContext } from "#lib/keyboard/index.js"
+  import { HMK_AKType } from "#lib/libhmk/advanced-keys.js"
+  import { unitToStyle } from "#lib/ui.js"
+  import { stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
   import { advancedKeysStateContext } from "../context.svelte"
   import {

@@ -13,8 +13,8 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
-import type { Commander } from "$lib/keyboard/commander"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import type { Commander } from "#lib/keyboard/commander.js"
 import { HMK_Command } from "."
 
 export async function firmwareVersion(commander: Commander) {

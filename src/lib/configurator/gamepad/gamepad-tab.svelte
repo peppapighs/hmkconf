@@ -14,8 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyboardEditor from "$lib/components/keyboard-editor"
-  import type { WithoutChildren } from "$lib/utils"
+  import * as KeyboardEditor from "#lib/components/keyboard-editor/index.js"
+  import type { WithoutChildren } from "#lib/utils.js"
   import type { ComponentProps } from "svelte"
   import GamepadKeyboard from "./gamepad-keyboard.svelte"
   import GamepadMenu from "./gamepad-menu.svelte"

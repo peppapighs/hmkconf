@@ -18,12 +18,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import {
     DKS_ACTION_SIZE,
     getDKSIntervalLeft,
-  } from "$lib/configurator/lib/advanced-keys"
+  } from "#lib/configurator/lib/advanced-keys.js"
   import type {
     HMK_AKDynamicKeystroke,
     HMK_DKSAction,
-  } from "$lib/libhmk/advanced-keys"
-  import { cn } from "$lib/utils"
+  } from "#lib/libhmk/advanced-keys.js"
+  import { cn } from "#lib/utils.js"
   import { configMenuStateContext } from "../../context.svelte"
   import ActionsDraggable from "./actions-draggable.svelte"
   import ActionsInterval from "./actions-interval.svelte"

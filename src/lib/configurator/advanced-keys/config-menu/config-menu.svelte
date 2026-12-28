@@ -14,12 +14,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { Button } from "$lib/components/ui/button"
-  import { advancedKeysStateContext } from "$lib/configurator/context.svelte"
-  import { getAdvancedKeyMetadata } from "$lib/configurator/lib/advanced-keys"
-  import { advancedKeysQueryContext } from "$lib/configurator/queries/advanced-keys-query.svelte"
-  import { macrosQueryContext } from "$lib/configurator/queries/macros-query.svelte"
-  import { keyboardContext } from "$lib/keyboard"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import { advancedKeysStateContext } from "#lib/configurator/context.svelte.js"
+  import { getAdvancedKeyMetadata } from "#lib/configurator/lib/advanced-keys.js"
+  import { advancedKeysQueryContext } from "#lib/configurator/queries/advanced-keys-query.svelte.js"
+  import { macrosQueryContext } from "#lib/configurator/queries/macros-query.svelte.js"
+  import { keyboardContext } from "#lib/keyboard/index.js"
   import AdvancedKeysDeleteDialog from "../advanced-keys-delete-dialog.svelte"
   import ConfigMenuContent from "./config-menu-content.svelte"
 

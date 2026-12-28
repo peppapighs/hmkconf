@@ -14,10 +14,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { Button } from "$lib/components/ui/button"
-  import { analogCurvePresets } from "$lib/configurator/lib/gamepad"
-  import { gamepadQueryContext } from "$lib/configurator/queries/gamepad-query.svelte"
-  import { HMK_MAX_DISTANCE, HMK_MIN_DISTANCE } from "$lib/libhmk"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import { analogCurvePresets } from "#lib/configurator/lib/gamepad.js"
+  import { gamepadQueryContext } from "#lib/configurator/queries/gamepad-query.svelte.js"
+  import { HMK_MAX_DISTANCE, HMK_MIN_DISTANCE } from "#lib/libhmk/index.js"
 
   const gamepadQuery = gamepadQueryContext.get()
   const { current: options } = $derived(gamepadQuery.gamepadOptions)

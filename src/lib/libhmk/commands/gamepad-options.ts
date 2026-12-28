@@ -13,12 +13,12 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import type { Commander } from "#lib/keyboard/commander.js"
 import type {
   GetGamepadOptionsParams,
   SetGamepadOptionsParams,
-} from "$lib/keyboard"
-import type { Commander } from "$lib/keyboard/commander"
+} from "#lib/keyboard/index.js"
 import { HMK_Command } from "."
 import type { HMK_GamepadOptions } from "../gamepad"
 

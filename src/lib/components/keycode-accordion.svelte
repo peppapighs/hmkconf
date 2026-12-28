@@ -15,14 +15,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import XIcon from "@lucide/svelte/icons/x"
-  import { keyboardContext } from "$lib/keyboard"
+  import { keyboardContext } from "#lib/keyboard/index.js"
   import {
     getCategorizedKeycodes,
     getKeycodeMetadata,
     keycodeCategories,
-  } from "$lib/keycodes"
-  import { unitToStyle } from "$lib/ui"
-  import { cn, type WithoutChildrenOrChild } from "$lib/utils"
+  } from "#lib/keycodes/index.js"
+  import { unitToStyle } from "#lib/ui.js"
+  import { cn, type WithoutChildrenOrChild } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import { KeycodeButton } from "./keycode-button"
   import * as Accordion from "./ui/accordion"

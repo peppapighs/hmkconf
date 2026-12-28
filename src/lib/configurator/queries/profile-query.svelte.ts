@@ -17,7 +17,7 @@ import {
   keyboardContext,
   type DuplicateProfileParams,
   type ResetProfileParams,
-} from "$lib/keyboard"
+} from "#lib/keyboard/index.js"
 import { Context, resource, type ResourceReturn } from "runed"
 import { globalStateContext } from "../context.svelte"
 import { actuationQueryContext } from "./actuation-query.svelte"

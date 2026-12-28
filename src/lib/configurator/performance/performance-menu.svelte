@@ -14,15 +14,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import DistanceSlider from "$lib/components/distance-slider.svelte"
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import Switch from "$lib/components/switch.svelte"
+  import DistanceSlider from "#lib/components/distance-slider.svelte"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import Switch from "#lib/components/switch.svelte"
   import {
     DEFAULT_ACTUATION_POINT,
     DEFAULT_RT_SENSITIVITY,
     type HMK_Actuation,
-  } from "$lib/libhmk/actuation"
-  import { setToIntervals } from "$lib/utils"
+  } from "#lib/libhmk/actuation.js"
+  import { setToIntervals } from "#lib/utils.js"
   import { performanceStateContext } from "../context.svelte"
   import { actuationQueryContext } from "../queries/actuation-query.svelte"
 

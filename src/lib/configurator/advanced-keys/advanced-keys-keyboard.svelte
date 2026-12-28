@@ -14,9 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { KeyboardEditorKeyboard } from "$lib/components/keyboard-editor"
-  import * as KeycodeButton from "$lib/components/keycode-button"
-  import { defaultAdvancedKey, HMK_AKType } from "$lib/libhmk/advanced-keys"
+  import { KeyboardEditorKeyboard } from "#lib/components/keyboard-editor/index.js"
+  import * as KeycodeButton from "#lib/components/keycode-button/index.js"
+  import { defaultAdvancedKey, HMK_AKType } from "#lib/libhmk/advanced-keys.js"
   import { Toggle } from "bits-ui"
   import { advancedKeysStateContext } from "../context.svelte"
   import { getAdvancedKeyMetadata } from "../lib/advanced-keys"

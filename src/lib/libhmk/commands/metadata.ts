@@ -13,10 +13,10 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
-import { uint32ToUInt8s } from "$lib/integer"
-import type { Commander } from "$lib/keyboard/commander"
-import { keyboardMetadataSchema } from "$lib/keyboard/metadata"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import { uint32ToUInt8s } from "#lib/integer.js"
+import type { Commander } from "#lib/keyboard/commander.js"
+import { keyboardMetadataSchema } from "#lib/keyboard/metadata.js"
 import z from "zod"
 import { HMK_Command } from "."
 

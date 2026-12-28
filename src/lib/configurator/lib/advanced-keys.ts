@@ -23,9 +23,8 @@ import LayoutTemplateIcon from "@lucide/svelte/icons/layout-template"
 import MoveHorizontalIcon from "@lucide/svelte/icons/move-horizontal"
 import ToggleLeftIcon from "@lucide/svelte/icons/toggle-left"
 import WorkflowIcon from "@lucide/svelte/icons/workflow"
-import { displayUInt8 } from "$lib/integer"
-import type { KeyboardMetadata } from "$lib/keyboard/metadata"
-import type { Feature } from "$lib/libhmk"
+import { displayUInt8 } from "#lib/integer.js"
+import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
 import {
   DEFAULT_BOTTOM_OUT_POINT,
   DEFAULT_TAPPING_TERM,
@@ -34,13 +33,14 @@ import {
   HMK_DKSAction,
   HMK_NullBindBehavior,
   type HMK_AdvancedKey,
-} from "$lib/libhmk/advanced-keys"
-import { Keycode } from "$lib/libhmk/keycodes"
+} from "#lib/libhmk/advanced-keys.js"
+import type { Feature } from "#lib/libhmk/index.js"
+import { Keycode } from "#lib/libhmk/keycodes.js"
 import {
   HMK_MACRO_NODE_NONE,
   HMK_MacroAction,
   type HMK_MacroNode,
-} from "$lib/libhmk/macro"
+} from "#lib/libhmk/macro.js"
 import type { Component } from "svelte"
 
 export type AdvancedKeyMetadata = {

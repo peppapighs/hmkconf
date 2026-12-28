@@ -13,8 +13,8 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardContext } from "$lib/keyboard"
-import type { HMK_AnalogInfo } from "$lib/libhmk/commands"
+import { keyboardContext } from "#lib/keyboard/index.js"
+import type { HMK_AnalogInfo } from "#lib/libhmk/commands/index.js"
 import { Context, resource, type ResourceReturn } from "runed"
 
 const ANALOG_INFO_REFETCH_INTERVAL = 1000 / 30

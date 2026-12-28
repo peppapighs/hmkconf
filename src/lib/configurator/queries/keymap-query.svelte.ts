@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardContext, type SetKeymapParams } from "$lib/keyboard"
+import { keyboardContext, type SetKeymapParams } from "#lib/keyboard/index.js"
 import { Context, resource, type ResourceReturn } from "runed"
 import { optimisticUpdate } from "."
 import { globalStateContext } from "../context.svelte"

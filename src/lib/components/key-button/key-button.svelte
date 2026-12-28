@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { cn, type WithElementRef } from "$lib/utils"
+  import { cn, type WithElementRef } from "#lib/utils.js"
   import type { Snippet } from "svelte"
   import type { HTMLButtonAttributes } from "svelte/elements"
   import { tv, type VariantProps } from "tailwind-variants"

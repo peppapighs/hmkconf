@@ -14,12 +14,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import { KeycodeButton } from "$lib/components/keycode-button"
-  import * as Tabs from "$lib/components/ui/tabs"
-  import type { HMK_AKTapHold } from "$lib/libhmk/advanced-keys"
-  import { Keycode } from "$lib/libhmk/keycodes"
-  import { unitToStyle } from "$lib/ui"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import { KeycodeButton } from "#lib/components/keycode-button/index.js"
+  import * as Tabs from "#lib/components/ui/tabs/index.js"
+  import type { HMK_AKTapHold } from "#lib/libhmk/advanced-keys.js"
+  import { Keycode } from "#lib/libhmk/keycodes.js"
+  import { unitToStyle } from "#lib/ui.js"
   import { ToggleGroup } from "bits-ui"
   import { configMenuStateContext } from "../context.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"

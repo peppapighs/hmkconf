@@ -14,10 +14,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { KeyboardEditorKeyboard } from "$lib/components/keyboard-editor"
-  import * as KeycodeButton from "$lib/components/keycode-button"
-  import { Keycode } from "$lib/libhmk/keycodes"
-  import { numberNullable, stringNullable } from "$lib/utils"
+  import { KeyboardEditorKeyboard } from "#lib/components/keyboard-editor/index.js"
+  import * as KeycodeButton from "#lib/components/keycode-button/index.js"
+  import { Keycode } from "#lib/libhmk/keycodes.js"
+  import { numberNullable, stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
   import { remapStateContext } from "../context.svelte"
   import { keymapQueryContext } from "../queries/keymap-query.svelte"

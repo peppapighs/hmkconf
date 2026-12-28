@@ -19,7 +19,7 @@ import LayersIcon from "@lucide/svelte/icons/layers"
 import LayoutTemplateIcon from "@lucide/svelte/icons/layout-template"
 import ToggleLeftIcon from "@lucide/svelte/icons/toggle-left"
 import WorkflowIcon from "@lucide/svelte/icons/workflow"
-import { Keycode } from "$lib/libhmk/keycodes"
+import { Keycode } from "#lib/libhmk/keycodes.js"
 import type { KeycodeMetadata } from "."
 
 export const advancedKeysKeycodeMetadata: KeycodeMetadata[] = [

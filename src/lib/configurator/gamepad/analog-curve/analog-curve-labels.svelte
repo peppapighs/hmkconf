@@ -14,8 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { displayDistance } from "$lib/distance"
-  import { HMK_MAX_DISTANCE, HMK_MIN_DISTANCE } from "$lib/libhmk"
+  import { displayDistance } from "#lib/distance.js"
+  import { HMK_MAX_DISTANCE, HMK_MIN_DISTANCE } from "#lib/libhmk/index.js"
 </script>
 
 <div

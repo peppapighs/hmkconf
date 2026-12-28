@@ -14,11 +14,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyboardEditor from "$lib/components/keyboard-editor"
-  import { Button } from "$lib/components/ui/button"
-  import { Toggle } from "$lib/components/ui/toggle"
-  import { defaultActuation } from "$lib/libhmk/actuation"
-  import { setToIntervals } from "$lib/utils"
+  import * as KeyboardEditor from "#lib/components/keyboard-editor/index.js"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import { Toggle } from "#lib/components/ui/toggle/index.js"
+  import { defaultActuation } from "#lib/libhmk/actuation.js"
+  import { setToIntervals } from "#lib/utils.js"
   import {
     displayLayoutContext,
     performanceStateContext,

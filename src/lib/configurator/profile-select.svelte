@@ -15,9 +15,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import KeyboardIcon from "@lucide/svelte/icons/keyboard"
-  import * as Select from "$lib/components/ui/select"
-  import * as Tooltip from "$lib/components/ui/tooltip"
-  import { keyboardContext } from "$lib/keyboard"
+  import * as Select from "#lib/components/ui/select/index.js"
+  import * as Tooltip from "#lib/components/ui/tooltip/index.js"
+  import { keyboardContext } from "#lib/keyboard/index.js"
   import { globalStateContext } from "./context.svelte"
   import { profileQueryContext } from "./queries/profile-query.svelte"
 

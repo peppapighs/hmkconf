@@ -14,12 +14,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import Switch from "$lib/components/switch.svelte"
-  import { Button } from "$lib/components/ui/button"
-  import * as Dialog from "$lib/components/ui/dialog"
-  import { keyboardContext } from "$lib/keyboard"
-  import { cn, isFeatureAvailable, type WithoutChildren } from "$lib/utils"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import Switch from "#lib/components/switch.svelte"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import * as Dialog from "#lib/components/ui/dialog/index.js"
+  import { keyboardContext } from "#lib/keyboard/index.js"
+  import { cn, isFeatureAvailable, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import { optionsQueryContext } from "../queries/options-query.svelte"
   import { profileQueryContext } from "../queries/profile-query.svelte"

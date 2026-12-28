@@ -18,7 +18,7 @@ import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left"
 import ArrowRightIcon from "@lucide/svelte/icons/arrow-right"
 import ArrowUpIcon from "@lucide/svelte/icons/arrow-up"
 import ChevronsDownIcon from "@lucide/svelte/icons/chevrons-down"
-import { Keycode } from "$lib/libhmk/keycodes"
+import { Keycode } from "#lib/libhmk/keycodes.js"
 import type { KeycodeMetadata } from "."
 
 export const extendedKeycodeMetadata: KeycodeMetadata[] = [

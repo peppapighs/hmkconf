@@ -13,15 +13,15 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
-import { uint16ToUInt8s } from "$lib/integer"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import { uint16ToUInt8s } from "#lib/integer.js"
+import type { Commander } from "#lib/keyboard/commander.js"
 import type {
   GetAdvancedKeysParams,
   SetAdvancedKeysParams,
-} from "$lib/keyboard"
-import type { Commander } from "$lib/keyboard/commander"
-import type { KeyboardMetadata } from "$lib/keyboard/metadata"
-import { isFeatureAvailable } from "$lib/utils"
+} from "#lib/keyboard/index.js"
+import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
+import { isFeatureAvailable } from "#lib/utils.js"
 import { HMK_Command } from "."
 import { HMK_AKType, type HMK_AdvancedKey } from "../advanced-keys"
 

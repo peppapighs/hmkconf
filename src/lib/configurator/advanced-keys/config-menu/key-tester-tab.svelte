@@ -14,8 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyTester from "$lib/components/key-tester"
-  import { cn, type WithoutChildren } from "$lib/utils"
+  import * as KeyTester from "#lib/components/key-tester/index.js"
+  import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
 
   const {

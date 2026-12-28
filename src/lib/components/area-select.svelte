@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { clamp, cn, optMap } from "$lib/utils"
+  import { clamp, cn, optMap } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
 
   const {

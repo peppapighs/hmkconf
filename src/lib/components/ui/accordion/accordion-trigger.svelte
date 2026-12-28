@@ -1,7 +1,7 @@
 <script lang="ts">
   import ChevronDownIcon from "@lucide/svelte/icons/chevron-down"
   import ChevronUpIcon from "@lucide/svelte/icons/chevron-up"
-  import { cn, type WithoutChild } from "$lib/utils.js"
+  import { cn, type WithoutChild } from "#lib/utils.js"
   import { Accordion as AccordionPrimitive } from "bits-ui"
 
   let {

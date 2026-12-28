@@ -14,12 +14,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as Tooltip from "$lib/components/ui/tooltip"
+  import * as Tooltip from "#lib/components/ui/tooltip/index.js"
   import {
     DKS_ACTION_SIZE,
     DKS_ROW_PADDING,
     dynamicKeystrokeHeaders,
-  } from "$lib/configurator/lib/advanced-keys"
+  } from "#lib/configurator/lib/advanced-keys.js"
 </script>
 
 <div class="grid place-items-center" style:grid-area="bindings">

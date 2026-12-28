@@ -13,13 +13,13 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import type { Commander } from "#lib/keyboard/commander.js"
 import type {
   GetGamepadButtonsParams,
   SetGamepadButtonsParams,
-} from "$lib/keyboard"
-import type { Commander } from "$lib/keyboard/commander"
-import type { KeyboardMetadata } from "$lib/keyboard/metadata"
+} from "#lib/keyboard/index.js"
+import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
 import { HMK_Command } from "."
 
 const GET_GAMEPAD_BUTTONS_MAX_ENTRIES = 63

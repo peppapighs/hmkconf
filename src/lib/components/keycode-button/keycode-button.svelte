@@ -14,8 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { getKeycodeMetadata } from "$lib/keycodes"
-  import type { WithoutChildren } from "$lib/utils"
+  import { getKeycodeMetadata } from "#lib/keycodes/index.js"
+  import type { WithoutChildren } from "#lib/utils.js"
   import type { ComponentProps } from "svelte"
   import { KeyButton } from "../key-button"
   import KeycodeButtonTooltip from "./keycode-button-tooltip.svelte"

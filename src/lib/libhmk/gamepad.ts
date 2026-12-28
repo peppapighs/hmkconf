@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { uint8Schema } from "$lib/integer"
+import { uint8Schema } from "#lib/integer.js"
 import z from "zod"
 
 export enum HMK_GamepadButton {

@@ -19,8 +19,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     distanceToUnit,
     SWITCH_DISTANCE_UNIT,
     unitToDistance,
-  } from "$lib/distance"
-  import { optMap } from "$lib/utils"
+  } from "#lib/distance.js"
+  import { optMap } from "#lib/utils.js"
   import type { ComponentProps } from "svelte"
   import CommitSlider from "./commit-slider.svelte"
 

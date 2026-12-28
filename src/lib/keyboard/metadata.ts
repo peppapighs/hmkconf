@@ -13,14 +13,14 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { uint8Schema, uint16Schema } from "$lib/integer"
+import { uint8Schema, uint16Schema } from "#lib/integer.js"
 import {
   HMK_MAX_NUM_ADVANCED_KEYS,
   HMK_MAX_NUM_KEYS,
   HMK_MAX_NUM_LAYERS,
   HMK_MAX_NUM_MACRO_NODES,
   HMK_MAX_NUM_PROFILES,
-} from "$lib/libhmk"
+} from "#lib/libhmk/index.js"
 import z from "zod"
 import { Keycode, MO, PF } from "../libhmk/keycodes"
 

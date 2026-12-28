@@ -15,8 +15,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import HouseIcon from "@lucide/svelte/icons/house"
-  import Footer from "$lib/components/footer.svelte"
-  import { Button } from "$lib/components/ui/button"
+  import Footer from "#lib/components/footer.svelte"
+  import { Button } from "#lib/components/ui/button/index.js"
   import type { ErrorProps } from "./$types"
 
   let { error }: ErrorProps = $props()

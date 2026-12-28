@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { uint8Schema, uint16Schema } from "$lib/integer"
+import { uint8Schema, uint16Schema } from "#lib/integer.js"
 import z from "zod"
 import { HMK_MAX_NUM_KEYS, HMK_MAX_NUM_LAYERS } from "."
 

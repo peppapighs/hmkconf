@@ -14,11 +14,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { KeyboardEditorKeyboard } from "$lib/components/keyboard-editor"
-  import * as KeycodeButton from "$lib/components/keycode-button"
-  import { gamepadButtonToKeycode } from "$lib/keycodes/gamepad"
-  import { HMK_GamepadButton } from "$lib/libhmk/gamepad"
-  import { numberNullable, stringNullable } from "$lib/utils"
+  import { KeyboardEditorKeyboard } from "#lib/components/keyboard-editor/index.js"
+  import * as KeycodeButton from "#lib/components/keycode-button/index.js"
+  import { gamepadButtonToKeycode } from "#lib/keycodes/gamepad/index.js"
+  import { HMK_GamepadButton } from "#lib/libhmk/gamepad.js"
+  import { numberNullable, stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
   import { gamepadStateContext } from "../context.svelte"
   import { gamepadQueryContext } from "../queries/gamepad-query.svelte"

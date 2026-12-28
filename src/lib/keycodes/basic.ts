@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { Keycode } from "$lib/libhmk/keycodes"
+import { Keycode } from "#lib/libhmk/keycodes.js"
 import type { KeycodeMetadata } from "."
 
 export const basicKeycodeMetadata: KeycodeMetadata[] = [

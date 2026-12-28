@@ -21,7 +21,7 @@ import SquareIcon from "@lucide/svelte/icons/square"
 import Volume1Icon from "@lucide/svelte/icons/volume-1"
 import Volume2Icon from "@lucide/svelte/icons/volume-2"
 import VolumeOffIcon from "@lucide/svelte/icons/volume-off"
-import { Keycode } from "$lib/libhmk/keycodes"
+import { Keycode } from "#lib/libhmk/keycodes.js"
 import type { KeycodeMetadata } from "."
 
 export const mediaKeycodeMetadata: KeycodeMetadata[] = [

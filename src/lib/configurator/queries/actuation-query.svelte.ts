@@ -13,8 +13,11 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardContext, type SetActuationMapParams } from "$lib/keyboard"
-import type { HMK_Actuation } from "$lib/libhmk/actuation"
+import {
+  keyboardContext,
+  type SetActuationMapParams,
+} from "#lib/keyboard/index.js"
+import type { HMK_Actuation } from "#lib/libhmk/actuation.js"
 import { Context, resource, type ResourceReturn } from "runed"
 import { optimisticUpdate } from "."
 import { globalStateContext } from "../context.svelte"

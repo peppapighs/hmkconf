@@ -13,16 +13,22 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { analogCurvePresets } from "$lib/configurator/lib/gamepad"
-import { HMK_FIRMWARE_MAX_VERSION, type HMK_Options } from "$lib/libhmk"
-import { defaultActuation, type HMK_Actuation } from "$lib/libhmk/actuation"
+import { analogCurvePresets } from "#lib/configurator/lib/gamepad.js"
+import { defaultActuation, type HMK_Actuation } from "#lib/libhmk/actuation.js"
 import {
   DEFAULT_TICK_RATE,
   defaultAdvancedKey,
   type HMK_AdvancedKey,
-} from "$lib/libhmk/advanced-keys"
-import { HMK_GamepadButton, type HMK_GamepadOptions } from "$lib/libhmk/gamepad"
-import { defaultMacroNode, type HMK_MacroNode } from "$lib/libhmk/macro"
+} from "#lib/libhmk/advanced-keys.js"
+import {
+  HMK_GamepadButton,
+  type HMK_GamepadOptions,
+} from "#lib/libhmk/gamepad.js"
+import {
+  HMK_FIRMWARE_MAX_VERSION,
+  type HMK_Options,
+} from "#lib/libhmk/index.js"
+import { defaultMacroNode, type HMK_MacroNode } from "#lib/libhmk/macro.js"
 import type {
   DuplicateProfileParams,
   GetActuationMapParams,

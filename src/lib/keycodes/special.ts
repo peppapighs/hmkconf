@@ -29,7 +29,7 @@ import RefreshCwIcon from "@lucide/svelte/icons/refresh-cw"
 import SearchIcon from "@lucide/svelte/icons/search"
 import SunIcon from "@lucide/svelte/icons/sun"
 import SunDimIcon from "@lucide/svelte/icons/sun-dim"
-import { Keycode, MO } from "$lib/libhmk/keycodes"
+import { Keycode, MO } from "#lib/libhmk/keycodes.js"
 import type { KeycodeMetadata } from "."
 
 export const specialKeycodeMetadata: KeycodeMetadata[] = [

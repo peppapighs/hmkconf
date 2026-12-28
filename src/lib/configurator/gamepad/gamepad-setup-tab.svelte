@@ -14,12 +14,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import { KeycodeButton } from "$lib/components/keycode-button"
-  import Switch from "$lib/components/switch.svelte"
-  import { gamepadButtonToKeycode } from "$lib/keycodes/gamepad"
-  import { unitToStyle } from "$lib/ui"
-  import { cn, type WithoutChildren } from "$lib/utils"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import { KeycodeButton } from "#lib/components/keycode-button/index.js"
+  import Switch from "#lib/components/switch.svelte"
+  import { gamepadButtonToKeycode } from "#lib/keycodes/gamepad/index.js"
+  import { unitToStyle } from "#lib/ui.js"
+  import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import { gamepadStateContext } from "../context.svelte"
   import { gamepadButtons } from "../lib/gamepad"

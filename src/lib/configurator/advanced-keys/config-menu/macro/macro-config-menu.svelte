@@ -15,19 +15,19 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import PlusIcon from "@lucide/svelte/icons/plus"
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import { Button } from "$lib/components/ui/button"
-  import * as Empty from "$lib/components/ui/empty"
-  import * as Tabs from "$lib/components/ui/tabs"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import * as Empty from "#lib/components/ui/empty/index.js"
+  import * as Tabs from "#lib/components/ui/tabs/index.js"
   import {
     findEmptyMacroNode,
     getMacroSequence,
-  } from "$lib/configurator/lib/advanced-keys"
-  import { macrosQueryContext } from "$lib/configurator/queries/macros-query.svelte"
-  import type { HMK_AKMacro } from "$lib/libhmk/advanced-keys"
-  import { Keycode } from "$lib/libhmk/keycodes"
-  import { HMK_MACRO_NODE_NONE, HMK_MacroAction } from "$lib/libhmk/macro"
-  import { numberNullable, stringNullable } from "$lib/utils"
+  } from "#lib/configurator/lib/advanced-keys.js"
+  import { macrosQueryContext } from "#lib/configurator/queries/macros-query.svelte.js"
+  import type { HMK_AKMacro } from "#lib/libhmk/advanced-keys.js"
+  import { Keycode } from "#lib/libhmk/keycodes.js"
+  import { HMK_MACRO_NODE_NONE, HMK_MacroAction } from "#lib/libhmk/macro.js"
+  import { numberNullable, stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
   import { configMenuStateContext } from "../context.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"

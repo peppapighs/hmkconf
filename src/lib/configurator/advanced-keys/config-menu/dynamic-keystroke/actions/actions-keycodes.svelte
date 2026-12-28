@@ -14,10 +14,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { KeycodeButton } from "$lib/components/keycode-button"
-  import type { HMK_AKDynamicKeystroke } from "$lib/libhmk/advanced-keys"
-  import { Keycode } from "$lib/libhmk/keycodes"
-  import { unitToStyle } from "$lib/ui"
+  import { KeycodeButton } from "#lib/components/keycode-button/index.js"
+  import type { HMK_AKDynamicKeystroke } from "#lib/libhmk/advanced-keys.js"
+  import { Keycode } from "#lib/libhmk/keycodes.js"
+  import { unitToStyle } from "#lib/ui.js"
   import { ToggleGroup } from "bits-ui"
   import { configMenuStateContext } from "../../context.svelte"
 

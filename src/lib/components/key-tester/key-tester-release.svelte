@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { cn, type WithoutChildren } from "$lib/utils"
+  import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { ComponentProps } from "svelte"
   import { Badge } from "../ui/badge"
   import { ScrollArea } from "../ui/scroll-area"

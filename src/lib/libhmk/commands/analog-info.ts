@@ -13,9 +13,9 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
-import type { Commander } from "$lib/keyboard/commander"
-import type { KeyboardMetadata } from "$lib/keyboard/metadata"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import type { Commander } from "#lib/keyboard/commander.js"
+import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
 import { HMK_Command, type HMK_AnalogInfo } from "."
 
 const ANALOG_INFO_MAX_ENTRIES = 21

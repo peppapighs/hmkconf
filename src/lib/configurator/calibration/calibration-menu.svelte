@@ -14,13 +14,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import CommitSlider from "$lib/components/commit-slider.svelte"
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import * as KeyTester from "$lib/components/key-tester"
-  import Switch from "$lib/components/switch.svelte"
-  import { Button } from "$lib/components/ui/button"
-  import { keyboardContext } from "$lib/keyboard"
-  import { isFeatureAvailable } from "$lib/utils"
+  import CommitSlider from "#lib/components/commit-slider.svelte"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import * as KeyTester from "#lib/components/key-tester/index.js"
+  import Switch from "#lib/components/switch.svelte"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import { keyboardContext } from "#lib/keyboard/index.js"
+  import { isFeatureAvailable } from "#lib/utils.js"
   import { toast } from "svelte-sonner"
   import { analogInfoQueryContext } from "../queries/analog-info-query.svelte"
   import { calibrationQueryContext } from "../queries/calibration.query.svelte"

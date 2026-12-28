@@ -14,17 +14,22 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import DistanceSlider from "$lib/components/distance-slider.svelte"
-  import Switch from "$lib/components/switch.svelte"
-  import { actuationQueryContext } from "$lib/configurator/queries/actuation-query.svelte"
-  import { distanceToUnit, SWITCH_DISTANCE_UNIT } from "$lib/distance"
+  import DistanceSlider from "#lib/components/distance-slider.svelte"
+  import Switch from "#lib/components/switch.svelte"
+  import { actuationQueryContext } from "#lib/configurator/queries/actuation-query.svelte.js"
+  import { distanceToUnit, SWITCH_DISTANCE_UNIT } from "#lib/distance.js"
   import {
     DEFAULT_ACTUATION_POINT,
     DEFAULT_RT_SENSITIVITY,
     type HMK_Actuation,
-  } from "$lib/libhmk/actuation"
-  import type { HMK_AKNullBind } from "$lib/libhmk/advanced-keys"
-  import { cn, optMap, setToIntervals, type WithoutChildren } from "$lib/utils"
+  } from "#lib/libhmk/actuation.js"
+  import type { HMK_AKNullBind } from "#lib/libhmk/advanced-keys.js"
+  import {
+    cn,
+    optMap,
+    setToIntervals,
+    type WithoutChildren,
+  } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import { configMenuStateContext } from "../context.svelte"
 

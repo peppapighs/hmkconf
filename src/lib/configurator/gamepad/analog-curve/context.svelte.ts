@@ -16,8 +16,8 @@
 import {
   analogCurvePresets,
   analogCurveToView,
-} from "$lib/configurator/lib/gamepad"
-import { gamepadQueryContext } from "$lib/configurator/queries/gamepad-query.svelte"
+} from "#lib/configurator/lib/gamepad.js"
+import { gamepadQueryContext } from "#lib/configurator/queries/gamepad-query.svelte.js"
 import { Context } from "runed"
 
 export class AnalogCurveState {

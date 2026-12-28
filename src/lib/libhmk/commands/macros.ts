@@ -13,11 +13,11 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
-import type { GetMacrosParams, SetMacrosParams } from "$lib/keyboard"
-import type { Commander } from "$lib/keyboard/commander"
-import type { KeyboardMetadata } from "$lib/keyboard/metadata"
-import { isFeatureAvailable } from "$lib/utils"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import type { Commander } from "#lib/keyboard/commander.js"
+import type { GetMacrosParams, SetMacrosParams } from "#lib/keyboard/index.js"
+import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
+import { isFeatureAvailable } from "#lib/utils.js"
 import { HMK_Command } from "."
 import type { HMK_MacroNode } from "../macro"
 

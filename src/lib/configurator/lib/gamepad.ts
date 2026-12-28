@@ -13,11 +13,11 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { HMK_MAX_DISTANCE, HMK_MIN_DISTANCE } from "$lib/libhmk"
 import {
   HMK_GamepadButton,
   type HMK_GamepadAnalogCurve,
-} from "$lib/libhmk/gamepad"
+} from "#lib/libhmk/gamepad.js"
+import { HMK_MAX_DISTANCE, HMK_MIN_DISTANCE } from "#lib/libhmk/index.js"
 
 export const CURVE_VIEW_WIDTH = 350
 export const CURVE_VIEW_HEIGHT = 200

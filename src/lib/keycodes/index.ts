@@ -13,9 +13,9 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { displayUInt16 } from "$lib/integer"
-import type { KeyboardMetadata } from "$lib/keyboard/metadata"
-import { Keycode, MO_GET_LAYER, PF_GET_PROFILE } from "$lib/libhmk/keycodes"
+import { displayUInt16 } from "#lib/integer.js"
+import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
+import { Keycode, MO_GET_LAYER, PF_GET_PROFILE } from "#lib/libhmk/keycodes.js"
 import type { Component } from "svelte"
 import { advancedKeysKeycodeMetadata } from "./advanced-keys"
 import { basicKeycodeMetadata, basicKeycodes } from "./basic"

@@ -13,51 +13,51 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { displayUInt16 } from "$lib/integer"
-import {
-  HMK_DEVICE_USAGE_ID,
-  HMK_DEVICE_USAGE_PAGE,
-  HMK_FIRMWARE_MIN_VERSION,
-} from "$lib/libhmk"
+import { displayUInt16 } from "#lib/integer.js"
 import {
   getActuationMap,
   setActuationMap,
-} from "$lib/libhmk/commands/actuation-map"
+} from "#lib/libhmk/commands/actuation-map.js"
 import {
   getAdvancedKeys,
   setAdvancedKeys,
-} from "$lib/libhmk/commands/advanced-keys"
-import { analogInfo } from "$lib/libhmk/commands/analog-info"
-import { bootloader } from "$lib/libhmk/commands/bootloader"
+} from "#lib/libhmk/commands/advanced-keys.js"
+import { analogInfo } from "#lib/libhmk/commands/analog-info.js"
+import { bootloader } from "#lib/libhmk/commands/bootloader.js"
 import {
   getCalibration,
   recalibrate,
   saveCalibrationThreshold,
   setCalibration,
-} from "$lib/libhmk/commands/calibration"
-import { factoryReset } from "$lib/libhmk/commands/factory-reset"
-import { firmwareVersion } from "$lib/libhmk/commands/firmware-version"
+} from "#lib/libhmk/commands/calibration.js"
+import { factoryReset } from "#lib/libhmk/commands/factory-reset.js"
+import { firmwareVersion } from "#lib/libhmk/commands/firmware-version.js"
 import {
   getGamepadButtons,
   setGamepadButtons,
-} from "$lib/libhmk/commands/gamepad-buttons"
+} from "#lib/libhmk/commands/gamepad-buttons.js"
 import {
   getGamepadOptions,
   setGamepadOptions,
-} from "$lib/libhmk/commands/gamepad-options"
-import { getKeymap, setKeymap } from "$lib/libhmk/commands/keymap"
-import { getMacros, setMacros } from "$lib/libhmk/commands/macros"
-import { getMetadata } from "$lib/libhmk/commands/metadata"
-import { getOptions, setOptions } from "$lib/libhmk/commands/options"
+} from "#lib/libhmk/commands/gamepad-options.js"
+import { getKeymap, setKeymap } from "#lib/libhmk/commands/keymap.js"
+import { getMacros, setMacros } from "#lib/libhmk/commands/macros.js"
+import { getMetadata } from "#lib/libhmk/commands/metadata.js"
+import { getOptions, setOptions } from "#lib/libhmk/commands/options.js"
 import {
   duplicateProfile,
   getProfile,
   resetProfile,
-} from "$lib/libhmk/commands/profile"
-import { reboot } from "$lib/libhmk/commands/reboot"
-import { getSerial } from "$lib/libhmk/commands/serial"
-import { getTickRate, setTickRate } from "$lib/libhmk/commands/tick-rate"
-import { displayVersion, isWebHIDSSupported } from "$lib/utils"
+} from "#lib/libhmk/commands/profile.js"
+import { reboot } from "#lib/libhmk/commands/reboot.js"
+import { getSerial } from "#lib/libhmk/commands/serial.js"
+import { getTickRate, setTickRate } from "#lib/libhmk/commands/tick-rate.js"
+import {
+  HMK_DEVICE_USAGE_ID,
+  HMK_DEVICE_USAGE_PAGE,
+  HMK_FIRMWARE_MIN_VERSION,
+} from "#lib/libhmk/index.js"
+import { displayVersion, isWebHIDSSupported } from "#lib/utils.js"
 import type {
   DuplicateProfileParams,
   GetActuationMapParams,

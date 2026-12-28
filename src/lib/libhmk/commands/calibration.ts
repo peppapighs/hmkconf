@@ -13,10 +13,10 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
-import { uint16ToUInt8s } from "$lib/integer"
-import type { SetCalibrationParams } from "$lib/keyboard"
-import type { Commander } from "$lib/keyboard/commander"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import { uint16ToUInt8s } from "#lib/integer.js"
+import type { Commander } from "#lib/keyboard/commander.js"
+import type { SetCalibrationParams } from "#lib/keyboard/index.js"
 import { HMK_Command } from "."
 import type { HMK_Calibration } from ".."
 

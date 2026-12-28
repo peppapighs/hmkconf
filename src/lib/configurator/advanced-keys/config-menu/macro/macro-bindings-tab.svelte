@@ -14,9 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import KeycodeAccordion from "$lib/components/keycode-accordion.svelte"
-  import { macrosQueryContext } from "$lib/configurator/queries/macros-query.svelte"
-  import { HMK_MACRO_NODE_NONE } from "$lib/libhmk/macro"
+  import KeycodeAccordion from "#lib/components/keycode-accordion.svelte"
+  import { macrosQueryContext } from "#lib/configurator/queries/macros-query.svelte.js"
+  import { HMK_MACRO_NODE_NONE } from "#lib/libhmk/macro.js"
   import type { ComponentProps } from "svelte"
   import { macroConfigMenuStateContext } from "./context.svelte"
 

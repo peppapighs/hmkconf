@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { getKeycodeMetadata } from "$lib/keycodes"
+  import { getKeycodeMetadata } from "#lib/keycodes/index.js"
   import type { Snippet } from "svelte"
   import * as Tooltip from "../ui/tooltip"
 

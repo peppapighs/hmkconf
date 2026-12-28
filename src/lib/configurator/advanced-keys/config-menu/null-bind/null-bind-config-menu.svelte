@@ -15,17 +15,17 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import InfoIcon from "@lucide/svelte/icons/info"
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import Switch from "$lib/components/switch.svelte"
-  import { Label } from "$lib/components/ui/label"
-  import * as RadioGroup from "$lib/components/ui/radio-group"
-  import * as Tabs from "$lib/components/ui/tabs"
-  import * as Tooltip from "$lib/components/ui/tooltip"
-  import { nullBindBehaviorMetadata } from "$lib/configurator/lib/advanced-keys"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import Switch from "#lib/components/switch.svelte"
+  import { Label } from "#lib/components/ui/label/index.js"
+  import * as RadioGroup from "#lib/components/ui/radio-group/index.js"
+  import * as Tabs from "#lib/components/ui/tabs/index.js"
+  import * as Tooltip from "#lib/components/ui/tooltip/index.js"
+  import { nullBindBehaviorMetadata } from "#lib/configurator/lib/advanced-keys.js"
   import {
     DEFAULT_BOTTOM_OUT_POINT,
     type HMK_AKNullBind,
-  } from "$lib/libhmk/advanced-keys"
+  } from "#lib/libhmk/advanced-keys.js"
   import { configMenuStateContext } from "../context.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"
   import NullBindPerformanceTab from "./null-bind-performance-tab.svelte"

@@ -13,13 +13,13 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import type { Commander } from "#lib/keyboard/commander.js"
 import type {
   GetActuationMapParams,
   SetActuationMapParams,
-} from "$lib/keyboard"
-import type { Commander } from "$lib/keyboard/commander"
-import type { KeyboardMetadata } from "$lib/keyboard/metadata"
+} from "#lib/keyboard/index.js"
+import type { KeyboardMetadata } from "#lib/keyboard/metadata.js"
 import { HMK_Command } from "."
 import type { HMK_Actuation } from "../actuation"
 

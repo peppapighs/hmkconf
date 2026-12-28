@@ -1,7 +1,7 @@
 <script lang="ts">
-  import FixedScrollArea from "$lib/components/fixed-scroll-area.svelte"
-  import Switch from "$lib/components/switch.svelte"
-  import { cn, type WithoutChildren } from "$lib/utils"
+  import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
+  import Switch from "#lib/components/switch.svelte"
+  import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import { gamepadQueryContext } from "../queries/gamepad-query.svelte"
   import AnalogCurve from "./analog-curve/analog-curve.svelte"

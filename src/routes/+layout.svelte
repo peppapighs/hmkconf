@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import { Toaster } from "$lib/components/ui/sonner"
+  import { Toaster } from "#lib/components/ui/sonner/index.js"
   import "../app.css"
   import "@fontsource-variable/geist/wght.css"
   import "@fontsource-variable/geist-mono/wght.css"

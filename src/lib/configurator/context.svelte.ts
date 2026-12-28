@@ -13,9 +13,9 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { keyboardContext } from "$lib/keyboard"
-import type { KeyboardLayout } from "$lib/keyboard/metadata"
-import { HMK_AKType } from "$lib/libhmk/advanced-keys"
+import { keyboardContext } from "#lib/keyboard/index.js"
+import type { KeyboardLayout } from "#lib/keyboard/metadata.js"
+import { HMK_AKType } from "#lib/libhmk/advanced-keys.js"
 import { Context, PersistedState } from "runed"
 import { SvelteSet } from "svelte/reactivity"
 import z from "zod"

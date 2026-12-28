@@ -14,8 +14,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import KeycodeAccordion from "$lib/components/keycode-accordion.svelte"
-  import type { HMK_AKToggle } from "$lib/libhmk/advanced-keys"
+  import KeycodeAccordion from "#lib/components/keycode-accordion.svelte"
+  import type { HMK_AKToggle } from "#lib/libhmk/advanced-keys.js"
   import type { ComponentProps } from "svelte"
   import { configMenuStateContext } from "../context.svelte"
   import { toggleConfigMenuStateContext } from "./context.svelte"

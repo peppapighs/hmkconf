@@ -19,7 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     getDKSIntervalLeft,
     getDKSIntervalWidth,
     intervalsToBitmap,
-  } from "$lib/configurator/lib/advanced-keys"
+  } from "#lib/configurator/lib/advanced-keys.js"
   import { dksActionsStateContext } from "./context.svelte"
 
   const { col }: { col: number } = $props()

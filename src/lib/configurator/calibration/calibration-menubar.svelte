@@ -14,9 +14,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as KeyboardEditor from "$lib/components/keyboard-editor"
-  import { Badge } from "$lib/components/ui/badge"
-  import * as Tooltip from "$lib/components/ui/tooltip"
+  import * as KeyboardEditor from "#lib/components/keyboard-editor/index.js"
+  import { Badge } from "#lib/components/ui/badge/index.js"
+  import * as Tooltip from "#lib/components/ui/tooltip/index.js"
 </script>
 
 <KeyboardEditor.Menubar>

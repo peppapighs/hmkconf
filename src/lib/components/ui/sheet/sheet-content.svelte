@@ -4,8 +4,8 @@
 
 <script lang="ts">
   import XIcon from "@lucide/svelte/icons/x"
-  import { Button } from "$lib/components/ui/button/index.js"
-  import { cn, type WithoutChildrenOrChild } from "$lib/utils.js"
+  import { Button } from "#lib/components/ui/button/index.js"
+  import { cn, type WithoutChildrenOrChild } from "#lib/utils.js"
   import { Dialog as SheetPrimitive } from "bits-ui"
   import type { ComponentProps, Snippet } from "svelte"
   import SheetOverlay from "./sheet-overlay.svelte"

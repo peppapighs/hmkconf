@@ -2,8 +2,8 @@
   import {
     toggleVariants,
     type ToggleVariants,
-  } from "$lib/components/ui/toggle/index.js"
-  import { cn } from "$lib/utils.js"
+  } from "#lib/components/ui/toggle/index.js"
+  import { cn } from "#lib/utils.js"
   import { ToggleGroup as ToggleGroupPrimitive } from "bits-ui"
   import { getToggleGroupCtx } from "./toggle-group.svelte"
 

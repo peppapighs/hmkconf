@@ -17,9 +17,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import {
     displayLayoutContext,
     type DisplayLayout,
-  } from "$lib/configurator/context.svelte"
-  import { unitToEM, unitToStyle } from "$lib/ui"
-  import { cn, type WithoutChildren } from "$lib/utils"
+  } from "#lib/configurator/context.svelte.js"
+  import { unitToEM, unitToStyle } from "#lib/ui.js"
+  import { cn, type WithoutChildren } from "#lib/utils.js"
   import type { Snippet } from "svelte"
   import type { HTMLAttributes } from "svelte/elements"
 

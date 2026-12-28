@@ -15,12 +15,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import InfoIcon from "@lucide/svelte/icons/info"
-  import DistanceSlider from "$lib/components/distance-slider.svelte"
-  import { actuationQueryContext } from "$lib/configurator/queries/actuation-query.svelte"
-  import { distanceToUnit } from "$lib/distance"
-  import { DEFAULT_ACTUATION_POINT } from "$lib/libhmk/actuation"
-  import type { HMK_AKDynamicKeystroke } from "$lib/libhmk/advanced-keys"
-  import { cn, optMap, type WithoutChildren } from "$lib/utils"
+  import DistanceSlider from "#lib/components/distance-slider.svelte"
+  import { actuationQueryContext } from "#lib/configurator/queries/actuation-query.svelte.js"
+  import { distanceToUnit } from "#lib/distance.js"
+  import { DEFAULT_ACTUATION_POINT } from "#lib/libhmk/actuation.js"
+  import type { HMK_AKDynamicKeystroke } from "#lib/libhmk/advanced-keys.js"
+  import { cn, optMap, type WithoutChildren } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import { configMenuStateContext } from "../context.svelte"
 

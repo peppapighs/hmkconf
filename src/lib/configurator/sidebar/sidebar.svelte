@@ -14,7 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import * as Sidebar from "$lib/components/ui/sidebar"
+  import * as Sidebar from "#lib/components/ui/sidebar/index.js"
   import { Tabs } from "bits-ui"
   import KeyboardMenu from "./keyboard-menu.svelte"
   import SidebarTabs from "./sidebar-tabs.svelte"

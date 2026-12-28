@@ -13,9 +13,9 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { DataViewReader } from "$lib/data-view-reader"
-import type { SetOptionsParams } from "$lib/keyboard"
-import type { Commander } from "$lib/keyboard/commander"
+import { DataViewReader } from "#lib/data-view-reader.js"
+import type { Commander } from "#lib/keyboard/commander.js"
+import type { SetOptionsParams } from "#lib/keyboard/index.js"
 import { HMK_Command } from "."
 import type { HMK_Options } from ".."
 
