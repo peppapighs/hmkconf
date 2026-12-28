@@ -17,11 +17,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import HouseIcon from "@lucide/svelte/icons/house"
   import Footer from "$lib/components/footer.svelte"
   import { Button } from "$lib/components/ui/button"
+  import type { ErrorProps } from "./$types"
+
+  let { error }: ErrorProps = $props()
 </script>
 
 <main class="grid min-h-svh place-items-center px-6 py-24">
   <div class="text-center">
-    <h1 class="text-5xl font-semibold tracking-tight">Page not found</h1>
+    <h1 class="text-5xl font-semibold tracking-tight">
+      {error.status === 404 ? "Page not found" : "Something went wrong"}
+    </h1>
     <div class="mt-6 grid place-items-center">
       <Button href="/" size="lg">
         <HouseIcon /> Go Back Home
