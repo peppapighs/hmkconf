@@ -77,6 +77,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       })
       anchorRef.href = URL.createObjectURL(blob)
       anchorRef.download = `${name}-profile-${profile}.json`
+      anchorRef.click()
       toast.success(`Successfully exported Profile ${profile}.`)
     } catch (err) {
       if (err instanceof z.ZodError) {
@@ -88,7 +89,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         toast.error(String(err))
       }
     }
-    anchorRef.click()
   }
 </script>
 

@@ -17,6 +17,7 @@ import { keyboardContext } from "$lib/keyboard"
 import { keyboardConfigSchema } from "$lib/keyboard/config"
 import { HMK_FIRMWARE_MAX_VERSION } from "$lib/libhmk"
 import { HMK_AKType } from "$lib/libhmk/advanced-keys"
+import { isFeatureAvailable } from "$lib/utils"
 import { SvelteDate } from "svelte/reactivity"
 import { globalStateContext } from "../context.svelte"
 import { actuationQueryContext } from "../queries/actuation-query.svelte"
@@ -137,7 +138,9 @@ export class KeyboardConfig {
         keymap: await this.#keyboard.getKeymap({ profile }),
         actuationMap: await this.#keyboard.getActuationMap({ profile }),
         advancedKeys: await this.#keyboard.getAdvancedKeys({ profile }),
-        macros: await this.#keyboard.getMacros({ profile }),
+        macros: isFeatureAvailable("advancedKeyMacro", version)
+          ? await this.#keyboard.getMacros({ profile })
+          : undefined,
         gamepadButtons: await this.#keyboard.getGamepadButtons({ profile }),
         gamepadOptions: await this.#keyboard.getGamepadOptions({ profile }),
         tickRate: await this.#keyboard.getTickRate({ profile }),

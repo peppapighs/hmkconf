@@ -21,10 +21,13 @@ import { hmkMacroNodeSchema } from "$lib/libhmk/macro"
 import z from "zod"
 
 const ignoreOnError = <T>(schema: z.ZodType<T>) =>
-  z.any().transform((val) => {
-    const { success, data } = schema.safeParse(val)
-    return success ? data : undefined
-  })
+  z
+    .any()
+    .transform((val) => {
+      const { success, data } = schema.safeParse(val)
+      return success ? data : undefined
+    })
+    .optional()
 
 const keyboardConfigMetadataSchema = z.object({
   version: uint16Schema,
