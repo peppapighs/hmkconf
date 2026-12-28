@@ -13,8 +13,8 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 
-export async function factoryReset(commander: HMK_Commander) {
-  await commander.sendCommand({ command: HMK_Command.FACTORY_RESET })
+export async function factoryReset(sendCommand: HMK_SendCommand) {
+  await sendCommand(HMK_Command.FACTORY_RESET)
 }

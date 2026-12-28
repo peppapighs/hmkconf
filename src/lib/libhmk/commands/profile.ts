@@ -14,31 +14,23 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import type { DuplicateProfileParams, ResetProfileParams } from "./params"
 
-export async function getProfile(commander: HMK_Commander) {
-  return new DataViewReader(
-    await commander.sendCommand({ command: HMK_Command.GET_PROFILE }),
-  ).uint8()
+export async function getProfile(sendCommand: HMK_SendCommand) {
+  return new DataViewReader(await sendCommand(HMK_Command.GET_PROFILE)).uint8()
 }
 
 export async function resetProfile(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { profile }: ResetProfileParams,
 ) {
-  await commander.sendCommand({
-    command: HMK_Command.RESET_PROFILE,
-    payload: [profile],
-  })
+  await sendCommand(HMK_Command.RESET_PROFILE, [profile])
 }
 
 export async function duplicateProfile(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { profile, srcProfile }: DuplicateProfileParams,
 ) {
-  await commander.sendCommand({
-    command: HMK_Command.DUPLICATE_PROFILE,
-    payload: [profile, srcProfile],
-  })
+  await sendCommand(HMK_Command.DUPLICATE_PROFILE, [profile, srcProfile])
 }

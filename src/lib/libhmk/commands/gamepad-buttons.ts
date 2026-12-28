@@ -14,24 +14,21 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import type { KeyboardMetadata } from "../metadata"
 import type { GetGamepadButtonsParams, SetGamepadButtonsParams } from "./params"
 
 const GET_GAMEPAD_BUTTONS_MAX_ENTRIES = 63
 
 export async function getGamepadButtons(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { numKeys }: KeyboardMetadata,
   { profile }: GetGamepadButtonsParams,
 ) {
   const ret: number[] = []
   for (let i = 0; i < numKeys; i += GET_GAMEPAD_BUTTONS_MAX_ENTRIES) {
     const reader = new DataViewReader(
-      await commander.sendCommand({
-        command: HMK_Command.GET_GAMEPAD_BUTTONS,
-        payload: [profile, i],
-      }),
+      await sendCommand(HMK_Command.GET_GAMEPAD_BUTTONS, [profile, i]),
     )
 
     for (
@@ -49,14 +46,16 @@ export async function getGamepadButtons(
 const SET_GAMEPAD_BUTTONS_MAX_ENTRIES = 59
 
 export async function setGamepadButtons(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { profile, offset, data }: SetGamepadButtonsParams,
 ) {
   for (let i = 0; i < data.length; i += SET_GAMEPAD_BUTTONS_MAX_ENTRIES) {
     const part = data.slice(i, i + SET_GAMEPAD_BUTTONS_MAX_ENTRIES)
-    await commander.sendCommand({
-      command: HMK_Command.SET_GAMEPAD_BUTTONS,
-      payload: [profile, offset + i, part.length, ...part],
-    })
+    await sendCommand(HMK_Command.SET_GAMEPAD_BUTTONS, [
+      profile,
+      offset + i,
+      part.length,
+      ...part,
+    ])
   }
 }

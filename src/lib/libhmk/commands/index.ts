@@ -52,15 +52,20 @@ export enum HMK_Command {
   UNKNOWN = 255,
 }
 
+export enum HMK_CommandStatus {
+  OK = 0,
+  ERROR_UNKNOWN_COMMAND,
+  ERROR_INVALID,
+  ERROR_NOT_SAVED,
+  ERROR_REJECTED,
+}
+
 export const HMK_RAW_HID_EP_SIZE = 64
 
-export type HMK_Commander = {
-  sendCommand(options: {
-    command: HMK_Command
-    payload?: number[]
-    timeout?: number
-  }): Promise<DataView>
-}
+export type HMK_SendCommand = (
+  command: HMK_Command,
+  payload?: number[],
+) => Promise<DataView>
 
 export const hmkAnalogInfoSchema = z.object({
   adcValue: uint16Schema,

@@ -13,13 +13,13 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 
 const SERIAL_MAX_LENGTH = 32
 
-export async function getSerial(commander: HMK_Commander) {
+export async function getSerial(sendCommand: HMK_SendCommand) {
   const decoder = new TextDecoder("utf-8")
-  const view = await commander.sendCommand({ command: HMK_Command.GET_SERIAL })
+  const view = await sendCommand(HMK_Command.GET_SERIAL)
   return decoder
     .decode(view.buffer.slice(0, SERIAL_MAX_LENGTH))
     .replace(/\0/g, "")

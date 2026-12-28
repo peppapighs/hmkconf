@@ -14,27 +14,21 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import type { GetTickRateParams, SetTickRateParams } from "./params"
 
 export async function getTickRate(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { profile }: GetTickRateParams,
 ) {
   return new DataViewReader(
-    await commander.sendCommand({
-      command: HMK_Command.GET_TICK_RATE,
-      payload: [profile],
-    }),
+    await sendCommand(HMK_Command.GET_TICK_RATE, [profile]),
   ).uint8()
 }
 
 export async function setTickRate(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { profile, data }: SetTickRateParams,
 ) {
-  await commander.sendCommand({
-    command: HMK_Command.SET_TICK_RATE,
-    payload: [profile, data],
-  })
+  await sendCommand(HMK_Command.SET_TICK_RATE, [profile, data])
 }

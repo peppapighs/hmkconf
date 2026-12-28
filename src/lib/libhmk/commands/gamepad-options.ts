@@ -14,19 +14,16 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import type { HMK_GamepadOptions } from "../gamepad"
 import type { GetGamepadOptionsParams, SetGamepadOptionsParams } from "./params"
 
 export async function getGamepadOptions(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { profile }: GetGamepadOptionsParams,
 ): Promise<HMK_GamepadOptions> {
   const reader = new DataViewReader(
-    await commander.sendCommand({
-      command: HMK_Command.GET_GAMEPAD_OPTIONS,
-      payload: [profile],
-    }),
+    await sendCommand(HMK_Command.GET_GAMEPAD_OPTIONS, [profile]),
   )
 
   const analogCurve = [...Array(4)].map(() => ({
@@ -45,7 +42,7 @@ export async function getGamepadOptions(
 }
 
 export async function setGamepadOptions(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   {
     profile,
     data: {
@@ -57,15 +54,12 @@ export async function setGamepadOptions(
     },
   }: SetGamepadOptionsParams,
 ) {
-  await commander.sendCommand({
-    command: HMK_Command.SET_GAMEPAD_OPTIONS,
-    payload: [
-      profile,
-      ...analogCurve.flatMap(({ x, y }) => [x, y]),
-      ((keyboardEnabled ? 1 : 0) << 0) |
-        ((gamepadOverride ? 1 : 0) << 1) |
-        ((squareJoystick ? 1 : 0) << 2) |
-        ((snappyJoystick ? 1 : 0) << 3),
-    ],
-  })
+  await sendCommand(HMK_Command.SET_GAMEPAD_OPTIONS, [
+    profile,
+    ...analogCurve.flatMap(({ x, y }) => [x, y]),
+    ((keyboardEnabled ? 1 : 0) << 0) |
+      ((gamepadOverride ? 1 : 0) << 1) |
+      ((squareJoystick ? 1 : 0) << 2) |
+      ((snappyJoystick ? 1 : 0) << 3),
+  ])
 }

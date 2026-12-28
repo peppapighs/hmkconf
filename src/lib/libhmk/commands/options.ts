@@ -14,15 +14,15 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import type { HMK_Options } from ".."
 import type { SetOptionsParams } from "./params"
 
 export async function getOptions(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
 ): Promise<HMK_Options> {
   const optionsRaw = new DataViewReader(
-    await commander.sendCommand({ command: HMK_Command.GET_OPTIONS }),
+    await sendCommand(HMK_Command.GET_OPTIONS),
   ).uint16()
 
   return {
@@ -33,17 +33,14 @@ export async function getOptions(
 }
 
 export async function setOptions(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   {
     data: { xInputEnabled, saveBottomOutThreshold, highPollingRateEnabled },
   }: SetOptionsParams,
 ) {
-  await commander.sendCommand({
-    command: HMK_Command.SET_OPTIONS,
-    payload: [
-      ((xInputEnabled ? 1 : 0) << 0) |
-        ((saveBottomOutThreshold ? 1 : 0) << 1) |
-        ((highPollingRateEnabled ? 1 : 0) << 2),
-    ],
-  })
+  await sendCommand(HMK_Command.SET_OPTIONS, [
+    ((xInputEnabled ? 1 : 0) << 0) |
+      ((saveBottomOutThreshold ? 1 : 0) << 1) |
+      ((highPollingRateEnabled ? 1 : 0) << 2),
+  ])
 }

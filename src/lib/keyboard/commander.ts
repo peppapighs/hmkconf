@@ -15,81 +15,161 @@
 
 import {
   HMK_Command,
+  HMK_CommandStatus,
   HMK_RAW_HID_EP_SIZE,
-  type HMK_Commander,
+  type HMK_SendCommand,
 } from "#lib/libhmk/commands/index.js"
-import { TaskQueue } from "#lib/task-queue.js"
+import { isFeatureAvailable } from "#lib/libhmk/index.js"
 
-export class Commander implements HMK_Commander {
+const COMMAND_TIMEOUT = 4000
+const PENDING_RESPONSE_TIMEOUT = 1000
+const PENDING_RESPONSE_MAX_ATTEMPTS = 3
+
+const REJECTED_MESSAGE = "The keyboard rejected the request."
+
+const commandErrorMessages: Partial<Record<number, string>> = {
+  [HMK_CommandStatus.ERROR_UNKNOWN_COMMAND]: `${REJECTED_MESSAGE} It does not know this command.`,
+  [HMK_CommandStatus.ERROR_INVALID]: `${REJECTED_MESSAGE} The request was invalid.`,
+  [HMK_CommandStatus.ERROR_NOT_SAVED]:
+    "The change was applied but could not be saved. It may be lost after a restart.",
+  [HMK_CommandStatus.ERROR_REJECTED]: `${REJECTED_MESSAGE} Another request was still pending.`,
+}
+
+class TimeoutError extends Error {}
+
+type PendingRequest = {
+  command: HMK_Command
+  resolve: (response: DataView) => void
+  reject: (err: Error) => void
+}
+
+export class Commander {
   hidDevice: HIDDevice
-  #taskQueue = new TaskQueue()
-  #responseQueue: DataView[] = []
+  firmwareVersion = 0
+
+  #lastTask: Promise<unknown> = Promise.resolve()
+  #pendingRequest: PendingRequest | null = null
+  #isClosed = false
+  #maybePendingResponse = false
+  #sessionId = 0
 
   constructor(hidDevice: HIDDevice) {
     this.hidDevice = hidDevice
-    this.hidDevice.oninputreport = (e) => {
-      if (e.data.byteLength === HMK_RAW_HID_EP_SIZE) {
-        this.#responseQueue.push(e.data)
-      } else {
-        console.error(
-          `Unexpected input report length: ${e.data.byteLength} bytes. Expected ${HMK_RAW_HID_EP_SIZE} bytes.`,
-        )
-      }
+    this.hidDevice.oninputreport = (e) => this.#handleResponse(e.data)
+  }
+
+  run<T>(task: (sendCommand: HMK_SendCommand) => Promise<T>): Promise<T> {
+    const sessionId = this.#sessionId
+    const result = this.#lastTask.then(() => {
+      this.#assertSession(sessionId)
+      return task((command, payload) =>
+        this.#sendCommand(sessionId, command, payload),
+      )
+    })
+    this.#lastTask = result.catch(() => {})
+    return result
+  }
+
+  async close() {
+    this.#isClosed = true
+    this.hidDevice.oninputreport = null
+    this.#pendingRequest?.reject(new Error("The connection was closed."))
+    await this.#lastTask
+  }
+
+  #assertSession(sessionId: number) {
+    if (this.#isClosed) {
+      throw new Error("The connection was closed.")
+    }
+    if (sessionId !== this.#sessionId) {
+      throw new Error(
+        "The keyboard stopped responding. Reconnect it and try again.",
+      )
     }
   }
 
-  async clear() {
-    this.hidDevice.oninputreport = null
-    await this.#taskQueue.clear()
-    this.#responseQueue.length = 0
-  }
-
-  sendCommand(options: {
-    command: HMK_Command
-    payload?: number[]
-    timeout?: number
-  }) {
-    const { command, payload = [], timeout = 4000 } = options
-
+  async #sendCommand(
+    sessionId: number,
+    command: HMK_Command,
+    payload: number[] = [],
+  ) {
     if (payload.length > HMK_RAW_HID_EP_SIZE - 1) {
       throw new Error(
         `Payload size exceeds maximum limit of ${HMK_RAW_HID_EP_SIZE - 1} bytes.`,
       )
     }
 
-    const commandBuffer = [
-      command,
-      ...payload,
-      ...Array(HMK_RAW_HID_EP_SIZE - payload.length - 1).fill(0),
-    ]
+    this.#assertSession(sessionId)
+    if (this.#maybePendingResponse) {
+      await this.#discardPendingResponses()
+      this.#assertSession(sessionId)
+    }
 
-    return this.#taskQueue.enqueue(
-      (abortController) =>
-        new Promise<DataView>((resolve, reject) => {
-          this.hidDevice
-            .sendReport(0, new Uint8Array(commandBuffer))
-            .catch((err) => reject(err))
+    try {
+      return await this.#sendRequest(command, payload, COMMAND_TIMEOUT)
+    } catch (err) {
+      this.#maybePendingResponse = true
+      throw err
+    }
+  }
 
-          const interval = setInterval(() => {
-            while (this.#responseQueue.length > 0) {
-              const response = this.#responseQueue.shift()
-              if (response !== undefined && response?.getUint8(0) === command) {
-                clearInterval(interval)
-                resolve(new DataView(response.buffer.slice(1)))
-              }
-            }
-          }, 10)
+  async #discardPendingResponses() {
+    for (let i = 0; i < PENDING_RESPONSE_MAX_ATTEMPTS && !this.#isClosed; i++) {
+      try {
+        await this.#sendRequest(
+          HMK_Command.GET_SERIAL,
+          [],
+          PENDING_RESPONSE_TIMEOUT,
+        )
+        this.#maybePendingResponse = false
+        return
+      } catch (err) {
+        if (!(err instanceof TimeoutError)) break
+      }
+    }
+    this.#sessionId++
+  }
 
-          abortController.signal.addEventListener("abort", () => {
-            clearInterval(interval)
-            reject(new Error("Command was cancelled."))
-          })
+  async #sendRequest(command: HMK_Command, payload: number[], timeout: number) {
+    const commandBuffer = new Uint8Array(HMK_RAW_HID_EP_SIZE)
+    commandBuffer.set([command, ...payload])
 
-          setTimeout(() => {
-            clearInterval(interval)
-            reject(new Error("Command timed out."))
-          }, timeout)
-        }),
+    let timeoutId: ReturnType<typeof setTimeout> | undefined
+    try {
+      return await new Promise<DataView>((resolve, reject) => {
+        this.#pendingRequest = { command, resolve, reject }
+        timeoutId = setTimeout(
+          () => reject(new TimeoutError("The keyboard did not respond.")),
+          timeout,
+        )
+        this.hidDevice.sendReport(0, commandBuffer).catch(reject)
+      })
+    } finally {
+      clearTimeout(timeoutId)
+      this.#pendingRequest = null
+    }
+  }
+
+  #handleResponse(response: DataView) {
+    if (response.byteLength !== HMK_RAW_HID_EP_SIZE) {
+      console.error(
+        `Unexpected input report length: ${response.byteLength} bytes. Expected ${HMK_RAW_HID_EP_SIZE} bytes.`,
+      )
+      return
+    }
+
+    const command = response.getUint8(0)
+    if (command === this.#pendingRequest?.command) {
+      this.#pendingRequest.resolve(new DataView(response.buffer.slice(1)))
+    } else if (command === HMK_Command.UNKNOWN && !this.#maybePendingResponse) {
+      this.#pendingRequest?.reject(this.#commandError(response.getUint8(1)))
+    }
+  }
+
+  #commandError(status: number) {
+    const hasStatus = isFeatureAvailable("commandStatus", this.firmwareVersion)
+    return new Error(
+      (hasStatus && commandErrorMessages[status]) || REJECTED_MESSAGE,
     )
   }
 }

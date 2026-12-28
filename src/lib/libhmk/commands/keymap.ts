@@ -14,14 +14,14 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import type { KeyboardMetadata } from "../metadata"
 import type { GetKeymapParams, SetKeymapParams } from "./params"
 
 const GET_KEYMAP_MAX_ENTRIES = 63
 
 export async function getKeymap(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { numLayers, numKeys }: KeyboardMetadata,
   { profile }: GetKeymapParams,
 ) {
@@ -30,10 +30,7 @@ export async function getKeymap(
     const currentLayer: number[] = []
     for (let i = 0; i < numKeys; i += GET_KEYMAP_MAX_ENTRIES) {
       const reader = new DataViewReader(
-        await commander.sendCommand({
-          command: HMK_Command.GET_KEYMAP,
-          payload: [profile, layer, i],
-        }),
+        await sendCommand(HMK_Command.GET_KEYMAP, [profile, layer, i]),
       )
 
       for (let j = 0; j < GET_KEYMAP_MAX_ENTRIES && i + j < numKeys; j++) {
@@ -49,14 +46,17 @@ export async function getKeymap(
 const SET_KEYMAP_MAX_ENTRIES = 59
 
 export async function setKeymap(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { profile, layer, offset, data }: SetKeymapParams,
 ) {
   for (let i = 0; i < data.length; i += SET_KEYMAP_MAX_ENTRIES) {
     const part = data.slice(i, i + SET_KEYMAP_MAX_ENTRIES)
-    await commander.sendCommand({
-      command: HMK_Command.SET_KEYMAP,
-      payload: [profile, layer, offset + i, part.length, ...part],
-    })
+    await sendCommand(HMK_Command.SET_KEYMAP, [
+      profile,
+      layer,
+      offset + i,
+      part.length,
+      ...part,
+    ])
   }
 }

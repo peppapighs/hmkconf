@@ -15,11 +15,12 @@
 
 import { DataViewReader } from "#lib/data-view-reader.js"
 import { uint16ToUInt8s } from "#lib/integer.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import { isFeatureAvailable } from ".."
 import { HMK_AKType, type HMK_AdvancedKey } from "../advanced-keys"
 import type { KeyboardMetadata } from "../metadata"
 import type { GetAdvancedKeysParams, SetAdvancedKeysParams } from "./params"
+import { getStagedBytes, setStagedBytes } from "./staged"
 
 function getAdvancedKeySize(
   firmwareVersion: number,
@@ -43,37 +44,34 @@ function getAdvancedKeySize(
 
 export async function getAdvancedKeys(
   firmwareVersion: number,
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   keyboardMetadata: KeyboardMetadata,
   { profile }: GetAdvancedKeysParams,
 ) {
   const { numAdvancedKeys, numDynamicKeystrokeMaxBindings } = keyboardMetadata
   const advancedKeySize = getAdvancedKeySize(firmwareVersion, keyboardMetadata)
   const totalBytes = numAdvancedKeys * advancedKeySize
-  const buffer = new Uint8Array(totalBytes)
+  let buffer = new Uint8Array(totalBytes)
 
   if (!isFeatureAvailable("numDynamicKeystrokeMaxBindings", firmwareVersion)) {
     const GET_ADVANCED_KEYS_MAX_ENTRIES = 5
     for (let i = 0; i < numAdvancedKeys; i += GET_ADVANCED_KEYS_MAX_ENTRIES) {
-      const view = await commander.sendCommand({
-        command: HMK_Command.GET_ADVANCED_KEYS,
-        payload: [profile, i],
-      })
+      const view = await sendCommand(HMK_Command.GET_ADVANCED_KEYS, [
+        profile,
+        i,
+      ])
       const numBytes =
         Math.min(GET_ADVANCED_KEYS_MAX_ENTRIES, numAdvancedKeys - i) *
         advancedKeySize
       buffer.set(new Uint8Array(view.buffer, 0, numBytes), i * advancedKeySize)
     }
   } else {
-    for (let i = 0; i < totalBytes;) {
-      const view = await commander.sendCommand({
-        command: HMK_Command.GET_ADVANCED_KEYS,
-        payload: [profile, i & 0xff, (i >> 8) & 0xff],
-      })
-      const numBytes = view.getUint8(0)
-      buffer.set(new Uint8Array(view.buffer, 1, numBytes), i)
-      i += numBytes
-    }
+    buffer = await getStagedBytes(
+      sendCommand,
+      HMK_Command.GET_ADVANCED_KEYS,
+      profile,
+      totalBytes,
+    )
   }
 
   const ret: HMK_AdvancedKey[] = []
@@ -162,7 +160,7 @@ export async function getAdvancedKeys(
 
 export async function setAdvancedKeys(
   firmwareVersion: number,
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   keyboardMetadata: KeyboardMetadata,
   { profile, offset, data }: SetAdvancedKeysParams,
 ) {
@@ -225,30 +223,15 @@ export async function setAdvancedKeys(
         ),
       )
 
-      await commander.sendCommand({
-        command: HMK_Command.SET_ADVANCED_KEYS,
-        payload,
-      })
+      await sendCommand(HMK_Command.SET_ADVANCED_KEYS, payload)
     }
   } else {
-    const SET_ADVANCED_KEYS_BYTES_PER_PACKET = 59
-    for (
-      let i = 0;
-      i < buffer.length;
-      i += SET_ADVANCED_KEYS_BYTES_PER_PACKET
-    ) {
-      const part = buffer.slice(i, i + SET_ADVANCED_KEYS_BYTES_PER_PACKET)
-      const partOffset = offset * advancedKeySize + i
-      await commander.sendCommand({
-        command: HMK_Command.SET_ADVANCED_KEYS,
-        payload: [
-          profile,
-          partOffset & 0xff,
-          (partOffset >> 8) & 0xff,
-          part.length,
-          ...part,
-        ],
-      })
-    }
+    await setStagedBytes(
+      sendCommand,
+      HMK_Command.SET_ADVANCED_KEYS,
+      profile,
+      offset * advancedKeySize,
+      buffer,
+    )
   }
 }

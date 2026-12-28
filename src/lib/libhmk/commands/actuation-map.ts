@@ -14,7 +14,7 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import type { HMK_Actuation } from "../actuation"
 import type { KeyboardMetadata } from "../metadata"
 import type { GetActuationMapParams, SetActuationMapParams } from "./params"
@@ -22,17 +22,14 @@ import type { GetActuationMapParams, SetActuationMapParams } from "./params"
 const GET_ACTUATION_MAP_MAX_ENTRIES = 15
 
 export async function getActuationMap(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { numKeys }: KeyboardMetadata,
   { profile }: GetActuationMapParams,
 ) {
   const ret: HMK_Actuation[] = []
   for (let i = 0; i < numKeys; i += GET_ACTUATION_MAP_MAX_ENTRIES) {
     const reader = new DataViewReader(
-      await commander.sendCommand({
-        command: HMK_Command.GET_ACTUATION_MAP,
-        payload: [profile, i],
-      }),
+      await sendCommand(HMK_Command.GET_ACTUATION_MAP, [profile, i]),
     )
 
     for (let j = 0; j < GET_ACTUATION_MAP_MAX_ENTRIES && i + j < numKeys; j++) {
@@ -51,24 +48,21 @@ export async function getActuationMap(
 const SET_ACTUATION_MAP_MAX_ENTRIES = 15
 
 export async function setActuationMap(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { profile, offset, data }: SetActuationMapParams,
 ) {
   for (let i = 0; i < data.length; i += SET_ACTUATION_MAP_MAX_ENTRIES) {
     const part = data.slice(i, i + SET_ACTUATION_MAP_MAX_ENTRIES)
-    await commander.sendCommand({
-      command: HMK_Command.SET_ACTUATION_MAP,
-      payload: [
-        profile,
-        offset + i,
-        part.length,
-        ...part.flatMap(({ actuationPoint, rtDown, rtUp, continuous }) => [
-          actuationPoint,
-          rtDown,
-          rtUp,
-          continuous ? 1 : 0,
-        ]),
-      ],
-    })
+    await sendCommand(HMK_Command.SET_ACTUATION_MAP, [
+      profile,
+      offset + i,
+      part.length,
+      ...part.flatMap(({ actuationPoint, rtDown, rtUp, continuous }) => [
+        actuationPoint,
+        rtDown,
+        rtUp,
+        continuous ? 1 : 0,
+      ]),
+    ])
   }
 }

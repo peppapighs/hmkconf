@@ -16,19 +16,18 @@
 import { DataViewReader } from "#lib/data-view-reader.js"
 import { uint32ToUInt8s } from "#lib/integer.js"
 import z from "zod"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import { keyboardMetadataSchema } from "../metadata"
 
 const GET_METADATA_MAX_ENTRIES = 59
 
-export async function getMetadata(commander: HMK_Commander) {
+export async function getMetadata(sendCommand: HMK_SendCommand) {
   const compressedMetadata: number[] = []
   while (true) {
     const reader = new DataViewReader(
-      await commander.sendCommand({
-        command: HMK_Command.GET_METADATA,
-        payload: [...uint32ToUInt8s(compressedMetadata.length)],
-      }),
+      await sendCommand(HMK_Command.GET_METADATA, [
+        ...uint32ToUInt8s(compressedMetadata.length),
+      ]),
     )
 
     const len = reader.uint32()

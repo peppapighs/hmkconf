@@ -14,17 +14,18 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import { isFeatureAvailable } from ".."
 import type { HMK_MacroNode } from "../macro"
 import type { KeyboardMetadata } from "../metadata"
 import type { GetMacrosParams, SetMacrosParams } from "./params"
+import { getStagedBytes, setStagedBytes } from "./staged"
 
 const MACRO_NODE_SIZE = 4
 
 export async function getMacros(
   firmwareVersion: number,
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   keyboardMetadata: KeyboardMetadata,
   { profile }: GetMacrosParams,
 ) {
@@ -32,17 +33,12 @@ export async function getMacros(
 
   const { numMacroNodes } = keyboardMetadata
   const totalBytes = numMacroNodes * MACRO_NODE_SIZE
-  const buffer = new Uint8Array(totalBytes)
-
-  for (let i = 0; i < totalBytes;) {
-    const view = await commander.sendCommand({
-      command: HMK_Command.GET_MACROS,
-      payload: [profile, i & 0xff, (i >> 8) & 0xff],
-    })
-    const numBytes = view.getUint8(0)
-    buffer.set(new Uint8Array(view.buffer, 1, numBytes), i)
-    i += numBytes
-  }
+  const buffer = await getStagedBytes(
+    sendCommand,
+    HMK_Command.GET_MACROS,
+    profile,
+    totalBytes,
+  )
 
   const ret: HMK_MacroNode[] = []
   for (let i = 0; i < numMacroNodes; i++) {
@@ -61,11 +57,9 @@ export async function getMacros(
   return ret
 }
 
-const SET_MACROS_BYTES_PER_PACKET = 59
-
 export async function setMacros(
   firmwareVersion: number,
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   { profile, offset, data }: SetMacrosParams,
 ) {
   if (!isFeatureAvailable("advancedKeyMacro", firmwareVersion)) return
@@ -82,18 +76,11 @@ export async function setMacros(
     )
   }
 
-  for (let i = 0; i < buffer.length; i += SET_MACROS_BYTES_PER_PACKET) {
-    const part = buffer.slice(i, i + SET_MACROS_BYTES_PER_PACKET)
-    const partOffset = offset * MACRO_NODE_SIZE + i
-    await commander.sendCommand({
-      command: HMK_Command.SET_MACROS,
-      payload: [
-        profile,
-        partOffset & 0xff,
-        (partOffset >> 8) & 0xff,
-        part.length,
-        ...part,
-      ],
-    })
-  }
+  await setStagedBytes(
+    sendCommand,
+    HMK_Command.SET_MACROS,
+    profile,
+    offset * MACRO_NODE_SIZE,
+    buffer,
+  )
 }

@@ -14,10 +14,10 @@
  */
 
 import { DataViewReader } from "#lib/data-view-reader.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 
-export async function firmwareVersion(commander: HMK_Commander) {
+export async function firmwareVersion(sendCommand: HMK_SendCommand) {
   return new DataViewReader(
-    await commander.sendCommand({ command: HMK_Command.FIRMWARE_VERSION }),
+    await sendCommand(HMK_Command.FIRMWARE_VERSION),
   ).uint16()
 }

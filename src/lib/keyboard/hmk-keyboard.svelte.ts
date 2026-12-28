@@ -113,97 +113,127 @@ class HMKKeyboard implements Keyboard {
   }
 
   async disconnect() {
-    await this.commander.clear()
+    await this.commander.close()
     await this.commander.hidDevice.close()
     this.onDisconnect?.(this)
   }
   async forget() {
-    await this.commander.clear()
+    await this.commander.close()
     await this.commander.hidDevice.forget()
     this.onDisconnect?.(this)
   }
 
   reboot() {
-    return reboot(this.commander)
+    return this.commander.run(reboot)
   }
   bootloader() {
-    return bootloader(this.commander)
+    return this.commander.run(bootloader)
   }
   factoryReset() {
-    return factoryReset(this.commander)
+    return this.commander.run(factoryReset)
   }
   recalibrate() {
-    return recalibrate(this.commander)
+    return this.commander.run(recalibrate)
   }
   analogInfo() {
-    return analogInfo(this.commander, this.metadata)
+    return this.commander.run((sendCommand) =>
+      analogInfo(sendCommand, this.metadata),
+    )
   }
   getCalibration() {
-    return getCalibration(this.commander)
+    return this.commander.run(getCalibration)
   }
   setCalibration(params: SetCalibrationParams) {
-    return setCalibration(this.commander, params)
+    return this.commander.run((sendCommand) =>
+      setCalibration(sendCommand, params),
+    )
   }
   getProfile() {
-    return getProfile(this.commander)
+    return this.commander.run(getProfile)
   }
   getOptions() {
-    return getOptions(this.commander)
+    return this.commander.run(getOptions)
   }
   setOptions(params: SetOptionsParams) {
-    return setOptions(this.commander, params)
+    return this.commander.run((sendCommand) => setOptions(sendCommand, params))
   }
   resetProfile(params: ResetProfileParams) {
-    return resetProfile(this.commander, params)
+    return this.commander.run((sendCommand) =>
+      resetProfile(sendCommand, params),
+    )
   }
   duplicateProfile(params: DuplicateProfileParams) {
-    return duplicateProfile(this.commander, params)
+    return this.commander.run((sendCommand) =>
+      duplicateProfile(sendCommand, params),
+    )
   }
   saveCalibrationThreshold() {
-    return saveCalibrationThreshold(this.commander)
+    return this.commander.run(saveCalibrationThreshold)
   }
 
   getKeymap(params: GetKeymapParams) {
-    return getKeymap(this.commander, this.metadata, params)
+    return this.commander.run((sendCommand) =>
+      getKeymap(sendCommand, this.metadata, params),
+    )
   }
   setKeymap(params: SetKeymapParams) {
-    return setKeymap(this.commander, params)
+    return this.commander.run((sendCommand) => setKeymap(sendCommand, params))
   }
   getActuationMap(params: GetActuationMapParams) {
-    return getActuationMap(this.commander, this.metadata, params)
+    return this.commander.run((sendCommand) =>
+      getActuationMap(sendCommand, this.metadata, params),
+    )
   }
   setActuationMap(params: SetActuationMapParams) {
-    return setActuationMap(this.commander, params)
+    return this.commander.run((sendCommand) =>
+      setActuationMap(sendCommand, params),
+    )
   }
   getAdvancedKeys(params: GetAdvancedKeysParams) {
-    return getAdvancedKeys(this.version, this.commander, this.metadata, params)
+    return this.commander.run((sendCommand) =>
+      getAdvancedKeys(this.version, sendCommand, this.metadata, params),
+    )
   }
   setAdvancedKeys(params: SetAdvancedKeysParams) {
-    return setAdvancedKeys(this.version, this.commander, this.metadata, params)
+    return this.commander.run((sendCommand) =>
+      setAdvancedKeys(this.version, sendCommand, this.metadata, params),
+    )
   }
   getTickRate(params: GetTickRateParams) {
-    return getTickRate(this.commander, params)
+    return this.commander.run((sendCommand) => getTickRate(sendCommand, params))
   }
   setTickRate(params: SetTickRateParams) {
-    return setTickRate(this.commander, params)
+    return this.commander.run((sendCommand) => setTickRate(sendCommand, params))
   }
   getGamepadButtons(params: GetGamepadButtonsParams) {
-    return getGamepadButtons(this.commander, this.metadata, params)
+    return this.commander.run((sendCommand) =>
+      getGamepadButtons(sendCommand, this.metadata, params),
+    )
   }
   setGamepadButtons(params: SetGamepadButtonsParams) {
-    return setGamepadButtons(this.commander, params)
+    return this.commander.run((sendCommand) =>
+      setGamepadButtons(sendCommand, params),
+    )
   }
   getGamepadOptions(params: GetGamepadOptionsParams) {
-    return getGamepadOptions(this.commander, params)
+    return this.commander.run((sendCommand) =>
+      getGamepadOptions(sendCommand, params),
+    )
   }
   setGamepadOptions(params: SetGamepadOptionsParams) {
-    return setGamepadOptions(this.commander, params)
+    return this.commander.run((sendCommand) =>
+      setGamepadOptions(sendCommand, params),
+    )
   }
   getMacros(params: GetMacrosParams) {
-    return getMacros(this.version, this.commander, this.metadata, params)
+    return this.commander.run((sendCommand) =>
+      getMacros(this.version, sendCommand, this.metadata, params),
+    )
   }
   setMacros(params: SetMacrosParams) {
-    return setMacros(this.version, this.commander, params)
+    return this.commander.run((sendCommand) =>
+      setMacros(this.version, sendCommand, params),
+    )
   }
 }
 
@@ -238,15 +268,16 @@ export async function connect(
   }
 
   try {
-    const version = await firmwareVersion(commander)
+    const version = await commander.run(firmwareVersion)
+    commander.firmwareVersion = version
     if (version < HMK_FIRMWARE_MIN_VERSION) {
       throw new Error(
         `Device firmware version ${displayVersion(version)} is outdated. Please update the firmware to ${displayVersion(HMK_FIRMWARE_MIN_VERSION)} or later.`,
       )
     }
 
-    const serial = await getSerial(commander)
-    const metadata = await getMetadata(commander)
+    const serial = await commander.run(getSerial)
+    const metadata = await commander.run(getMetadata)
     const keyboard = new HMKKeyboard({
       id: `${displayUInt16(commander.hidDevice.vendorId)}-${displayUInt16(commander.hidDevice.productId)}-${serial}`,
       version,
@@ -262,7 +293,7 @@ export async function connect(
 
     return keyboard
   } catch (err) {
-    await commander.clear()
+    await commander.close()
     await commander.hidDevice.forget()
 
     throw err

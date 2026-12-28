@@ -15,19 +15,19 @@
 
 import { DataViewReader } from "#lib/data-view-reader.js"
 import { uint16ToUInt8s } from "#lib/integer.js"
-import { HMK_Command, type HMK_Commander } from "."
+import { HMK_Command, type HMK_SendCommand } from "."
 import type { HMK_Calibration } from ".."
 import type { SetCalibrationParams } from "./params"
 
-export async function recalibrate(commander: HMK_Commander) {
-  await commander.sendCommand({ command: HMK_Command.RECALIBRATE })
+export async function recalibrate(sendCommand: HMK_SendCommand) {
+  await sendCommand(HMK_Command.RECALIBRATE)
 }
 
 export async function getCalibration(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
 ): Promise<HMK_Calibration> {
   const reader = new DataViewReader(
-    await commander.sendCommand({ command: HMK_Command.GET_CALIBRATION }),
+    await sendCommand(HMK_Command.GET_CALIBRATION),
   )
 
   return {
@@ -37,23 +37,17 @@ export async function getCalibration(
 }
 
 export async function setCalibration(
-  commander: HMK_Commander,
+  sendCommand: HMK_SendCommand,
   {
     data: { initialRestValue, initialBottomOutThreshold },
   }: SetCalibrationParams,
 ) {
-  await commander.sendCommand({
-    command: HMK_Command.SET_CALIBRATION,
-    payload: [
-      ...uint16ToUInt8s(initialRestValue),
-      ...uint16ToUInt8s(initialBottomOutThreshold),
-    ],
-  })
+  await sendCommand(HMK_Command.SET_CALIBRATION, [
+    ...uint16ToUInt8s(initialRestValue),
+    ...uint16ToUInt8s(initialBottomOutThreshold),
+  ])
 }
 
-export async function saveCalibrationThreshold(commander: HMK_Commander) {
-  await commander.sendCommand({
-    command: HMK_Command.SAVE_CALIBRATION_THRESHOLD,
-    payload: [],
-  })
+export async function saveCalibrationThreshold(sendCommand: HMK_SendCommand) {
+  await sendCommand(HMK_Command.SAVE_CALIBRATION_THRESHOLD)
 }

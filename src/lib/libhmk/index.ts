@@ -23,6 +23,7 @@ export const featureVersionMap = {
   saveCalibrationThreshold: 0x0107,
   numDynamicKeystrokeMaxBindings: 0x0108,
   advancedKeyMacro: 0x0108,
+  commandStatus: 0x0109,
 } as const
 export type Feature = keyof typeof featureVersionMap
 
