@@ -13,12 +13,6 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import z from "zod"
-
-export const uint8Schema = z.int().min(0x00).max(0xff)
-export const uint16Schema = z.int().min(0x00).max(0xffff)
-export const uint32Schema = z.int().min(0x00).max(0xffffffff)
-
 export function displayUInt8(v: number) {
   return `0x${v.toString(16).padStart(2, "0")}`
 }

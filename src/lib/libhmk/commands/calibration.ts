@@ -16,7 +16,7 @@
 import { DataViewReader } from "#lib/data-view-reader.js"
 import { uint16ToUInt8s } from "#lib/integer.js"
 import { HMK_Command, type HMK_SendCommand } from "."
-import type { HMK_Calibration } from ".."
+import type { HMK_Calibration } from "../calibration"
 import type { SetCalibrationParams } from "./params"
 
 export async function recalibrate(sendCommand: HMK_SendCommand) {

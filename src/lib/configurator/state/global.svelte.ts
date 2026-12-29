@@ -14,6 +14,7 @@
  */
 
 import { Context } from "runed"
+import { SvelteSet } from "svelte/reactivity"
 import {
   advancedKeysStateContext,
   type ConfiguratorAdvancedKeysState,
@@ -41,7 +42,8 @@ export type ConfiguratorTabs =
   | "settings"
 
 export class ConfiguratorGlobalState {
-  tab: ConfiguratorTabs = $state("remap")
+  #tab: ConfiguratorTabs = $state("remap")
+  visitedTabs = new SvelteSet<ConfiguratorTabs>([this.#tab])
   profile = $state(0)
 
   #remapState: ConfiguratorRemapState
@@ -54,6 +56,14 @@ export class ConfiguratorGlobalState {
     this.#performanceState = performanceStateContext.get()
     this.#advancedKeysState = advancedKeysStateContext.get()
     this.#gamepadState = gamepadStateContext.get()
+  }
+
+  get tab() {
+    return this.#tab
+  }
+  set tab(tab: ConfiguratorTabs) {
+    this.#tab = tab
+    this.visitedTabs.add(tab)
   }
 
   setProfile(profile: number) {

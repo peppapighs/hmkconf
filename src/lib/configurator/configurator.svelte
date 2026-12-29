@@ -18,70 +18,49 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Tabs } from "bits-ui"
   import ConfiguratorLayout from "./layout.svelte"
   import { setConfiguratorStateContext } from "./state"
+  import {
+    globalStateContext,
+    type ConfiguratorTabs,
+  } from "./state/global.svelte"
 
   const { keyboard }: { keyboard: Keyboard } = $props()
 
-  const profilesTab = import("./profiles/profiles-tab.svelte")
-  const remapTab = import("./remap/remap-tab.svelte")
-  const performanceTab = import("./performance/performance-tab.svelte")
-  const advancedKeysTab = import("./advanced-keys/advanced-keys-tab.svelte")
-  const gamepadTab = import("./gamepad/gamepad-tab.svelte")
-  const calibrationTab = import("./calibration/calibration-tab.svelte")
-  const settingsTab = import("./settings/settings-tab.svelte")
+  const tabs = [
+    { value: "profiles", module: import("./profiles/profiles-tab.svelte") },
+    { value: "remap", module: import("./remap/remap-tab.svelte") },
+    {
+      value: "performance",
+      module: import("./performance/performance-tab.svelte"),
+    },
+    {
+      value: "advanced-keys",
+      module: import("./advanced-keys/advanced-keys-tab.svelte"),
+    },
+    { value: "gamepad", module: import("./gamepad/gamepad-tab.svelte") },
+    {
+      value: "calibration",
+      module: import("./calibration/calibration-tab.svelte"),
+    },
+    { value: "settings", module: import("./settings/settings-tab.svelte") },
+  ] satisfies { value: ConfiguratorTabs; module: Promise<unknown> }[]
 
   // svelte-ignore state_referenced_locally
   keyboardContext.set(keyboard)
   setConfiguratorStateContext()
+
+  const { visitedTabs } = globalStateContext.get()
 </script>
 
 <ConfiguratorLayout>
-  {#await profilesTab then { default: ProfilesTab }}
-    <Tabs.Content value="profiles">
-      {#snippet child({ props })}
-        <ProfilesTab {...props} />
-      {/snippet}
-    </Tabs.Content>
-  {/await}
-  {#await remapTab then { default: RemapTab }}
-    <Tabs.Content value="remap">
-      {#snippet child({ props })}
-        <RemapTab {...props} />
-      {/snippet}
-    </Tabs.Content>
-  {/await}
-  {#await performanceTab then { default: PerformanceTab }}
-    <Tabs.Content value="performance">
-      {#snippet child({ props })}
-        <PerformanceTab {...props} />
-      {/snippet}
-    </Tabs.Content>
-  {/await}
-  {#await advancedKeysTab then { default: AdvancedKeysTab }}
-    <Tabs.Content value="advanced-keys">
-      {#snippet child({ props })}
-        <AdvancedKeysTab {...props} />
-      {/snippet}
-    </Tabs.Content>
-  {/await}
-  {#await gamepadTab then { default: GamepadTab }}
-    <Tabs.Content value="gamepad">
-      {#snippet child({ props })}
-        <GamepadTab {...props} />
-      {/snippet}
-    </Tabs.Content>
-  {/await}
-  {#await calibrationTab then { default: CalibrationTab }}
-    <Tabs.Content value="calibration">
-      {#snippet child({ props })}
-        <CalibrationTab {...props} />
-      {/snippet}
-    </Tabs.Content>
-  {/await}
-  {#await settingsTab then { default: SettingsTab }}
-    <Tabs.Content value="settings">
-      {#snippet child({ props })}
-        <SettingsTab {...props} />
-      {/snippet}
-    </Tabs.Content>
-  {/await}
+  {#each tabs as { value, module } (value)}
+    {#if visitedTabs.has(value)}
+      {#await module then { default: Tab }}
+        <Tabs.Content {value}>
+          {#snippet child({ props })}
+            <Tab {...props} />
+          {/snippet}
+        </Tabs.Content>
+      {/await}
+    {/if}
+  {/each}
 </ConfiguratorLayout>

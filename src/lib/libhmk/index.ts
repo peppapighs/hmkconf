@@ -13,9 +13,6 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { uint16Schema } from "#lib/integer.js"
-import z from "zod"
-
 export const HMK_FIRMWARE_MIN_VERSION = 0x0104
 export const HMK_FIRMWARE_MAX_VERSION = 0x0109
 export const featureVersionMap = {
@@ -43,18 +40,3 @@ export const HMK_MAX_NUM_MACRO_NODES = 255
 
 export const HMK_MIN_DISTANCE = 4
 export const HMK_MAX_DISTANCE = 255
-
-export const hmkCalibrationSchema = z.object({
-  initialRestValue: uint16Schema,
-  initialBottomOutThreshold: uint16Schema,
-})
-
-export type HMK_Calibration = z.infer<typeof hmkCalibrationSchema>
-
-export const hmkOptionsSchema = z.object({
-  xInputEnabled: z.boolean(),
-  saveBottomOutThreshold: z.boolean(),
-  highPollingRateEnabled: z.boolean(),
-})
-
-export type HMK_Options = z.infer<typeof hmkOptionsSchema>

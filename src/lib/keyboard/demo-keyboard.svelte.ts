@@ -43,11 +43,9 @@ import {
   HMK_GamepadButton,
   type HMK_GamepadOptions,
 } from "#lib/libhmk/gamepad.js"
-import {
-  HMK_FIRMWARE_MAX_VERSION,
-  type HMK_Options,
-} from "#lib/libhmk/index.js"
+import { HMK_FIRMWARE_MAX_VERSION } from "#lib/libhmk/index.js"
 import { defaultMacroNode, type HMK_MacroNode } from "#lib/libhmk/macro.js"
+import type { HMK_Options } from "#lib/libhmk/options.js"
 import type { Keyboard } from "."
 import { demoMetadata } from "./demo-metadata"
 

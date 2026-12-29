@@ -15,6 +15,7 @@
 
 import type { HMK_Actuation } from "#lib/libhmk/actuation.js"
 import type { HMK_AdvancedKey } from "#lib/libhmk/advanced-keys.js"
+import type { HMK_Calibration } from "#lib/libhmk/calibration.js"
 import type { HMK_AnalogInfo } from "#lib/libhmk/commands/index.js"
 import type {
   DuplicateProfileParams,
@@ -37,9 +38,9 @@ import type {
   SetTickRateParams,
 } from "#lib/libhmk/commands/params.js"
 import type { HMK_GamepadOptions } from "#lib/libhmk/gamepad.js"
-import type { HMK_Calibration, HMK_Options } from "#lib/libhmk/index.js"
 import type { HMK_MacroNode } from "#lib/libhmk/macro.js"
 import type { KeyboardMetadata } from "#lib/libhmk/metadata.js"
+import type { HMK_Options } from "#lib/libhmk/options.js"
 import { Context } from "runed"
 
 export type KeyboardState = {

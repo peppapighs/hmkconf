@@ -20,20 +20,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import screenshot from "#lib/assets/screenshot.png"
   import Footer from "#lib/components/footer.svelte"
   import { Button } from "#lib/components/ui/button/index.js"
-  import Configurator from "#lib/configurator/configurator.svelte"
-  import {
-    connect,
-    getHidDevices,
-    requestHidDevice,
-  } from "#lib/keyboard/connect.js"
   import { KeyboardInUseError } from "#lib/keyboard/errors.js"
+  import { getHidDevices, requestHidDevice } from "#lib/keyboard/hid-device.js"
   import type { Keyboard } from "#lib/keyboard/index.js"
   import { HMK_FIRMWARE_MAX_VERSION } from "#lib/libhmk/index.js"
-  import { onDestroy } from "svelte"
+  import { onDestroy, type Component } from "svelte"
   import { toast } from "svelte-sonner"
   import KeyboardInUseDialog from "./keyboard-in-use-dialog.svelte"
   import SelectKeyboardDialog from "./select-keyboard-dialog.svelte"
 
+  let Configurator: Component<{ keyboard: Keyboard }> | null = $state.raw(null)
   let keyboard: Keyboard | null = $state(null)
   let isConnecting = $state(false)
   let isDestroyed = false
@@ -82,6 +78,25 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     return hidDevices[0] ?? requestHidDevice()
   }
 
+  const loadConfigurator = async () => {
+    try {
+      const [configurator, { connect }] = await Promise.all([
+        import("#lib/configurator/configurator.svelte"),
+        import("#lib/keyboard/connect.js"),
+      ])
+      Configurator = configurator.default
+      return connect
+    } catch (err) {
+      console.error(err)
+      if (!isDestroyed) {
+        toast.error(
+          "hmkconf could not be loaded. Reload the page and try again.",
+        )
+      }
+      return null
+    }
+  }
+
   const handleConnect = async (
     getHidDevice: () => HIDDevice | null | Promise<HIDDevice | null>,
     steal = false,
@@ -93,6 +108,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     try {
       hidDevice = await getHidDevice()
       if (!hidDevice || isDestroyed) return
+      const connect = await loadConfigurator()
+      if (!connect || isDestroyed) return
 
       const connectedKeyboard = await connect(hidDevice, {
         steal,
@@ -128,7 +145,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   })
 </script>
 
-{#if keyboard}
+{#if keyboard && Configurator}
   <Configurator {keyboard} />
 {:else}
   <main class="py-24">

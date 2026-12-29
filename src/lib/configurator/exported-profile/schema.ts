@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { uint8Schema, uint16Schema } from "#lib/integer.js"
+import { uint8Schema, uint16Schema } from "#lib/integer-schema.js"
 import type { Keyboard } from "#lib/keyboard/index.js"
 import { hmkActuationSchema } from "#lib/libhmk/actuation.js"
 import {

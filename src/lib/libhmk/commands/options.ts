@@ -15,7 +15,7 @@
 
 import { DataViewReader } from "#lib/data-view-reader.js"
 import { HMK_Command, type HMK_SendCommand } from "."
-import type { HMK_Options } from ".."
+import type { HMK_Options } from "../options"
 import type { SetOptionsParams } from "./params"
 
 export async function getOptions(

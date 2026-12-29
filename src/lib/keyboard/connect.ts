@@ -17,12 +17,8 @@ import { displayUInt16 } from "#lib/integer.js"
 import { firmwareVersion } from "#lib/libhmk/commands/firmware-version.js"
 import { getMetadata } from "#lib/libhmk/commands/metadata.js"
 import { getSerial } from "#lib/libhmk/commands/serial.js"
-import {
-  HMK_DEVICE_USAGE_ID,
-  HMK_DEVICE_USAGE_PAGE,
-  HMK_FIRMWARE_MIN_VERSION,
-} from "#lib/libhmk/index.js"
-import { displayVersion, isWebHIDSSupported } from "#lib/utils.js"
+import { HMK_FIRMWARE_MIN_VERSION } from "#lib/libhmk/index.js"
+import { displayVersion } from "#lib/utils.js"
 import type { Keyboard } from "."
 import { Commander } from "./commander"
 import { KeyboardInUseError } from "./errors"
@@ -32,32 +28,6 @@ import { acquireKeyboardLock } from "./keyboard-lock"
 type ConnectOptions = {
   steal?: boolean
   onDisconnect?: HMKKeyboardProps["onDisconnect"]
-}
-
-function assertWebHIDSupported() {
-  if (!isWebHIDSSupported()) {
-    throw new Error("WebHID is not supported in this browser.")
-  }
-}
-
-function isHMKDevice({ collections }: HIDDevice) {
-  return collections.some(
-    ({ usagePage, usage }) =>
-      usagePage === HMK_DEVICE_USAGE_PAGE && usage === HMK_DEVICE_USAGE_ID,
-  )
-}
-
-export async function getHidDevices(): Promise<HIDDevice[]> {
-  assertWebHIDSupported()
-  return (await navigator.hid.getDevices()).filter(isHMKDevice)
-}
-
-export async function requestHidDevice(): Promise<HIDDevice | null> {
-  assertWebHIDSupported()
-  const hidDevices = await navigator.hid.requestDevice({
-    filters: [{ usagePage: HMK_DEVICE_USAGE_PAGE, usage: HMK_DEVICE_USAGE_ID }],
-  })
-  return hidDevices.find(isHMKDevice) ?? null
 }
 
 async function getKeyboardInfo(commander: Commander) {

@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { uint8Schema } from "#lib/integer.js"
+import { uint8Schema } from "#lib/integer-schema.js"
 import z from "zod"
 
 export const hmkActuationSchema = z.object({

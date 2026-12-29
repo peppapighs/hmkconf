@@ -13,11 +13,12 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { HMK_Calibration, HMK_Options } from ".."
 import type { HMK_Actuation } from "../actuation"
 import type { HMK_AdvancedKey } from "../advanced-keys"
+import type { HMK_Calibration } from "../calibration"
 import type { HMK_GamepadOptions } from "../gamepad"
 import type { HMK_MacroNode } from "../macro"
+import type { HMK_Options } from "../options"
 
 type SetParams<T> = { data: T }
 
