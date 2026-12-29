@@ -47,6 +47,7 @@ export type KeyboardState = {
   id: string
   version: number
   metadata: KeyboardMetadata
+  initialProfile: number
   demo: boolean
 }
 

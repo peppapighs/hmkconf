@@ -47,12 +47,12 @@ function updateArray<T>(
 }
 
 export class KeyboardData {
-  currentProfile: number | undefined = $state.raw()
-  analogInfo: HMK_AnalogInfo[] | undefined = $state.raw()
-
   #keyboard = keyboardContext.get()
   #globalState = globalStateContext.get()
   #advancedKeysState = advancedKeysStateContext.get()
+
+  currentProfile = $state.raw(this.#keyboard.initialProfile)
+  analogInfo: HMK_AnalogInfo[] | undefined = $state.raw()
 
   calibration = new KeyboardResource({
     source: () => null,

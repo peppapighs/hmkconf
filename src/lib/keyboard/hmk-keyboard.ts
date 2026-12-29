@@ -79,6 +79,7 @@ export type HMKKeyboardProps = {
   id: string
   version: number
   metadata: KeyboardMetadata
+  initialProfile: number
   commander: Commander
   release: () => void
   onDisconnect?: (keyboard: Keyboard, isStolen: boolean) => void
@@ -89,6 +90,7 @@ export class HMKKeyboard implements Keyboard {
   demo = false
   version: number
   metadata: KeyboardMetadata
+  initialProfile: number
   commander: Commander
   release: () => void
   onDisconnect?: (keyboard: Keyboard, isStolen: boolean) => void
@@ -100,6 +102,7 @@ export class HMKKeyboard implements Keyboard {
     id,
     version,
     metadata,
+    initialProfile,
     commander,
     release,
     onDisconnect,
@@ -107,6 +110,7 @@ export class HMKKeyboard implements Keyboard {
     this.id = id
     this.version = version
     this.metadata = metadata
+    this.initialProfile = initialProfile
     this.commander = commander
     this.release = release
     this.onDisconnect = onDisconnect

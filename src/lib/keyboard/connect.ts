@@ -16,6 +16,7 @@
 import { displayUInt16 } from "#lib/integer.js"
 import { firmwareVersion } from "#lib/libhmk/commands/firmware-version.js"
 import { getMetadata } from "#lib/libhmk/commands/metadata.js"
+import { getProfile } from "#lib/libhmk/commands/profile.js"
 import { getSerial } from "#lib/libhmk/commands/serial.js"
 import { HMK_FIRMWARE_MIN_VERSION } from "#lib/libhmk/index.js"
 import { displayVersion } from "#lib/utils.js"
@@ -46,10 +47,12 @@ async function getKeyboardInfo(commander: Commander) {
 
   const serial = await commander.run(getSerial)
   const metadata = await commander.run(getMetadata)
+  const initialProfile = await commander.run(getProfile)
   return {
     id: `${displayUInt16(hidDevice.vendorId)}-${displayUInt16(hidDevice.productId)}-${serial}`,
     version,
     metadata,
+    initialProfile,
   }
 }
 

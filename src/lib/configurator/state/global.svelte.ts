@@ -13,6 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { keyboardContext } from "#lib/keyboard/index.js"
 import { Context } from "runed"
 import { SvelteSet } from "svelte/reactivity"
 import {
@@ -44,7 +45,7 @@ export type ConfiguratorTabs =
 export class ConfiguratorGlobalState {
   #tab: ConfiguratorTabs = $state("remap")
   visitedTabs = new SvelteSet<ConfiguratorTabs>([this.#tab])
-  profile = $state(0)
+  profile = $state(keyboardContext.get().initialProfile)
 
   #remapState: ConfiguratorRemapState
   #performanceState: ConfiguratorPerformanceState

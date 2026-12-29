@@ -57,9 +57,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   <Tabs.Root bind:value={globalState.tab}>
     <Sidebar.Provider bind:open={sidebarOpen} {...props}>
       <ConfiguratorSidebar />
-      <Sidebar.Inset>
+      <Sidebar.Inset class="min-w-0">
         <header class="flex h-14 shrink-0 items-center gap-4 px-4">
-          <div class="flex flex-1 items-center gap-2">
+          <div class="flex min-w-0 flex-1 items-center gap-2">
             <Sidebar.Trigger class="-ml-1" />
             <Sidebar.Separator
               class="mr-2 data-vertical:h-4 data-vertical:self-auto"

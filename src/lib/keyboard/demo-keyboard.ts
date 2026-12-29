@@ -96,6 +96,7 @@ export class DemoKeyboard implements Keyboard {
   demo = true
   version = HMK_FIRMWARE_MAX_VERSION
   metadata = demoMetadata
+  initialProfile = 0
 
   #state: DemoKeyboardState = {
     options: {

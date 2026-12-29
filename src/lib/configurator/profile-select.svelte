@@ -15,6 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import KeyboardIcon from "@lucide/svelte/icons/keyboard"
+  import { Button } from "#lib/components/ui/button/index.js"
   import * as Select from "#lib/components/ui/select/index.js"
   import * as Tooltip from "#lib/components/ui/tooltip/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
@@ -33,7 +34,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   bind:value={() => String(profile), (v) => globalState.setProfile(Number(v))}
   type="single"
 >
-  <Select.Trigger class="w-48" size="sm">
+  <Select.Trigger class="w-48 shrink-0" size="sm">
     <span class="flex items-center gap-2">
       Profile {profile}
       {#if currentProfile === profile}
@@ -60,3 +61,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     {/each}
   </Select.Content>
 </Select.Root>
+{#if currentProfile !== profile}
+  <span class="min-w-0 truncate text-sm text-muted-foreground">
+    Profile {currentProfile} is active on the keyboard.
+  </span>
+  <Button
+    onclick={() => globalState.setProfile(currentProfile)}
+    size="sm"
+    variant="outline"
+  >
+    Edit Profile {currentProfile}
+  </Button>
+{/if}
