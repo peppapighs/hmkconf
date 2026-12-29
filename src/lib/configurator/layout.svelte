@@ -24,8 +24,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import ConfiguratorSidebar from "./sidebar/sidebar.svelte"
   import { globalStateContext } from "./state/global.svelte"
 
-  const MIN_WINDOW_WIDTH = 1024
-  const MIN_WINDOW_HEIGHT = 768
+  const MIN_WINDOW_WIDTH = 960
+  const MIN_WINDOW_HEIGHT = 480
+  const WIDE_WINDOW_WIDTH = 1152
 
   const { children, ...props }: ComponentProps<typeof Sidebar.Provider> =
     $props()
@@ -34,6 +35,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   let innerWidth = $state(Infinity)
   let innerHeight = $state(Infinity)
+
+  const isWide = $derived(innerWidth >= WIDE_WINDOW_WIDTH)
+  let sidebarOpen = $derived(isWide)
 </script>
 
 <svelte:window bind:innerWidth bind:innerHeight />
@@ -51,7 +55,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   </div>
 {:else}
   <Tabs.Root bind:value={globalState.tab}>
-    <Sidebar.Provider {...props}>
+    <Sidebar.Provider bind:open={sidebarOpen} {...props}>
       <ConfiguratorSidebar />
       <Sidebar.Inset>
         <header class="flex h-14 shrink-0 items-center gap-4 px-4">
