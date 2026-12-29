@@ -36,7 +36,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     if (bindingIndex === null) return
     const keycodes = [...action.keycodes]
     keycodes[bindingIndex] = keycode
-    configMenuState.updateAction({ ...action, keycodes })
+    void configMenuState.updateAction({ ...action, keycodes })
     dksConfigMenuState.bindingIndex = null
   }}
   {...props}

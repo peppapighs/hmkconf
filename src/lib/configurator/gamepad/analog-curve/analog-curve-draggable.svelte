@@ -62,7 +62,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     if (!isDragging) return
     isDragging = false
     if (options && isMoved) {
-      keyboardData.gamepadOptions.set({ data: { ...options, analogCurve } })
+      void keyboardData.gamepadOptions.set({
+        data: { ...options, analogCurve },
+      })
     }
   }
 </script>

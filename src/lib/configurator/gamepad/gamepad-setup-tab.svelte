@@ -52,7 +52,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             keycode={gamepadButtonToKeycode(button)}
             onclick={() => {
               if (key === null) return
-              keyboardData.gamepadButtons.set({ offset: key, data: [button] })
+              void keyboardData.gamepadButtons.set({
+                offset: key,
+                data: [button],
+              })
               gamepadState.key = null
             }}
             showTooltip

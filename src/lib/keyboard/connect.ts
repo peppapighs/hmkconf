@@ -63,14 +63,14 @@ export async function connect(
   const releaseLock = await acquireKeyboardLock(hidDevice, {
     steal,
     onStolen: () => {
-      if (keyboard) keyboard.disconnect(true)
+      if (keyboard) void keyboard.disconnect(true)
       else reject(new KeyboardInUseError())
     },
   })
 
   const handleDisconnect = ({ device }: HIDConnectionEvent) => {
     if (device !== hidDevice) return
-    if (keyboard) keyboard.disconnect()
+    if (keyboard) void keyboard.disconnect()
     else reject(new Error("The keyboard was disconnected."))
   }
   navigator.hid.addEventListener("disconnect", handleDisconnect)

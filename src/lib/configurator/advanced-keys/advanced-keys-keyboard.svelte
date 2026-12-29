@@ -85,7 +85,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           if (indexMatrix[layer][key] === index) {
             advancedKeysState.setIndex(null)
           }
-          keyboardData.advancedKeys.set({
+          void keyboardData.advancedKeys.set({
             offset: indexMatrix[layer][key],
             data: [defaultAdvancedKey],
           })

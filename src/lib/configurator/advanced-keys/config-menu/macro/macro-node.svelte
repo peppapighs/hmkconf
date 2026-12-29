@@ -77,7 +77,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             keycode={macroNode.keycode}
             oncontextmenu={(e) => {
               e.preventDefault()
-              keyboardData.macros.set({
+              void keyboardData.macros.set({
                 offset: macroNodeId,
                 data: [{ ...macroNode, keycode: Keycode.KC_NO }],
               })
@@ -97,7 +97,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         () => String(macroNode.action),
         (v) => {
           if (v === "") return
-          keyboardData.macros.set({
+          void keyboardData.macros.set({
             offset: macroNodeId,
             data: [{ ...macroNode, action: Number(v) }],
           })
@@ -131,9 +131,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     <Button
       onclick={() => {
         if (prevNodeId === null) {
-          configMenuState.updateAction({ ...action, head: macroNode.next })
+          void configMenuState.updateAction({ ...action, head: macroNode.next })
         } else {
-          keyboardData.macros.set({
+          void keyboardData.macros.set({
             offset: prevNodeId,
             data: [{ ...macros[prevNodeId], next: macroNode.next }],
           })

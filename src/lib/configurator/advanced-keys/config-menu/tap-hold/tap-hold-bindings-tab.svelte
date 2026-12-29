@@ -32,7 +32,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <KeycodeAccordion
   onKeycodeSelected={(keycode) => {
     if (binding === "") return
-    configMenuState.updateAction({
+    void configMenuState.updateAction({
       ...action,
       ...(binding === "tap"
         ? { tapKeycode: keycode }

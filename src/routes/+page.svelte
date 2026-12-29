@@ -141,7 +141,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   onDestroy(() => {
     isDestroyed = true
-    keyboard?.disconnect()
+    void keyboard?.disconnect()
   })
 </script>
 

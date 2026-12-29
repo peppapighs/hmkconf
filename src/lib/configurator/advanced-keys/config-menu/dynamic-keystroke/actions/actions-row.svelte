@@ -42,7 +42,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       updateBitmap: (bitmap: HMK_DKSAction[]) => {
         const newBitmap = action.bitmap.map((row) => [...row])
         newBitmap[row] = bitmap
-        configMenuState.updateAction({ ...action, bitmap: newBitmap })
+        void configMenuState.updateAction({ ...action, bitmap: newBitmap })
       },
     })),
   )

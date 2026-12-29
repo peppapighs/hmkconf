@@ -44,7 +44,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           <ToggleGroup.Item
             oncontextmenu={(e) => {
               e.preventDefault()
-              keyboardData.keymap.set({
+              void keyboardData.keymap.set({
                 layer,
                 offset: key,
                 data: [Keycode.KC_NO],

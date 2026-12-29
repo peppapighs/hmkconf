@@ -57,7 +57,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           <ToggleGroup.Item
             oncontextmenu={(e) => {
               e.preventDefault()
-              configMenuState.updateAction({
+              void configMenuState.updateAction({
                 ...action,
                 tapKeycode: Keycode.KC_NO,
               })
@@ -76,7 +76,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           <ToggleGroup.Item
             oncontextmenu={(e) => {
               e.preventDefault()
-              configMenuState.updateAction({
+              void configMenuState.updateAction({
                 ...action,
                 holdKeycode: Keycode.KC_NO,
               })

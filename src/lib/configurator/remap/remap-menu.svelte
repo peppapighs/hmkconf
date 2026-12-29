@@ -34,7 +34,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   <KeycodeAccordion
     onKeycodeSelected={(keycode) => {
       if (key === null) return
-      keyboardData.keymap.set({ layer, offset: key, data: [keycode] })
+      void keyboardData.keymap.set({ layer, offset: key, data: [keycode] })
       const index = allKeys.indexOf(key)
       remapState.key =
         index !== -1 && index + 1 < allKeys.length ? allKeys[index + 1] : null

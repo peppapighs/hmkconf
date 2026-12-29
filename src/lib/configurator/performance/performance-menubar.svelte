@@ -62,12 +62,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     <Button
       disabled={keys.size === 0}
       onclick={() => {
-        setToIntervals(keys).map(([offset, len]) =>
-          keyboardData.actuationMap.set({
+        for (const [offset, len] of setToIntervals(keys)) {
+          void keyboardData.actuationMap.set({
             offset,
             data: [...Array(len)].map(() => ({ ...defaultActuation })),
-          }),
-        )
+          })
+        }
         performanceState.keys.clear()
       }}
       size="sm"

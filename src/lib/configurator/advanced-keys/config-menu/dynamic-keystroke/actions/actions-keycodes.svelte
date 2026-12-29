@@ -38,7 +38,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
               e.preventDefault()
               const keycodes = [...action.keycodes]
               keycodes[i] = Keycode.KC_NO
-              configMenuState.updateAction({ ...action, keycodes })
+              void configMenuState.updateAction({ ...action, keycodes })
             }}
             {...props}
           />

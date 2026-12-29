@@ -41,7 +41,7 @@ export function poll(
       }
       if (!isStopped) timeoutId = setTimeout(run, interval)
     }
-    untrack(run)
+    void untrack(run)
 
     return () => {
       isStopped = true

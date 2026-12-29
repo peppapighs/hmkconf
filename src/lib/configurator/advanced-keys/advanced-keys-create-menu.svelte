@@ -58,7 +58,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             ({ action: { type } }) => type === HMK_AKType.NONE,
           )
           if (index !== -1) {
-            keyboardData.advancedKeys.set({
+            void keyboardData.advancedKeys.set({
               offset: index,
               data: [
                 createAdvancedKey(metadata, {

@@ -51,7 +51,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         bind:pressed={toggleConfigMenuState.bindingSelected}
         oncontextmenu={(e) => {
           e.preventDefault()
-          configMenuState.updateAction({
+          void configMenuState.updateAction({
             ...action,
             keycode: Keycode.KC_NO,
           })

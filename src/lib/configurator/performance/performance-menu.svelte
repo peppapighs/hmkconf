@@ -55,7 +55,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     if (!actuationMap) return
     const filteredKeys = [...keys].filter((key) => filter(actuationMap[key]))
     for (const [offset, len] of setToIntervals(new Set(filteredKeys))) {
-      keyboardData.actuationMap.set({
+      void keyboardData.actuationMap.set({
         offset,
         data: actuationMap
           .slice(offset, offset + len)

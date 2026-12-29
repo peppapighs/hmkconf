@@ -47,7 +47,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             oncontextmenu={(e) => {
               if (gamepadButtons[key] === HMK_GamepadButton.NONE) return
               e.preventDefault()
-              keyboardData.gamepadButtons.set({
+              void keyboardData.gamepadButtons.set({
                 offset: key,
                 data: [HMK_GamepadButton.NONE],
               })

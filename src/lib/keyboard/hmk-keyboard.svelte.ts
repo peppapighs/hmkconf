@@ -140,7 +140,7 @@ export class HMKKeyboard implements Keyboard {
     } catch (err) {
       if (this.#isDisconnected) return
       await new Promise<void>((resolve, reject) => {
-        this.#disconnected.promise.then(resolve)
+        void this.#disconnected.promise.then(resolve)
         setTimeout(() => reject(err), DISCONNECT_TIMEOUT)
       })
     }

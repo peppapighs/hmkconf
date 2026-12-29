@@ -46,7 +46,7 @@ export class KeyboardResource<S, T, P> {
 
     $effect(() => {
       this.#options.source()
-      untrack(() => this.refetch())
+      void untrack(() => this.refetch())
     })
   }
 
@@ -75,7 +75,7 @@ export class KeyboardResource<S, T, P> {
     } catch (err) {
       this.#removePendingUpdate(pendingUpdate)
       showKeyboardError(err)
-      if (this.#options.source() === source) this.refetch()
+      if (this.#options.source() === source) void this.refetch()
       return false
     }
 

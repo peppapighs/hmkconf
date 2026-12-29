@@ -32,7 +32,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <KeycodeAccordion
   onKeycodeSelected={(keycode) => {
     if (!bindingSelected) return
-    configMenuState.updateAction({ ...action, keycode })
+    void configMenuState.updateAction({ ...action, keycode })
     toggleConfigMenuState.bindingSelected = false
   }}
   {...props}

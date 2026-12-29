@@ -137,8 +137,8 @@ export class KeyboardData {
 
   async factoryReset() {
     await this.#run(() => this.#keyboard.factoryReset())
-    this.calibration.refetch()
-    this.options.refetch()
+    void this.calibration.refetch()
+    void this.options.refetch()
     this.refetchProfile(this.#globalState.profile)
   }
   async resetProfile(params: ResetProfileParams) {
@@ -160,13 +160,13 @@ export class KeyboardData {
 
   refetchProfile(profile: number) {
     if (this.#globalState.profile !== profile) return
-    this.keymap.refetch()
-    this.actuationMap.refetch()
-    this.advancedKeys.refetch()
-    this.macros.refetch()
-    this.gamepadButtons.refetch()
-    this.gamepadOptions.refetch()
-    this.tickRate.refetch()
+    void this.keymap.refetch()
+    void this.actuationMap.refetch()
+    void this.advancedKeys.refetch()
+    void this.macros.refetch()
+    void this.gamepadButtons.refetch()
+    void this.gamepadOptions.refetch()
+    void this.tickRate.refetch()
   }
 
   async #run(task: () => Promise<void>) {

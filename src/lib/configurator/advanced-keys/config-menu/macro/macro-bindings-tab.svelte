@@ -32,7 +32,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <KeycodeAccordion
   onKeycodeSelected={(keycode) => {
     if (macroNodeId === null || !macros?.[macroNodeId]) return
-    keyboardData.macros.set({
+    void keyboardData.macros.set({
       offset: macroNodeId,
       data: [{ ...macros[macroNodeId], keycode }],
     })
