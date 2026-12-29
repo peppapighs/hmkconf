@@ -65,6 +65,15 @@ const keycodeMetadataMap = new Map(
   keycodeMetadata.map((metadata) => [metadata.keycode, metadata]),
 )
 
+const webCodeKeycodeMap = new Map(
+  keycodeMetadata.flatMap(({ keycode, webCodes }) =>
+    webCodes.map((webCode) => [webCode, keycode] as const),
+  ),
+)
+
+export const webCodeToKeycode = (webCode: string): Keycode | undefined =>
+  webCodeKeycodeMap.get(webCode)
+
 export function getKeycodeMetadata(keycode: Keycode): KeycodeMetadata {
   if (Keycode.SP_MO_MIN <= keycode && keycode <= Keycode.SP_MO_MAX) {
     const layer = MO_GET_LAYER(keycode)

@@ -36,7 +36,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   type="single"
 >
   {#snippet child({ props })}
-    <KeyboardEditorKeyboard {...props}>
+    <KeyboardEditorKeyboard data-remap-keyboard {...props}>
       {#snippet keyGenerator(key)}
         {#if !keymap}
           <KeycodeButton.Skeleton />

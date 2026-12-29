@@ -19,6 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { displayLayoutContext } from "../state/display-layout.svelte"
   import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { remapStateContext } from "./context.svelte"
+  import RemapKeyPress from "./remap-key-press.svelte"
 
   const allKeys = $derived(
     displayLayoutContext.get().displayKeys.map(({ key }) => key),
@@ -28,16 +29,17 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const { layer, key } = $derived(remapState)
 
   const keyboardData = keyboardDataContext.get()
+
+  function onKeycodeSelected(keycode: number) {
+    if (key === null) return
+    void keyboardData.keymap.set({ layer, offset: key, data: [keycode] })
+    const index = allKeys.indexOf(key)
+    remapState.key =
+      index !== -1 && index + 1 < allKeys.length ? allKeys[index + 1] : null
+  }
 </script>
 
+<RemapKeyPress {onKeycodeSelected} />
 <FixedScrollArea class="p-4">
-  <KeycodeAccordion
-    onKeycodeSelected={(keycode) => {
-      if (key === null) return
-      void keyboardData.keymap.set({ layer, offset: key, data: [keycode] })
-      const index = allKeys.indexOf(key)
-      remapState.key =
-        index !== -1 && index + 1 < allKeys.length ? allKeys[index + 1] : null
-    }}
-  />
+  <KeycodeAccordion {onKeycodeSelected} />
 </FixedScrollArea>
