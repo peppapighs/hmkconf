@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
   import * as Tabs from "#lib/components/ui/tabs/index.js"
+  import BindingsPanel from "../bindings-panel.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"
   import TickRateSlider from "../tick-rate-slider.svelte"
   import DynamicKeystrokeActions from "./actions/actions.svelte"
@@ -26,20 +27,23 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import DynamicKeystrokeBindingsTab from "./dynamic-keystroke-bindings-tab.svelte"
   import DynamicKeystrokePerformanceTab from "./dynamic-keystroke-performance-tab.svelte"
 
-  dksConfigMenuStateContext.set(new DKSConfigMenuState())
+  const dksConfigMenuState = dksConfigMenuStateContext.set(
+    new DKSConfigMenuState(),
+  )
 </script>
 
-<FixedScrollArea class="flex flex-col gap-4 p-4 pt-0">
+<BindingsPanel onDeselect={() => (dksConfigMenuState.bindingIndex = null)}>
   <div class="grid text-sm">
     <span class="font-medium">Configure DKS Bindings</span>
     <span class="text-muted-foreground">
-      Assign bindings using the menu on the right. For a tap action, click the
-      plus icon once. For a hold action, click the plus icon and drag it to the
-      desired key position based on your preferred behavior.
+      Select a binding, then press or choose a keycode. Right-click a binding to
+      clear it. For a tap action, click the plus icon once. For a hold action,
+      click the plus icon and drag it to the desired key position based on your
+      preferred behavior.
     </span>
   </div>
   <DynamicKeystrokeActions />
-</FixedScrollArea>
+</BindingsPanel>
 <FixedScrollArea class="flex flex-col gap-4 p-4 pt-0">
   <Tabs.Root value="bindings">
     <Tabs.List>

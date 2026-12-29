@@ -36,7 +36,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   type="single"
 >
   {#snippet child({ props })}
-    <KeyboardEditorKeyboard data-remap-keyboard {...props}>
+    <KeyboardEditorKeyboard
+      data-keycode-target
+      onDeselect={() => (remapState.key = null)}
+      {...props}
+    >
       {#snippet keyGenerator(key)}
         {#if !keymap}
           <KeycodeButton.Skeleton />

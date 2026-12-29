@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Keycode } from "#lib/libhmk/keycodes.js"
   import { unitToStyle } from "#lib/ui.js"
   import { ToggleGroup } from "bits-ui"
+  import BindingsPanel from "../bindings-panel.svelte"
   import { configMenuStateContext } from "../context.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"
   import {
@@ -38,11 +39,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const action = $derived(configMenuState.advancedKey.action as HMK_AKTapHold)
 </script>
 
-<FixedScrollArea class="flex flex-col gap-4 p-4 pt-0">
+<BindingsPanel onDeselect={() => (tapHoldConfigMenuState.binding = "")}>
   <div class="grid text-sm">
     <span class="font-medium">Configure Tap-Hold Bindings</span>
     <span class="text-muted-foreground">
-      Assign bindings for tap and hold actions of the key.
+      Assign bindings for tap and hold actions of the key. Select a binding,
+      then press or choose a keycode. Right-click a binding to clear it.
     </span>
   </div>
   <div class="grid place-items-center">
@@ -55,6 +57,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         <div class="text-muted-foreground">Tap</div>
         <div class="p-0.5" style={unitToStyle()}>
           <ToggleGroup.Item
+            data-keycode-target
             oncontextmenu={(e) => {
               e.preventDefault()
               void configMenuState.updateAction({
@@ -74,6 +77,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         <div class="text-muted-foreground">Hold</div>
         <div class="p-0.5" style={unitToStyle()}>
           <ToggleGroup.Item
+            data-keycode-target
             oncontextmenu={(e) => {
               e.preventDefault()
               void configMenuState.updateAction({
@@ -91,7 +95,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       </div>
     </ToggleGroup.Root>
   </div>
-</FixedScrollArea>
+</BindingsPanel>
 <FixedScrollArea class="flex flex-col gap-4 p-4 pt-0">
   <Tabs.Root value="bindings">
     <Tabs.List>

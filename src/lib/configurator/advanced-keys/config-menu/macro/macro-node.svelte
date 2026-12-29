@@ -29,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { ToggleGroup } from "bits-ui"
   import type { HTMLAttributes } from "svelte/elements"
   import { configMenuStateContext } from "../context.svelte"
+  import { macroConfigMenuStateContext } from "./context.svelte"
 
   const {
     class: className,
@@ -43,6 +44,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const configMenuState = configMenuStateContext.get()
   const action = $derived(configMenuState.advancedKey.action as HMK_AKMacro)
   const { macros } = $derived(configMenuState)
+  const macroConfigMenuState = macroConfigMenuStateContext.get()
   const keyboardData = keyboardDataContext.get()
 
   const macroNode = $derived(macros[macroNodeId])
@@ -67,11 +69,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     "flex w-full divide-x rounded-md border bg-card shadow-xs select-none",
     className,
   )}
+  data-no-deselect
   {...props}
 >
   <div class="flex shrink-0 items-center justify-center p-2 text-xs">
     <div class="p-0.5" style={unitToStyle()}>
-      <ToggleGroup.Item value={String(macroNodeId)}>
+      <ToggleGroup.Item data-keycode-target value={String(macroNodeId)}>
         {#snippet child({ props })}
           <KeycodeButton
             keycode={macroNode.keycode}
@@ -131,6 +134,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   <div class="flex shrink-0 items-center p-2">
     <Button
       onclick={() => {
+        if (macroConfigMenuState.macroNodeId === macroNodeId) {
+          macroConfigMenuState.macroNodeId = null
+        }
         if (prevNodeId === null) {
           void configMenuState.updateAction({ ...action, head: macroNode.next })
         } else {

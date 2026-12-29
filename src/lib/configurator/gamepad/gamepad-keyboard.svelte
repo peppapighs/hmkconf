@@ -38,15 +38,18 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   type="single"
 >
   {#snippet child({ props })}
-    <KeyboardEditorKeyboard {...props}>
+    <KeyboardEditorKeyboard
+      onDeselect={() => (gamepadState.key = null)}
+      {...props}
+    >
       {#snippet keyGenerator(key)}
         {#if !gamepadButtons || !keymap}
           <KeycodeButton.Skeleton />
         {:else}
           <ToggleGroup.Item
             oncontextmenu={(e) => {
-              if (gamepadButtons[key] === HMK_GamepadButton.NONE) return
               e.preventDefault()
+              if (gamepadButtons[key] === HMK_GamepadButton.NONE) return
               void keyboardData.gamepadButtons.set({
                 offset: key,
                 data: [HMK_GamepadButton.NONE],

@@ -30,6 +30,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 </script>
 
 <KeycodeAccordion
+  disabled={!bindingSelected}
   onKeycodeSelected={(keycode) => {
     if (!bindingSelected) return
     void configMenuState.updateAction({ ...action, keycode })

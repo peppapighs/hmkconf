@@ -25,17 +25,21 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { cn, type WithoutChildrenOrChild } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
   import { KeycodeButton } from "./keycode-button"
+  import KeycodeKeyPress from "./keycode-key-press.svelte"
   import * as Accordion from "./ui/accordion"
   import * as InputGroup from "./ui/input-group"
 
   const {
     class: className,
+    disabled,
     onKeycodeSelected,
     ...props
   }: WithoutChildrenOrChild<HTMLAttributes<HTMLDivElement>> & {
+    disabled?: boolean
     onKeycodeSelected?: (keycode: number) => void
   } = $props()
 
+  let ref: HTMLElement | null = $state(null)
   let search = $state("")
   let accordionValue = $state(["Basic"])
 
@@ -66,16 +70,26 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   })
 </script>
 
-<div class={cn("flex w-full flex-col gap-2", className)} {...props}>
+<KeycodeKeyPress {ref} {disabled} {onKeycodeSelected} />
+<div
+  bind:this={ref}
+  class={cn("flex w-full flex-col gap-2", className)}
+  {...props}
+>
   <div class="flex justify-end">
-    <InputGroup.Root class="w-60">
+    <InputGroup.Root class="w-60" data-disabled={disabled}>
       <InputGroup.Input
         bind:value={search}
         aria-label="Search keycodes"
+        {disabled}
         placeholder="Search..."
       />
       <InputGroup.Addon align="inline-end">
-        <InputGroup.Button onclick={() => (search = "")} size="icon-xs">
+        <InputGroup.Button
+          {disabled}
+          onclick={() => (search = "")}
+          size="icon-xs"
+        >
           <XIcon />
           <span class="sr-only">Clear Search</span>
         </InputGroup.Button>
@@ -84,6 +98,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   </div>
   <Accordion.Root
     bind:value={getAccordionValue, setAccordionValue}
+    {disabled}
     type="multiple"
   >
     {#each filteredKeycodes as [category, keycodes] (category)}
@@ -94,6 +109,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             {#each keycodes as keycode (keycode)}
               <div class="p-0.5" style={unitToStyle()}>
                 <KeycodeButton
+                  {disabled}
                   {keycode}
                   onclick={() => onKeycodeSelected?.(keycode)}
                   showTooltip

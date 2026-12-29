@@ -32,12 +32,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 </script>
 
 <KeycodeAccordion
+  disabled={bindingIndex === null}
   onKeycodeSelected={(keycode) => {
     if (bindingIndex === null) return
     const keycodes = [...action.keycodes]
     keycodes[bindingIndex] = keycode
     void configMenuState.updateAction({ ...action, keycodes })
-    dksConfigMenuState.bindingIndex = null
+    dksConfigMenuState.bindingIndex =
+      bindingIndex + 1 < keycodes.length ? bindingIndex + 1 : null
   }}
   {...props}
 />

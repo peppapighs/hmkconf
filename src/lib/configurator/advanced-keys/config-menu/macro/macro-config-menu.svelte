@@ -29,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { HMK_MACRO_NODE_NONE, HMK_MacroAction } from "#lib/libhmk/macro.js"
   import { numberNullable, stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
+  import BindingsPanel from "../bindings-panel.svelte"
   import { configMenuStateContext } from "../context.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"
   import TickRateSlider from "../tick-rate-slider.svelte"
@@ -89,12 +90,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   }
 </script>
 
-<FixedScrollArea class="flex flex-col gap-4 p-4 pt-0">
+<BindingsPanel onDeselect={() => (macroConfigMenuState.macroNodeId = null)}>
   <div class="grid text-sm">
     <span class="font-medium">Configure Macro Actions</span>
     <span class="text-muted-foreground">
       Create a sequence of actions to be triggered when the key is pressed.
-      Assign bindings for each action using the menu on the right.
+      Select a binding, then press or choose a keycode. Right-click a binding to
+      clear it.
     </span>
   </div>
   <div class="flex flex-col gap-4">
@@ -132,7 +134,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       </ToggleGroup.Root>
     {/if}
   </div>
-</FixedScrollArea>
+</BindingsPanel>
 <FixedScrollArea class="flex flex-col gap-4 p-4 pt-0">
   <Tabs.Root value="bindings">
     <Tabs.List>

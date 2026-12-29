@@ -15,10 +15,12 @@
 
 import { ResizableHandle as Handle } from "#lib/components/ui/resizable/index.js"
 import Container from "./keyboard-editor-container.svelte"
+import Hint from "./keyboard-editor-hint.svelte"
 import Keyboard from "./keyboard-editor-keyboard.svelte"
 import LayoutDialog from "./keyboard-editor-layout-dialog.svelte"
 import Menubar from "./keyboard-editor-menubar.svelte"
 import Pane from "./keyboard-editor-pane.svelte"
+import ResetDialog from "./keyboard-editor-reset-dialog.svelte"
 import Root from "./keyboard-editor.svelte"
 
 export {
@@ -29,6 +31,8 @@ export {
   Keyboard,
   Menubar,
   LayoutDialog,
+  Hint,
+  ResetDialog,
   //
   Root as KeyboardEditor,
   Pane as KeyboardEditorPane,
@@ -37,4 +41,6 @@ export {
   Keyboard as KeyboardEditorKeyboard,
   Menubar as KeyboardEditorMenubar,
   LayoutDialog as KeyboardEditorLayoutDialog,
+  Hint as KeyboardEditorHint,
+  ResetDialog as KeyboardEditorResetDialog,
 }

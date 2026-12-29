@@ -16,28 +16,27 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import { webCodeToKeycode } from "#lib/keycodes/index.js"
   import { SvelteSet } from "svelte/reactivity"
-  import { globalStateContext } from "../state/global.svelte"
-  import { remapStateContext } from "./context.svelte"
 
   const {
+    ref,
+    disabled,
     onKeycodeSelected,
   }: {
-    onKeycodeSelected: (keycode: number) => void
+    ref: HTMLElement | null
+    disabled?: boolean
+    onKeycodeSelected?: (keycode: number) => void
   } = $props()
 
   const modifierKeys = ["Control", "Shift", "Alt", "AltGraph", "Meta"]
   const ignoredTargets =
     "input, [role=dialog], [role=alertdialog], [role=listbox], [role=menu], [aria-haspopup][aria-expanded=true]"
 
-  const globalState = globalStateContext.get()
-  const remapState = remapStateContext.get()
-
   const heldWebCodes = new SvelteSet<string>()
   let focusVisibleOutside = false
 
   const isIgnored = ({ target }: KeyboardEvent) =>
-    remapState.key === null ||
-    globalState.tab !== "remap" ||
+    disabled ||
+    !ref?.checkVisibility() ||
     focusVisibleOutside ||
     (target instanceof Element && target.closest(ignoredTargets) !== null)
 
@@ -45,7 +44,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     focusVisibleOutside =
       target instanceof Element &&
       target.matches(":focus-visible") &&
-      target.closest("[data-remap-keyboard]") === null
+      target.closest("[data-keycode-target]") === null
   }
 
   function onkeydowncapture(e: KeyboardEvent) {
@@ -71,7 +70,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     e.preventDefault()
     e.stopPropagation()
     const keycode = webCodeToKeycode(e.code)
-    if (keycode !== undefined) onKeycodeSelected(keycode)
+    if (keycode !== undefined) onKeycodeSelected?.(keycode)
   }
 </script>
 

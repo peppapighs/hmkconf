@@ -27,10 +27,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     class: className,
     displayLayout = displayLayoutContext.get(),
     keyGenerator,
+    onDeselect,
+    onmousedown,
     ...props
   }: WithoutChildren<HTMLAttributes<HTMLDivElement>> & {
     displayLayout?: DisplayLayout
     keyGenerator?: Snippet<[number]>
+    onDeselect?: () => void
   } = $props()
 
   let containerWidth = $state(0)
@@ -44,7 +47,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   )
 </script>
 
-<div class={cn("flex-1 p-4 select-none", className)} {...props}>
+<div
+  class={cn("flex-1 p-4 select-none", className)}
+  {...props}
+  onmousedown={(e) => {
+    onmousedown?.(e)
+    if (e.buttons !== 1) return
+    if (e.target instanceof Element && e.target.closest("[data-key]")) return
+    onDeselect?.()
+  }}
+>
   <div
     bind:clientWidth={containerWidth}
     bind:clientHeight={containerHeight}
@@ -58,7 +70,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           style={unitToStyle(displayLayout.width, displayLayout.height)}
         >
           {#each displayLayout.displayKeys as { key, w, h, x, y }, i (i)}
-            <div class="absolute p-0.5" style={unitToStyle(w, h, x, y)}>
+            <div
+              class="absolute p-0.5"
+              data-key={key}
+              style={unitToStyle(w, h, x, y)}
+            >
               {@render keyGenerator?.(key)}
             </div>
           {/each}

@@ -39,7 +39,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <div class={cn("grid grid-cols-[minmax(0,1fr)_28rem]", className)} {...props}>
   <FixedScrollArea class="flex flex-col gap-4 p-6 pt-2 pr-4">
-    <div class="grid text-sm">
+    <div class={cn("grid text-sm", key === null && "opacity-50")}>
       <span class="font-medium">Configure Controller Bindings</span>
       <span class="text-muted-foreground">
         Assign gamepad buttons to your keyboard.
@@ -49,6 +49,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       {#each gamepadButtons as button (button)}
         <div class="p-0.5" style={unitToStyle()}>
           <KeycodeButton
+            disabled={key === null}
             keycode={gamepadButtonToKeycode(button)}
             onclick={() => {
               if (key === null) return

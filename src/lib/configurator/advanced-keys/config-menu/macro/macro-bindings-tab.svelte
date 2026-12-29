@@ -30,6 +30,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 </script>
 
 <KeycodeAccordion
+  disabled={macroNodeId === null}
   onKeycodeSelected={(keycode) => {
     if (macroNodeId === null || !macros?.[macroNodeId]) return
     void keyboardData.macros.set({

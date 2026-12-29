@@ -58,10 +58,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       Show Keymap
     </Toggle>
   </div>
+  {#if keys.size > 0}
+    <KeyboardEditor.Hint>Right-click a key to reset it.</KeyboardEditor.Hint>
+  {/if}
   <div class="flex items-center gap-2">
-    <Button
+    <KeyboardEditor.ResetDialog
+      description="Are you sure you want to reset the selected keys to their default performance settings? Their current performance settings will be lost."
       disabled={keys.size === 0}
-      onclick={() => {
+      label="Reset Selected"
+      onReset={() => {
         for (const [offset, len] of setToIntervals(keys)) {
           void keyboardData.actuationMap.set({
             offset,
@@ -70,11 +75,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         }
         performanceState.keys.clear()
       }}
-      size="sm"
-      variant="destructive"
-    >
-      Reset Selected
-    </Button>
+      title="Reset Selected Keys?"
+    />
     <KeyboardEditor.LayoutDialog />
   </div>
 </KeyboardEditor.Menubar>

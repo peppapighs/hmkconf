@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import AreaSelect from "#lib/components/area-select.svelte"
   import * as KeycodeButton from "#lib/components/keycode-button/index.js"
+  import { defaultActuation } from "#lib/libhmk/actuation.js"
   import { ToggleGroup } from "bits-ui"
   import { KeyboardEditorKeyboard } from "../keyboard-editor"
   import { keyboardDataContext } from "../state/keyboard-data.svelte"
@@ -30,6 +31,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const { current: actuationMap } = $derived(keyboardData.actuationMap)
 
   let isDragging = $state(false)
+
+  const toggleKey = (key: number) => {
+    if (keys.has(key)) keys.delete(key)
+    else keys.add(key)
+  }
 </script>
 
 <svelte:document onmouseup={() => (isDragging = false)} />
@@ -54,11 +60,23 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             <ToggleGroup.Item
               data-selectable
               data-selectable-index={key}
+              oncontextmenu={(e) => {
+                e.preventDefault()
+                void keyboardData.actuationMap.set({
+                  offset: key,
+                  data: [{ ...defaultActuation }],
+                })
+              }}
+              onkeydown={(e) => {
+                if (e.key !== "Enter" && e.key !== " ") return
+                e.preventDefault()
+                if (!e.repeat) toggleKey(key)
+              }}
               onmousedown={(e) => {
                 e.stopPropagation()
+                if (e.buttons !== 1) return
                 isDragging = true
-                if (keys.has(key)) performanceState.keys.delete(key)
-                else performanceState.keys.add(key)
+                toggleKey(key)
               }}
               onmouseenter={(e) => {
                 e.stopPropagation()

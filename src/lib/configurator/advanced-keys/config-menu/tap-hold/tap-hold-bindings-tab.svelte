@@ -30,6 +30,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 </script>
 
 <KeycodeAccordion
+  disabled={binding === ""}
   onKeycodeSelected={(keycode) => {
     if (binding === "") return
     void configMenuState.updateAction({
@@ -38,7 +39,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         ? { tapKeycode: keycode }
         : { holdKeycode: keycode }),
     })
-    tapHoldConfigMenuState.binding = ""
+    tapHoldConfigMenuState.binding = binding === "tap" ? "hold" : ""
   }}
   {...props}
 />

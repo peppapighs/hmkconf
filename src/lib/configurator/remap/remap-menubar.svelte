@@ -15,8 +15,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import LayerSelect from "#lib/components/layer-select.svelte"
-  import { Badge } from "#lib/components/ui/badge/index.js"
-  import { Button } from "#lib/components/ui/button/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
   import * as KeyboardEditor from "../keyboard-editor"
   import { globalStateContext } from "../state/global.svelte"
@@ -34,25 +32,22 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <KeyboardEditor.Menubar>
   <LayerSelect bind:layer={() => layer, (v) => remapState.setLayer(v)} />
   {#if key !== null}
-    <div class="flex min-w-0 flex-1 justify-center">
-      <Badge class="shrink" variant="secondary">
-        <span class="truncate">Press a key, or choose a keycode below.</span>
-      </Badge>
-    </div>
+    <KeyboardEditor.Hint>
+      Press or choose a keycode. Right-click a key to clear it.
+    </KeyboardEditor.Hint>
   {/if}
   <div class="flex items-center gap-2">
-    <Button
-      onclick={() =>
+    <KeyboardEditor.ResetDialog
+      description="Are you sure you want to reset layer {layer} to its default keymap? All key bindings on this layer will be lost."
+      label="Reset Current Layer"
+      onReset={() =>
         keyboardData.keymap.set({
           layer,
           offset: 0,
           data: defaultKeymaps[profile][layer],
         })}
-      size="sm"
-      variant="destructive"
-    >
-      Reset Current Layer
-    </Button>
+      title="Reset Current Layer?"
+    />
     <KeyboardEditor.LayoutDialog />
   </div>
 </KeyboardEditor.Menubar>

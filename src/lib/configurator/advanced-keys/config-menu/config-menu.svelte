@@ -55,6 +55,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         </Button>
       </div>
     </div>
-    <ConfigMenuContent index={index!} {advancedKeys} {macros} />
+    {#key index}
+      <ConfigMenuContent index={index!} {advancedKeys} {macros} />
+    {/key}
   </div>
 {/if}

@@ -91,6 +91,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   {#if index === -1}
     <div
       class="absolute top-1/2 z-30 -translate-y-1/2 rounded-full"
+      data-no-deselect
       {onmousedown}
       role="none"
       style:left="{intervalLeft + draggableLeft}px"
@@ -100,6 +101,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   {:else}
     <div
       class="absolute top-1/2 z-30 h-4 w-3 -translate-1/2 rounded-xs"
+      data-no-deselect
       {onmousedown}
       role="none"
       style:left="{intervalLeft + intervalWidth + draggableLeft}px"

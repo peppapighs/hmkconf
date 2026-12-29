@@ -15,10 +15,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import * as KeycodeButton from "#lib/components/keycode-button/index.js"
-  import { defaultAdvancedKey, HMK_AKType } from "#lib/libhmk/advanced-keys.js"
+  import {
+    HMK_AKType,
+    type HMK_AdvancedKey,
+  } from "#lib/libhmk/advanced-keys.js"
   import { Toggle } from "bits-ui"
   import { KeyboardEditorKeyboard } from "../keyboard-editor"
   import { keyboardDataContext } from "../state/keyboard-data.svelte"
+  import AdvancedKeysDeleteDialog from "./advanced-keys-delete-dialog.svelte"
   import { advancedKeysStateContext } from "./context.svelte"
   import { getAdvancedKeyMetadata } from "./metadata"
 
@@ -28,6 +32,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const keyboardData = keyboardDataContext.get()
   const { current: advancedKeys } = $derived(keyboardData.advancedKeys)
   const { current: keymap } = $derived(keyboardData.keymap)
+
+  let deleteOpen = $state(false)
+  let deleteTarget: { index: number; advancedKey: HMK_AdvancedKey } | null =
+    $state.raw(null)
 
   const { disabled, advancedKeymap, indexMatrix } = $derived.by(() => {
     if (!advancedKeys || !keymap) {
@@ -58,7 +66,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   })
 </script>
 
-<KeyboardEditorKeyboard>
+<KeyboardEditorKeyboard
+  onDeselect={() =>
+    create === null
+      ? advancedKeysState.setIndex(null)
+      : advancedKeysState.createClearKeys()}
+>
   {#snippet keyGenerator(key)}
     {#if disabled}
       <KeycodeButton.Skeleton />
@@ -80,15 +93,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             (!create.keys.includes(key) &&
               create.keys.every((key) => key !== null))}
         oncontextmenu={(e) => {
-          if (create !== null || indexMatrix[layer][key] === null) return
+          const index = indexMatrix[layer][key]
+          if (create !== null || index === null || !advancedKeys) return
           e.preventDefault()
-          if (indexMatrix[layer][key] === index) {
-            advancedKeysState.setIndex(null)
-          }
-          void keyboardData.advancedKeys.set({
-            offset: indexMatrix[layer][key],
-            data: [defaultAdvancedKey],
-          })
+          deleteTarget = { index, advancedKey: advancedKeys[index] }
+          deleteOpen = true
         }}
       >
         {#snippet child({ props })}
@@ -98,3 +107,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     {/if}
   {/snippet}
 </KeyboardEditorKeyboard>
+{#if deleteTarget}
+  <AdvancedKeysDeleteDialog bind:open={deleteOpen} {...deleteTarget} />
+{/if}

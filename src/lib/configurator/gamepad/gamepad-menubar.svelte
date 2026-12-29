@@ -17,6 +17,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import Switch from "#lib/components/switch.svelte"
   import * as KeyboardEditor from "../keyboard-editor"
   import { keyboardDataContext } from "../state/keyboard-data.svelte"
+  import { gamepadStateContext } from "./context.svelte"
+
+  const { key, tab } = $derived(gamepadStateContext.get())
 
   const keyboardData = keyboardDataContext.get()
   const { current: options } = $derived(keyboardData.options)
@@ -35,5 +38,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     title="Enable XInput Interface"
     tooltip="Allow your keyboard to be recognized as an Xbox controller for gamepad input. Restart the keyboard to apply changes. This setting applies globally across all profiles."
   />
+  {#if key !== null && tab === "setup"}
+    <KeyboardEditor.Hint>
+      Choose a gamepad button. Right-click a key to clear it.
+    </KeyboardEditor.Hint>
+  {/if}
   <KeyboardEditor.LayoutDialog />
 </KeyboardEditor.Menubar>

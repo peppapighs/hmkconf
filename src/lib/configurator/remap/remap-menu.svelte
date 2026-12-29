@@ -19,7 +19,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { displayLayoutContext } from "../state/display-layout.svelte"
   import { keyboardDataContext } from "../state/keyboard-data.svelte"
   import { remapStateContext } from "./context.svelte"
-  import RemapKeyPress from "./remap-key-press.svelte"
 
   const allKeys = $derived(
     displayLayoutContext.get().displayKeys.map(({ key }) => key),
@@ -39,7 +38,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   }
 </script>
 
-<RemapKeyPress {onKeycodeSelected} />
 <FixedScrollArea class="p-4">
-  <KeycodeAccordion {onKeycodeSelected} />
+  <KeycodeAccordion disabled={key === null} {onKeycodeSelected} />
 </FixedScrollArea>

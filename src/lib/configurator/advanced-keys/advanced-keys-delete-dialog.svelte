@@ -25,12 +25,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { advancedKeysStateContext } from "./context.svelte"
   import { getAdvancedKeyMetadata } from "./metadata"
 
-  const {
+  let {
+    open = $bindable(false),
     children,
+    child,
     index,
     advancedKey,
     ...props
   }: ComponentProps<typeof Dialog.Trigger> & {
+    open?: boolean
     index: number
     advancedKey: HMK_AdvancedKey
   } = $props()
@@ -43,8 +46,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const { title } = $derived(getAdvancedKeyMetadata(advancedKey.action.type))
 </script>
 
-<Dialog.Root>
-  <Dialog.Trigger {...props}>{@render children?.()}</Dialog.Trigger>
+<Dialog.Root bind:open>
+  {#if children || child}
+    <Dialog.Trigger {child} {...props}>{@render children?.()}</Dialog.Trigger>
+  {/if}
   <Dialog.Content>
     <Dialog.Header>
       <Dialog.Title>Remove this {title} binding?</Dialog.Title>

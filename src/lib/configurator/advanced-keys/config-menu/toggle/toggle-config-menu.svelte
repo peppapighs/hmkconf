@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Keycode } from "#lib/libhmk/keycodes.js"
   import { unitToStyle } from "#lib/ui.js"
   import { Toggle } from "bits-ui"
+  import BindingsPanel from "../bindings-panel.svelte"
   import { configMenuStateContext } from "../context.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"
   import {
@@ -38,17 +39,21 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const action = $derived(configMenuState.advancedKey.action as HMK_AKToggle)
 </script>
 
-<FixedScrollArea class="flex flex-col gap-4 p-4 pt-0">
+<BindingsPanel
+  onDeselect={() => (toggleConfigMenuState.bindingSelected = false)}
+>
   <div class="grid text-sm">
     <span class="font-medium">Configure Toggle Binding</span>
     <span class="text-muted-foreground">
-      Assign a binding for the toggle action of the key.
+      Assign a binding for the toggle action of the key. Select a binding, then
+      press or choose a keycode. Right-click a binding to clear it.
     </span>
   </div>
   <div class="grid place-items-center text-base">
     <div class="p-0.5" style={unitToStyle()}>
       <Toggle.Root
         bind:pressed={toggleConfigMenuState.bindingSelected}
+        data-keycode-target
         oncontextmenu={(e) => {
           e.preventDefault()
           void configMenuState.updateAction({
@@ -63,7 +68,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       </Toggle.Root>
     </div>
   </div>
-</FixedScrollArea>
+</BindingsPanel>
 <FixedScrollArea class="flex flex-col gap-4 p-4 pt-0">
   <Tabs.Root value="bindings">
     <Tabs.List>
