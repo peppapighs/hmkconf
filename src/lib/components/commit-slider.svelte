@@ -42,13 +42,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     onCommit?: (v: number) => void
   } = $props()
 
-  let value = $state(0)
-
-  $effect(() => {
-    if (committed !== undefined) {
-      value = committed
-    }
-  })
+  const committedValue = $derived(committed ?? 0)
+  let value = $derived(committedValue)
 </script>
 
 <div class={cn("flex flex-col", className)} {...props}>

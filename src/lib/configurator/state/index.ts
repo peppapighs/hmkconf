@@ -39,7 +39,6 @@ export function setConfiguratorStateContext() {
   performanceStateContext.set(new ConfiguratorPerformanceState())
   advancedKeysStateContext.set(new ConfiguratorAdvancedKeysState())
   gamepadStateContext.set(new ConfiguratorGamepadState())
-  // Global state depends on all other states.
   globalStateContext.set(new ConfiguratorGlobalState())
   setConfiguratorPersistedState()
   displayLayoutContext.set(new DisplayLayout())

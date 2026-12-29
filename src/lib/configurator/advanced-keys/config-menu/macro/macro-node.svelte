@@ -117,6 +117,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     <div class="flex items-center gap-2">
       <Input
         class="w-36"
+        aria-label="Delay"
         max={HMK_MAX_MACRO_DELAY}
         min={0}
         onchange={(e) => updateDelay(e.currentTarget)}

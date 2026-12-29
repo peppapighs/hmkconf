@@ -50,6 +50,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         {#if feature === undefined || isFeatureAvailable(feature, version)}
           <Button
             class="size-full gap-4 px-4 py-2"
+            disabled={count === undefined || count >= numAdvancedKeys}
             onclick={() => advancedKeysState.createOpen(type)}
             size="lg"
             variant="outline"

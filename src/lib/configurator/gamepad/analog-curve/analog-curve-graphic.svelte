@@ -65,7 +65,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       </Tooltip.Trigger>
       <Tooltip.Content class="max-w-sm text-wrap">
         Maximum gamepad analog input will be sent. For joysticks, the angle will
-        snap to the nearest 45 degree, functioning similar to a D-Pad.
+        snap to the nearest 45 degrees, similar to a D-Pad.
       </Tooltip.Content>
     </Tooltip.Root>
   </div>

@@ -14,12 +14,13 @@
  */
 
 import { ConnectionClosedError } from "#lib/keyboard/errors.js"
+import { errorMessage } from "#lib/utils.js"
 import { toast } from "svelte-sonner"
 
 export function showKeyboardError(err: unknown) {
   if (err instanceof ConnectionClosedError) return
   console.error(err)
-  toast.error(err instanceof Error ? err.message : String(err), {
+  toast.error(errorMessage(err), {
     id: "keyboard-error",
   })
 }

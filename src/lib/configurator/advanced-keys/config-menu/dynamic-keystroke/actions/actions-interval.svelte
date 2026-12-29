@@ -49,5 +49,5 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   class="absolute top-1/2 z-20 flex h-4 w-3 -translate-1/2 items-center justify-center rounded-xs border bg-accent"
   style:left="{intervalLeft + intervalWidth}px"
 >
-  <GripVerticalIcon className="size-2.5" />
+  <GripVerticalIcon class="size-2.5" />
 </div>

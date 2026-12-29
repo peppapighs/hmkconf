@@ -16,7 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import { cn } from "#lib/utils.js"
   import type { HTMLAttributes } from "svelte/elements"
-  import { KeyboardEditorContainer } from "."
+  import KeyboardEditorContainer from "./keyboard-editor-container.svelte"
 
   const {
     children,

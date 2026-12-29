@@ -15,7 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import Configurator from "#lib/configurator/configurator.svelte"
-  import { DemoKeyboard } from "#lib/keyboard/demo-keyboard.svelte.js"
+  import { DemoKeyboard } from "#lib/keyboard/demo-keyboard.js"
 </script>
 
 <Configurator keyboard={new DemoKeyboard()} />

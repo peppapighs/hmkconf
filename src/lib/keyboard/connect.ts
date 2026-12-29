@@ -22,7 +22,7 @@ import { displayVersion } from "#lib/utils.js"
 import type { Keyboard } from "."
 import { Commander } from "./commander"
 import { KeyboardInUseError } from "./errors"
-import { HMKKeyboard, type HMKKeyboardProps } from "./hmk-keyboard.svelte"
+import { HMKKeyboard, type HMKKeyboardProps } from "./hmk-keyboard"
 import { acquireKeyboardLock } from "./keyboard-lock"
 
 type ConnectOptions = {

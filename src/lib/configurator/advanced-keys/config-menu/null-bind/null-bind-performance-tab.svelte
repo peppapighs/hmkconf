@@ -58,14 +58,23 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     }
   })
 
-  const updateActuation = (f: (actuation: HMK_Actuation) => HMK_Actuation) =>
-    !disabled &&
-    setToIntervals(new Set([key, action.secondaryKey])).map(([offset, len]) =>
-      keyboardData.actuationMap.set({
-        offset,
-        data: Array(len).fill(f(currentActuation)),
-      }),
+  const updateActuation = (
+    update: Partial<HMK_Actuation>,
+    filter: (actuation: HMK_Actuation) => boolean = () => true,
+  ) => {
+    if (!actuationMap) return
+    const filteredKeys = [key, action.secondaryKey].filter((key) =>
+      filter(actuationMap[key]),
     )
+    for (const [offset, len] of setToIntervals(new Set(filteredKeys))) {
+      void keyboardData.actuationMap.set({
+        offset,
+        data: actuationMap
+          .slice(offset, offset + len)
+          .map((actuation) => ({ ...actuation, ...update })),
+      })
+    }
+  }
 </script>
 
 <div class={cn("flex flex-col gap-4", className)} {...props}>
@@ -73,26 +82,24 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     bind:checked={
       () => rtEnabled ?? false,
       (v) =>
-        updateActuation((actuation) => ({
-          ...actuation,
-          rtDown: v ? DEFAULT_RT_SENSITIVITY : 0,
-          rtUp: 0,
-          continuous: false,
-        }))
+        updateActuation(
+          {
+            rtDown: v ? DEFAULT_RT_SENSITIVITY : 0,
+            rtUp: 0,
+            continuous: false,
+          },
+          ({ rtDown }) => rtDown > 0 !== v,
+        )
     }
     {disabled}
     description="Enable Rapid Trigger to compare keys only when Rapid Trigger registers a key press. Additional Rapid Trigger options are available in the Performance tab."
-    id="rapid-trigger"
+    id="null-bind-rapid-trigger"
     title="Enable Rapid Trigger"
   />
   <DistanceSlider
     bind:committed={
       () => currentActuation?.actuationPoint ?? DEFAULT_ACTUATION_POINT,
-      (v) =>
-        updateActuation((actuation) => ({
-          ...actuation,
-          actuationPoint: v,
-        }))
+      (v) => updateActuation({ actuationPoint: v })
     }
     description="Set the actuation point at which Null Bind becomes active."
     {disabled}

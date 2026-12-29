@@ -20,8 +20,12 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function isWebHIDSSupported() {
+export function isWebHIDSupported() {
   return !!navigator.hid
+}
+
+export function errorMessage(err: unknown) {
+  return err instanceof Error ? err.message : String(err)
 }
 
 export function displayVersion(v: number) {

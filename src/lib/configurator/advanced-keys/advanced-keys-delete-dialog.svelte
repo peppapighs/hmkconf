@@ -60,13 +60,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       </Dialog.Close>
       <Dialog.Close
         onclick={() => {
-          if (index === currentIndex) {
-            advancedKeysState.setIndex(null)
-          }
           void keyboardData.advancedKeys.set({
             offset: index,
             data: [defaultAdvancedKey],
           })
+          if (index === currentIndex) {
+            advancedKeysState.setIndex(null)
+          }
         }}
       >
         {#snippet child({ props })}

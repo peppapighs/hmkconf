@@ -24,6 +24,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { getHidDevices, requestHidDevice } from "#lib/keyboard/hid-device.js"
   import type { Keyboard } from "#lib/keyboard/index.js"
   import { HMK_FIRMWARE_MAX_VERSION } from "#lib/libhmk/index.js"
+  import { errorMessage } from "#lib/utils.js"
   import { onDestroy, type Component } from "svelte"
   import { toast } from "svelte-sonner"
   import KeyboardInUseDialog from "./keyboard-in-use-dialog.svelte"
@@ -44,6 +45,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     { metadata: { name } }: Keyboard,
     isStolen: boolean,
   ) => {
+    if (isDestroyed) return
     if (isStolen) toast.info(`${name} is now used in another tab.`)
     else toast.success(`${name} disconnected.`)
     keyboard = null
@@ -57,7 +59,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       return
     }
     toast.error(
-      String(err),
+      errorMessage(err),
       hidDevice
         ? {
             action: {

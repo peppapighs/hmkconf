@@ -15,6 +15,7 @@
 
 import type { Keyboard } from "#lib/keyboard/index.js"
 import { isFeatureAvailable } from "#lib/libhmk/index.js"
+import { errorMessage } from "#lib/utils.js"
 import z from "zod"
 import {
   createProfileSchemas,
@@ -195,7 +196,7 @@ export async function writeProfile(
     try {
       await write()
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err)
+      const message = errorMessage(err)
       throw new Error(
         `Import stopped at ${profileSectionNames[section]}. ${message}`,
         { cause: err },

@@ -17,6 +17,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Button } from "#lib/components/ui/button/index.js"
   import * as Dialog from "#lib/components/ui/dialog/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
+  import { errorMessage } from "#lib/utils.js"
   import { toast } from "svelte-sonner"
   import {
     parseExportedProfile,
@@ -56,9 +57,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       )
     } catch (err) {
       if (err instanceof SyntaxError) {
-        toast.error("The selected file is not a valid JSON.")
+        toast.error("The selected file is not valid JSON.")
       } else {
-        toast.error(err instanceof Error ? err.message : String(err))
+        toast.error(errorMessage(err))
       }
       return
     }
@@ -94,7 +95,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       )
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : String(err))
+      toast.error(errorMessage(err))
     } finally {
       open = false
       keyboardData.refetchProfile(profile)

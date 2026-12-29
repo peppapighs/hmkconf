@@ -30,6 +30,7 @@ import type {
 } from "#lib/libhmk/commands/params.js"
 import { Context } from "runed"
 import { toast } from "svelte-sonner"
+import { advancedKeysStateContext } from "../advanced-keys/context.svelte"
 import { showKeyboardError } from "../errors"
 import { globalStateContext } from "./global.svelte"
 import { KeyboardResource } from "./keyboard-resource.svelte"
@@ -51,6 +52,7 @@ export class KeyboardData {
 
   #keyboard = keyboardContext.get()
   #globalState = globalStateContext.get()
+  #advancedKeysState = advancedKeysStateContext.get()
 
   calibration = new KeyboardResource({
     source: () => null,
@@ -160,6 +162,7 @@ export class KeyboardData {
 
   refetchProfile(profile: number) {
     if (this.#globalState.profile !== profile) return
+    this.#advancedKeysState.setIndex(null)
     void this.keymap.refetch()
     void this.actuationMap.refetch()
     void this.advancedKeys.refetch()

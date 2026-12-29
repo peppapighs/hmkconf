@@ -17,10 +17,10 @@ import {
   HMK_DEVICE_USAGE_ID,
   HMK_DEVICE_USAGE_PAGE,
 } from "#lib/libhmk/index.js"
-import { isWebHIDSSupported } from "#lib/utils.js"
+import { isWebHIDSupported } from "#lib/utils.js"
 
 function assertWebHIDSupported() {
-  if (!isWebHIDSSupported()) {
+  if (!isWebHIDSupported()) {
     throw new Error("WebHID is not supported in this browser.")
   }
 }

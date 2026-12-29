@@ -30,8 +30,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <ScrollArea class={cn("rounded-md border", className)} {...props}>
   <div class="flex flex-wrap gap-2 p-2">
-    {#each keyEvents.filter(({ pressed }) => !pressed) as { display }, i (i)}
-      <Badge>{display}</Badge>
+    {#each keyEvents.filter(({ pressed }) => !pressed) as keyEvent (keyEvent)}
+      <Badge>{keyEvent.display}</Badge>
     {/each}
   </div>
 </ScrollArea>
