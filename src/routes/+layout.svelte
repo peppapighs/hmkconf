@@ -15,6 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import { Toaster } from "#lib/components/ui/sonner/index.js"
+  import * as Tooltip from "#lib/components/ui/tooltip/index.js"
   import "../app.css"
   import "@fontsource-variable/geist/wght.css"
   import "@fontsource-variable/geist-mono/wght.css"
@@ -44,5 +45,5 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <ModeWatcher />
 <Toaster />
 <div class="relative flex min-h-svh flex-col bg-background font-sans">
-  {@render children?.()}
+  <Tooltip.Provider delayDuration={0}>{@render children?.()}</Tooltip.Provider>
 </div>

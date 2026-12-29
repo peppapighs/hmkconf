@@ -48,6 +48,17 @@ export function clamp(v: number, bound: [number, number]) {
   return Math.min(Math.max(v, bound[0]), bound[1])
 }
 
+export function deepEqual(a: unknown, b: unknown): boolean {
+  if (a === b) return true
+  if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false
+  const other = new Map(Object.entries(b))
+  const entries = Object.entries(a)
+  return (
+    entries.length === other.size &&
+    entries.every(([key, value]) => deepEqual(value, other.get(key)))
+  )
+}
+
 export function setToIntervals(set: Set<number>) {
   const arr = [...set].toSorted((a, b) => a - b)
   const ret: [number, number][] = []

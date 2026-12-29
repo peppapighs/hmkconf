@@ -15,8 +15,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import WrenchIcon from "@lucide/svelte/icons/wrench"
+  import IconButton from "#lib/components/icon-button.svelte"
   import Switch from "#lib/components/switch.svelte"
-  import { buttonVariants } from "#lib/components/ui/button/index.js"
   import { Label } from "#lib/components/ui/label/index.js"
   import * as Popover from "#lib/components/ui/popover/index.js"
   import * as Select from "#lib/components/ui/select/index.js"
@@ -37,9 +37,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 </script>
 
 <Popover.Root>
-  <Popover.Trigger class={buttonVariants({ size: "icon", variant: "outline" })}>
-    <WrenchIcon />
-    <span class="sr-only">Configure Layout</span>
+  <Popover.Trigger>
+    {#snippet child({ props })}
+      <IconButton label="Configure Layout" {...props}>
+        <WrenchIcon />
+      </IconButton>
+    {/snippet}
   </Popover.Trigger>
   <Popover.Content align="end" class="flex flex-col gap-4">
     {#each labels as label, i (i)}

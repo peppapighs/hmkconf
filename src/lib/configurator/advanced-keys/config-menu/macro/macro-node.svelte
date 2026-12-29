@@ -15,10 +15,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import TrashIcon from "@lucide/svelte/icons/trash"
+  import IconButton from "#lib/components/icon-button.svelte"
   import { KeycodeButton } from "#lib/components/keycode-button/index.js"
-  import { Button } from "#lib/components/ui/button/index.js"
   import { Input } from "#lib/components/ui/input/index.js"
   import * as ToggleGroupUI from "#lib/components/ui/toggle-group/index.js"
+  import { advancedKeysStateContext } from "#lib/configurator/advanced-keys/context.svelte.js"
   import { macroActions } from "#lib/configurator/advanced-keys/metadata.js"
   import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import type { HMK_AKMacro } from "#lib/libhmk/advanced-keys.js"
@@ -29,7 +30,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { ToggleGroup } from "bits-ui"
   import type { HTMLAttributes } from "svelte/elements"
   import { configMenuStateContext } from "../context.svelte"
-  import { macroConfigMenuStateContext } from "./context.svelte"
 
   const {
     class: className,
@@ -44,7 +44,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const configMenuState = configMenuStateContext.get()
   const action = $derived(configMenuState.advancedKey.action as HMK_AKMacro)
   const { macros } = $derived(configMenuState)
-  const macroConfigMenuState = macroConfigMenuStateContext.get()
+  const advancedKeysState = advancedKeysStateContext.get()
   const keyboardData = keyboardDataContext.get()
 
   const macroNode = $derived(macros[macroNodeId])
@@ -132,11 +132,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     </div>
   </div>
   <div class="flex shrink-0 items-center p-2">
-    <Button
+    <IconButton
+      label="Delete"
       onclick={() => {
-        if (macroConfigMenuState.macroNodeId === macroNodeId) {
-          macroConfigMenuState.macroNodeId = null
-        }
         if (prevNodeId === null) {
           void configMenuState.updateAction({ ...action, head: macroNode.next })
         } else {
@@ -145,12 +143,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             data: [{ ...macros[prevNodeId], next: macroNode.next }],
           })
         }
+        if (advancedKeysState.binding === macroNodeId) {
+          advancedKeysState.binding = null
+        }
       }}
-      size="icon"
-      variant="outline"
     >
       <TrashIcon />
-      <span class="sr-only">Delete</span>
-    </Button>
+    </IconButton>
   </div>
 </div>

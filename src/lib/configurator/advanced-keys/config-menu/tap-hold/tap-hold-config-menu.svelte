@@ -17,29 +17,26 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
   import { KeycodeButton } from "#lib/components/keycode-button/index.js"
   import * as Tabs from "#lib/components/ui/tabs/index.js"
+  import { advancedKeysStateContext } from "#lib/configurator/advanced-keys/context.svelte.js"
   import type { HMK_AKTapHold } from "#lib/libhmk/advanced-keys.js"
   import { Keycode } from "#lib/libhmk/keycodes.js"
   import { unitToStyle } from "#lib/ui.js"
+  import { numberNullable, stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
   import BindingsPanel from "../bindings-panel.svelte"
   import { configMenuStateContext } from "../context.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"
-  import {
-    TapHoldConfigMenuState,
-    tapHoldConfigMenuStateContext,
-  } from "./context.svelte"
   import TapHoldAdvancedTab from "./tap-hold-advanced-tab.svelte"
   import TapHoldBindingsTab from "./tap-hold-bindings-tab.svelte"
 
-  const tapHoldConfigMenuState = tapHoldConfigMenuStateContext.set(
-    new TapHoldConfigMenuState(),
-  )
+  const advancedKeysState = advancedKeysStateContext.get()
+  const { binding } = $derived(advancedKeysState)
 
   const configMenuState = configMenuStateContext.get()
   const action = $derived(configMenuState.advancedKey.action as HMK_AKTapHold)
 </script>
 
-<BindingsPanel onDeselect={() => (tapHoldConfigMenuState.binding = "")}>
+<BindingsPanel>
   <div class="grid text-sm">
     <span class="font-medium">Configure Tap-Hold Bindings</span>
     <span class="text-muted-foreground">
@@ -49,7 +46,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   </div>
   <div class="grid place-items-center">
     <ToggleGroup.Root
-      bind:value={tapHoldConfigMenuState.binding}
+      bind:value={
+        () => stringNullable(binding),
+        (v) => (advancedKeysState.binding = numberNullable(v))
+      }
       class="flex"
       type="single"
     >
@@ -65,7 +65,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
                 tapKeycode: Keycode.KC_NO,
               })
             }}
-            value="tap"
+            value="0"
           >
             {#snippet child({ props })}
               <KeycodeButton keycode={action.tapKeycode} {...props} />
@@ -85,7 +85,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
                 holdKeycode: Keycode.KC_NO,
               })
             }}
-            value="hold"
+            value="1"
           >
             {#snippet child({ props })}
               <KeycodeButton keycode={action.holdKeycode} {...props} />

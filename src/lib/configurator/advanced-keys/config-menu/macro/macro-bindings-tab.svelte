@@ -15,32 +15,34 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import KeycodeAccordion from "#lib/components/keycode-accordion.svelte"
+  import { advancedKeysStateContext } from "#lib/configurator/advanced-keys/context.svelte.js"
   import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import { HMK_MACRO_NODE_NONE } from "#lib/libhmk/macro.js"
   import type { ComponentProps } from "svelte"
-  import { macroConfigMenuStateContext } from "./context.svelte"
 
-  const props: ComponentProps<typeof KeycodeAccordion> = $props()
+  const {
+    binding,
+    ...props
+  }: ComponentProps<typeof KeycodeAccordion> & {
+    binding: number | null
+  } = $props()
 
   const keyboardData = keyboardDataContext.get()
   const { current: macros } = $derived(keyboardData.macros)
 
-  const macroConfigMenuState = macroConfigMenuStateContext.get()
-  const { macroNodeId } = $derived(macroConfigMenuState)
+  const advancedKeysState = advancedKeysStateContext.get()
 </script>
 
 <KeycodeAccordion
-  disabled={macroNodeId === null}
+  disabled={binding === null}
   onKeycodeSelected={(keycode) => {
-    if (macroNodeId === null || !macros?.[macroNodeId]) return
+    if (binding === null || !macros?.[binding]) return
     void keyboardData.macros.set({
-      offset: macroNodeId,
-      data: [{ ...macros[macroNodeId], keycode }],
+      offset: binding,
+      data: [{ ...macros[binding], keycode }],
     })
-    macroConfigMenuState.macroNodeId =
-      macros[macroNodeId].next === HMK_MACRO_NODE_NONE
-        ? null
-        : macros[macroNodeId].next
+    advancedKeysState.binding =
+      macros[binding].next === HMK_MACRO_NODE_NONE ? null : macros[binding].next
   }}
   {...props}
 />

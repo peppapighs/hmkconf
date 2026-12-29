@@ -13,6 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import type { HistoryStep } from "#lib/configurator/state/history.svelte.js"
 import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
 import type { HMK_AdvancedKey } from "#lib/libhmk/advanced-keys.js"
 import type { HMK_MacroNode } from "#lib/libhmk/macro.js"
@@ -40,11 +41,11 @@ export class ConfigMenuState {
     this.macros = $derived(macros)
   }
 
-  updateAction(action: HMK_AdvancedKey["action"]) {
-    return this.#keyboardData.advancedKeys.set({
-      offset: this.#index,
-      data: [{ ...this.advancedKey, action }],
-    })
+  updateAction(action: HMK_AdvancedKey["action"], groupStep?: HistoryStep) {
+    return this.#keyboardData.advancedKeys.set(
+      { offset: this.#index, data: [{ ...this.advancedKey, action }] },
+      groupStep,
+    )
   }
 }
 

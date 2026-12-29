@@ -20,19 +20,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import KeyTesterTab from "../key-tester-tab.svelte"
   import TickRateSlider from "../tick-rate-slider.svelte"
   import DynamicKeystrokeActions from "./actions/actions.svelte"
-  import {
-    DKSConfigMenuState,
-    dksConfigMenuStateContext,
-  } from "./context.svelte"
   import DynamicKeystrokeBindingsTab from "./dynamic-keystroke-bindings-tab.svelte"
   import DynamicKeystrokePerformanceTab from "./dynamic-keystroke-performance-tab.svelte"
-
-  const dksConfigMenuState = dksConfigMenuStateContext.set(
-    new DKSConfigMenuState(),
-  )
 </script>
 
-<BindingsPanel onDeselect={() => (dksConfigMenuState.bindingIndex = null)}>
+<BindingsPanel>
   <div class="grid text-sm">
     <span class="font-medium">Configure DKS Bindings</span>
     <span class="text-muted-foreground">

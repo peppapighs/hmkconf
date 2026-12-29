@@ -24,6 +24,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   keyTesterStateContext.set(new KeyTesterState(() => ref))
 </script>
 
-<div bind:this={ref} {...props}>
+<div bind:this={ref} data-key-tester {...props}>
   {@render children?.()}
 </div>

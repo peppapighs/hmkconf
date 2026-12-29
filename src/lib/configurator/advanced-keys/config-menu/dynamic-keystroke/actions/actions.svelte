@@ -14,24 +14,24 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
+  import { advancedKeysStateContext } from "#lib/configurator/advanced-keys/context.svelte.js"
   import { DKS_BIT_COLUMN_WIDTH } from "#lib/configurator/advanced-keys/metadata.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
   import { numberNullable, stringNullable } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
-  import { dksConfigMenuStateContext } from "../context.svelte"
   import ActionsHeaders from "./actions-headers.svelte"
   import ActionsKeycodes from "./actions-keycodes.svelte"
   import ActionsRow from "./actions-row.svelte"
 
   const { numDynamicKeystrokeMaxBindings } = keyboardContext.get().metadata
-  const dksConfigMenuState = dksConfigMenuStateContext.get()
-  const { bindingIndex } = $derived(dksConfigMenuState)
+  const advancedKeysState = advancedKeysStateContext.get()
+  const { binding } = $derived(advancedKeysState)
 </script>
 
 <ToggleGroup.Root
   bind:value={
-    () => stringNullable(bindingIndex),
-    (v) => (dksConfigMenuState.bindingIndex = numberNullable(v))
+    () => stringNullable(binding),
+    (v) => (advancedKeysState.binding = numberNullable(v))
   }
   type="single"
 >

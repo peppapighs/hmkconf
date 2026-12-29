@@ -28,6 +28,7 @@ export class DKSActionsState {
   currentBitmap: HMK_DKSAction[]
   currentIntervals: [number, number][]
   updateBitmap: (bitmap: HMK_DKSAction[]) => void
+  isDragging = $state(false)
 
   constructor(props: () => DKSActionsStateProps) {
     const { bitmap, updateBitmap } = $derived(props())

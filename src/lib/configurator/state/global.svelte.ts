@@ -23,6 +23,7 @@ import {
 import {
   gamepadStateContext,
   type ConfiguratorGamepadState,
+  type ConfiguratorGamepadTabs,
 } from "../gamepad/context.svelte"
 import {
   performanceStateContext,
@@ -41,6 +42,14 @@ export type ConfiguratorTabs =
   | "gamepad"
   | "calibration"
   | "settings"
+
+export type ConfiguratorView = {
+  tab: ConfiguratorTabs
+  remap: { layer: number; key: number | null }
+  performance: { keys: number[] }
+  advancedKeys: { layer: number; index: number | null; binding: number | null }
+  gamepad: { tab: ConfiguratorGamepadTabs; key: number | null }
+}
 
 export class ConfiguratorGlobalState {
   #tab: ConfiguratorTabs = $state("remap")
@@ -73,6 +82,30 @@ export class ConfiguratorGlobalState {
     this.#performanceState.reset()
     this.#advancedKeysState.reset()
     this.#gamepadState.reset()
+  }
+  getView(): ConfiguratorView {
+    const { layer, key } = this.#remapState
+    const { layer: advancedKeysLayer, index, binding } = this.#advancedKeysState
+    const { tab: gamepadTab, key: gamepadKey } = this.#gamepadState
+    return {
+      tab: this.tab,
+      remap: { layer, key },
+      performance: { keys: [...this.#performanceState.keys] },
+      advancedKeys: { layer: advancedKeysLayer, index, binding },
+      gamepad: { tab: gamepadTab, key: gamepadKey },
+    }
+  }
+  restoreView(view: ConfiguratorView) {
+    this.tab = view.tab
+    this.#remapState.setLayer(view.remap.layer)
+    this.#remapState.key = view.remap.key
+    this.#performanceState.keys.clear()
+    view.performance.keys.forEach((key) => this.#performanceState.keys.add(key))
+    this.#advancedKeysState.setLayer(view.advancedKeys.layer)
+    this.#advancedKeysState.setIndex(view.advancedKeys.index)
+    this.#advancedKeysState.binding = view.advancedKeys.binding
+    this.#gamepadState.setTab(view.gamepad.tab)
+    this.#gamepadState.key = view.gamepad.key
   }
   clearKeys() {
     this.#remapState.key = null

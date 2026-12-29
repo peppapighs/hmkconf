@@ -16,14 +16,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
   import type { Snippet } from "svelte"
+  import { advancedKeysStateContext } from "../context.svelte"
 
-  const {
-    children,
-    onDeselect,
-  }: {
-    children: Snippet
-    onDeselect: () => void
-  } = $props()
+  const { children }: { children: Snippet } = $props()
+
+  const advancedKeysState = advancedKeysStateContext.get()
 
   const ignoredTargets =
     "button, input, [data-slot=scroll-area-scrollbar], [data-no-deselect]"
@@ -34,7 +31,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   onmousedown={(e) => {
     if (e.buttons !== 1) return
     if (e.target instanceof Element && e.target.closest(ignoredTargets)) return
-    onDeselect()
+    advancedKeysState.binding = null
   }}
   role="none"
 >

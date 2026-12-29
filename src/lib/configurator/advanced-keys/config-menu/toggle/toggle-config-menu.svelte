@@ -17,6 +17,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import FixedScrollArea from "#lib/components/fixed-scroll-area.svelte"
   import { KeycodeButton } from "#lib/components/keycode-button/index.js"
   import * as Tabs from "#lib/components/ui/tabs/index.js"
+  import { advancedKeysStateContext } from "#lib/configurator/advanced-keys/context.svelte.js"
   import type { HMK_AKToggle } from "#lib/libhmk/advanced-keys.js"
   import { Keycode } from "#lib/libhmk/keycodes.js"
   import { unitToStyle } from "#lib/ui.js"
@@ -24,24 +25,17 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import BindingsPanel from "../bindings-panel.svelte"
   import { configMenuStateContext } from "../context.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"
-  import {
-    ToggleConfigMenuState,
-    toggleConfigMenuStateContext,
-  } from "./context.svelte"
   import ToggleAdvancedTab from "./toggle-advanced-tab.svelte"
   import ToggleBindingsTab from "./toggle-bindings-tab.svelte"
 
-  const toggleConfigMenuState = toggleConfigMenuStateContext.set(
-    new ToggleConfigMenuState(),
-  )
+  const advancedKeysState = advancedKeysStateContext.get()
+  const { binding } = $derived(advancedKeysState)
 
   const configMenuState = configMenuStateContext.get()
   const action = $derived(configMenuState.advancedKey.action as HMK_AKToggle)
 </script>
 
-<BindingsPanel
-  onDeselect={() => (toggleConfigMenuState.bindingSelected = false)}
->
+<BindingsPanel>
   <div class="grid text-sm">
     <span class="font-medium">Configure Toggle Binding</span>
     <span class="text-muted-foreground">
@@ -52,7 +46,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   <div class="grid place-items-center text-base">
     <div class="p-0.5" style={unitToStyle()}>
       <Toggle.Root
-        bind:pressed={toggleConfigMenuState.bindingSelected}
+        bind:pressed={
+          () => binding !== null,
+          (v) => (advancedKeysState.binding = v ? 0 : null)
+        }
         data-keycode-target
         oncontextmenu={(e) => {
           e.preventDefault()

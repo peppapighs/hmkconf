@@ -28,6 +28,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import KeycodeKeyPress from "./keycode-key-press.svelte"
   import * as Accordion from "./ui/accordion"
   import * as InputGroup from "./ui/input-group"
+  import * as Tooltip from "./ui/tooltip"
 
   const {
     class: className,
@@ -85,14 +86,17 @@ this program. If not, see <https://www.gnu.org/licenses/>.
         placeholder="Search..."
       />
       <InputGroup.Addon align="inline-end">
-        <InputGroup.Button
-          {disabled}
-          onclick={() => (search = "")}
-          size="icon-xs"
-        >
-          <XIcon />
-          <span class="sr-only">Clear Search</span>
-        </InputGroup.Button>
+        <Tooltip.Root ignoreNonKeyboardFocus>
+          <Tooltip.Trigger {disabled} onclick={() => (search = "")}>
+            {#snippet child({ props })}
+              <InputGroup.Button size="icon-xs" {...props}>
+                <XIcon />
+                <span class="sr-only">Clear Search</span>
+              </InputGroup.Button>
+            {/snippet}
+          </Tooltip.Trigger>
+          <Tooltip.Content>Clear Search</Tooltip.Content>
+        </Tooltip.Root>
       </InputGroup.Addon>
     </InputGroup.Root>
   </div>

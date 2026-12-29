@@ -15,6 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import GripVerticalIcon from "@lucide/svelte/icons/grip-vertical"
+  import * as Tooltip from "#lib/components/ui/tooltip/index.js"
   import {
     DKS_ACTION_SIZE,
     getDKSIntervalLeft,
@@ -25,7 +26,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   const { index }: { index: number } = $props()
 
-  const { currentIntervals, updateBitmap } = $derived(
+  const { currentIntervals, isDragging, updateBitmap } = $derived(
     dksActionsStateContext.get(),
   )
   const interval = $derived(currentIntervals[index])
@@ -33,18 +34,31 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const intervalWidth = $derived(getDKSIntervalWidth(interval))
 </script>
 
-<button
-  class="absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-primary shadow-xs"
-  onclick={() =>
-    updateBitmap(
-      intervalsToBitmap(currentIntervals.filter((_, i) => i !== index)),
-    )}
-  style:left="{intervalLeft}px"
-  style:width="{intervalWidth}px"
-  style:height="{DKS_ACTION_SIZE}px"
+<Tooltip.Root
+  disabled={isDragging}
+  disableHoverableContent
+  ignoreNonKeyboardFocus
 >
-  <span class="sr-only">Delete Action</span>
-</button>
+  <Tooltip.Trigger
+    onclick={() =>
+      updateBitmap(
+        intervalsToBitmap(currentIntervals.filter((_, i) => i !== index)),
+      )}
+  >
+    {#snippet child({ props })}
+      <button
+        class="absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-primary shadow-xs"
+        style:left="{intervalLeft}px"
+        style:width="{intervalWidth}px"
+        style:height="{DKS_ACTION_SIZE}px"
+        {...props}
+      >
+        <span class="sr-only">Delete Action</span>
+      </button>
+    {/snippet}
+  </Tooltip.Trigger>
+  <Tooltip.Content>Delete Action</Tooltip.Content>
+</Tooltip.Root>
 <div
   class="absolute top-1/2 z-20 flex h-4 w-3 -translate-1/2 items-center justify-center rounded-xs border bg-accent"
   style:left="{intervalLeft + intervalWidth}px"

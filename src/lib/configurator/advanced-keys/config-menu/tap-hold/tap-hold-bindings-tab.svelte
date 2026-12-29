@@ -15,31 +15,29 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import KeycodeAccordion from "#lib/components/keycode-accordion.svelte"
+  import { advancedKeysStateContext } from "#lib/configurator/advanced-keys/context.svelte.js"
   import type { HMK_AKTapHold } from "#lib/libhmk/advanced-keys.js"
   import type { ComponentProps } from "svelte"
   import { configMenuStateContext } from "../context.svelte"
-  import { tapHoldConfigMenuStateContext } from "./context.svelte"
 
   const props: ComponentProps<typeof KeycodeAccordion> = $props()
 
   const configMenuState = configMenuStateContext.get()
   const action = $derived(configMenuState.advancedKey.action as HMK_AKTapHold)
 
-  const tapHoldConfigMenuState = tapHoldConfigMenuStateContext.get()
-  const { binding } = $derived(tapHoldConfigMenuState)
+  const advancedKeysState = advancedKeysStateContext.get()
+  const { binding } = $derived(advancedKeysState)
 </script>
 
 <KeycodeAccordion
-  disabled={binding === ""}
+  disabled={binding === null}
   onKeycodeSelected={(keycode) => {
-    if (binding === "") return
+    if (binding === null) return
     void configMenuState.updateAction({
       ...action,
-      ...(binding === "tap"
-        ? { tapKeycode: keycode }
-        : { holdKeycode: keycode }),
+      ...(binding === 0 ? { tapKeycode: keycode } : { holdKeycode: keycode }),
     })
-    tapHoldConfigMenuState.binding = binding === "tap" ? "hold" : ""
+    advancedKeysState.binding = binding === 0 ? 1 : null
   }}
   {...props}
 />

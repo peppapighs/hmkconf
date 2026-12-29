@@ -15,10 +15,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import KeycodeAccordion from "#lib/components/keycode-accordion.svelte"
+  import { advancedKeysStateContext } from "#lib/configurator/advanced-keys/context.svelte.js"
   import type { HMK_AKDynamicKeystroke } from "#lib/libhmk/advanced-keys.js"
   import type { ComponentProps } from "svelte"
   import { configMenuStateContext } from "../context.svelte"
-  import { dksConfigMenuStateContext } from "./context.svelte"
 
   const props: ComponentProps<typeof KeycodeAccordion> = $props()
 
@@ -27,19 +27,19 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     configMenuState.advancedKey.action as HMK_AKDynamicKeystroke,
   )
 
-  const dksConfigMenuState = dksConfigMenuStateContext.get()
-  const { bindingIndex } = $derived(dksConfigMenuState)
+  const advancedKeysState = advancedKeysStateContext.get()
+  const { binding } = $derived(advancedKeysState)
 </script>
 
 <KeycodeAccordion
-  disabled={bindingIndex === null}
+  disabled={binding === null}
   onKeycodeSelected={(keycode) => {
-    if (bindingIndex === null) return
+    if (binding === null) return
     const keycodes = [...action.keycodes]
-    keycodes[bindingIndex] = keycode
+    keycodes[binding] = keycode
     void configMenuState.updateAction({ ...action, keycodes })
-    dksConfigMenuState.bindingIndex =
-      bindingIndex + 1 < keycodes.length ? bindingIndex + 1 : null
+    advancedKeysState.binding =
+      binding + 1 < keycodes.length ? binding + 1 : null
   }}
   {...props}
 />

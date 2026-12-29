@@ -18,8 +18,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import GithubLink from "#lib/components/github-link.svelte"
   import ThemeSwitcher from "#lib/components/theme-switcher.svelte"
   import * as Sidebar from "#lib/components/ui/sidebar/index.js"
+  import * as Tooltip from "#lib/components/ui/tooltip/index.js"
   import { Tabs } from "bits-ui"
   import type { ComponentProps } from "svelte"
+  import HistoryButtons from "./history-buttons.svelte"
   import ProfileSelect from "./profile-select.svelte"
   import ConfiguratorSidebar from "./sidebar/sidebar.svelte"
   import { globalStateContext } from "./state/global.svelte"
@@ -60,7 +62,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       <Sidebar.Inset class="min-w-0">
         <header class="flex h-14 shrink-0 items-center gap-4 px-4">
           <div class="flex min-w-0 flex-1 items-center gap-2">
-            <Sidebar.Trigger class="-ml-1" />
+            <Tooltip.Root ignoreNonKeyboardFocus>
+              <Tooltip.Trigger>
+                {#snippet child({ props })}
+                  <Sidebar.Trigger class="-ml-1" {...props} />
+                {/snippet}
+              </Tooltip.Trigger>
+              <Tooltip.Content>Toggle Sidebar</Tooltip.Content>
+            </Tooltip.Root>
             <Sidebar.Separator
               class="mr-2 data-vertical:h-4 data-vertical:self-auto"
               orientation="vertical"
@@ -68,6 +77,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             <ProfileSelect />
           </div>
           <div class="flex shrink-0 items-center gap-2">
+            <HistoryButtons />
             <GithubLink />
             <ThemeSwitcher />
           </div>

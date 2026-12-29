@@ -20,6 +20,7 @@ import { getAdvancedKeyMetadata } from "./metadata"
 export class ConfiguratorAdvancedKeysState {
   layer = $state(0)
   index: number | null = $state(null)
+  binding: number | null = $state(null)
   create: {
     type: HMK_AKType
     keyIndex: number | null
@@ -29,15 +30,18 @@ export class ConfiguratorAdvancedKeysState {
   reset() {
     this.layer = 0
     this.index = null
+    this.binding = null
     this.create = null
   }
   setLayer(layer: number) {
     this.layer = layer
     this.index = null
+    this.binding = null
     this.create = null
   }
   setIndex(index: number | null) {
     this.index = index
+    this.binding = null
     this.create = null
   }
   createOpen(type: HMK_AKType) {
@@ -45,10 +49,12 @@ export class ConfiguratorAdvancedKeysState {
     const { numKeys } = getAdvancedKeyMetadata(type)
     this.create = { type, keyIndex: 0, keys: Array(numKeys).fill(null) }
     this.index = null
+    this.binding = null
   }
   createClose() {
     this.create = null
     this.index = null
+    this.binding = null
   }
   createClearKeys() {
     if (!this.create) return

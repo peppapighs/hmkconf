@@ -13,8 +13,14 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { deepEqual } from "#lib/utils.js"
 import { untrack } from "svelte"
 import { showKeyboardError } from "../errors"
+import {
+  historyContext,
+  type HistoryChange,
+  type HistoryStep,
+} from "./history.svelte"
 
 const REFETCH_RETRY_DELAY = 1000
 
@@ -23,10 +29,12 @@ export type KeyboardResourceOptions<S, T, P> = {
   get: (source: S) => Promise<T>
   set: (source: S, params: P) => Promise<void>
   update: (current: T, params: P) => T
+  invert: (current: T, params: P) => P
 }
 
-export class KeyboardResource<S, T, P> {
+export class KeyboardResource<S extends number | null, T, P> {
   #options: KeyboardResourceOptions<S, T, P>
+  #history = historyContext.get()
   #state: { source: S; value: T } | undefined = $state.raw()
   #pendingUpdates: { source: S; params: P }[] = $state.raw([])
 
@@ -65,8 +73,25 @@ export class KeyboardResource<S, T, P> {
     }
   }
 
-  async set(params: P) {
+  set(params: P, groupStep?: HistoryStep) {
     const source = this.#options.source()
+    const change = this.#createChange(source, params)
+    if (change) this.#history.record(source, change, groupStep)
+    return this.#write(source, params, change)
+  }
+
+  #createChange(source: S, params: P) {
+    if (this.current === undefined) return undefined
+    const inverse = this.#options.invert(this.current, params)
+    if (deepEqual(inverse, params)) return undefined
+    const change: HistoryChange = {
+      undo: () => this.#write(source, inverse, change),
+      redo: () => this.#write(source, params, change),
+    }
+    return change
+  }
+
+  async #write(source: S, params: P, change: HistoryChange | undefined) {
     const pendingUpdate = { source, params }
     this.#pendingUpdates = [...this.#pendingUpdates, pendingUpdate]
 
@@ -74,6 +99,7 @@ export class KeyboardResource<S, T, P> {
       await this.#options.set(source, params)
     } catch (err) {
       this.#removePendingUpdate(pendingUpdate)
+      if (change) this.#history.removeChange(change)
       showKeyboardError(err)
       if (this.#options.source() === source) void this.refetch()
       return false

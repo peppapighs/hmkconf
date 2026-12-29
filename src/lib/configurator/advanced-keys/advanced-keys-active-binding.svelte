@@ -16,8 +16,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import SquarePenIcon from "@lucide/svelte/icons/square-pen"
   import TrashIcon from "@lucide/svelte/icons/trash"
+  import IconButton from "#lib/components/icon-button.svelte"
   import * as KeycodeButton from "#lib/components/keycode-button/index.js"
-  import { Button } from "#lib/components/ui/button/index.js"
   import {
     HMK_AKType,
     type HMK_AdvancedKey,
@@ -127,23 +127,20 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     {/if}
   </div>
   <div class="flex shrink-0 items-center gap-2 p-2">
-    <Button
+    <IconButton
+      label="Edit"
       onclick={() => {
         advancedKeysState.setLayer(layer)
         advancedKeysState.setIndex(index)
       }}
-      size="icon"
-      variant="outline"
     >
       <SquarePenIcon />
-      <span class="sr-only">Edit</span>
-    </Button>
+    </IconButton>
     <AdvancedKeysDeleteDialog {index} {advancedKey}>
       {#snippet child({ props })}
-        <Button size="icon" variant="outline" {...props}>
+        <IconButton label="Delete" {...props}>
           <TrashIcon />
-          <span class="sr-only">Delete</span>
-        </Button>
+        </IconButton>
       {/snippet}
     </AdvancedKeysDeleteDialog>
   </div>

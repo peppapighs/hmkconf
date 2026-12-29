@@ -14,6 +14,7 @@
  */
 
 import { keyboardContext } from "#lib/keyboard/index.js"
+import { HMK_AKType } from "#lib/libhmk/advanced-keys.js"
 import type { HMK_AnalogInfo } from "#lib/libhmk/commands/index.js"
 import type {
   DuplicateProfileParams,
@@ -33,6 +34,7 @@ import { toast } from "svelte-sonner"
 import { advancedKeysStateContext } from "../advanced-keys/context.svelte"
 import { showKeyboardError } from "../errors"
 import { globalStateContext } from "./global.svelte"
+import { historyContext } from "./history.svelte"
 import { KeyboardResource } from "./keyboard-resource.svelte"
 import { poll } from "./poll.svelte"
 
@@ -46,10 +48,18 @@ function updateArray<T>(
   return current.toSpliced(offset, data.length, ...data)
 }
 
+function invertArray<T>(
+  current: T[],
+  { offset, data }: { offset: number; data: T[] },
+) {
+  return { offset, data: current.slice(offset, offset + data.length) }
+}
+
 export class KeyboardData {
   #keyboard = keyboardContext.get()
   #globalState = globalStateContext.get()
   #advancedKeysState = advancedKeysStateContext.get()
+  #history = historyContext.get()
 
   currentProfile = $state.raw(this.#keyboard.initialProfile)
   analogInfo: HMK_AnalogInfo[] | undefined = $state.raw()
@@ -60,12 +70,14 @@ export class KeyboardData {
     set: (_, params: SetCalibrationParams) =>
       this.#keyboard.setCalibration(params),
     update: (_, { data }) => data,
+    invert: (data) => ({ data }),
   })
   options = new KeyboardResource({
     source: () => null,
     get: () => this.#keyboard.getOptions(),
     set: (_, params: SetOptionsParams) => this.#keyboard.setOptions(params),
     update: (_, { data }) => data,
+    invert: (data) => ({ data }),
   })
   keymap = new KeyboardResource({
     source: () => this.#globalState.profile,
@@ -74,6 +86,10 @@ export class KeyboardData {
       this.#keyboard.setKeymap({ ...params, profile }),
     update: (current, params) =>
       current.with(params.layer, updateArray(current[params.layer], params)),
+    invert: (current, params) => ({
+      layer: params.layer,
+      ...invertArray(current[params.layer], params),
+    }),
   })
   actuationMap = new KeyboardResource({
     source: () => this.#globalState.profile,
@@ -81,6 +97,7 @@ export class KeyboardData {
     set: (profile, params: Omit<SetActuationMapParams, "profile">) =>
       this.#keyboard.setActuationMap({ ...params, profile }),
     update: updateArray,
+    invert: invertArray,
   })
   advancedKeys = new KeyboardResource({
     source: () => this.#globalState.profile,
@@ -88,6 +105,7 @@ export class KeyboardData {
     set: (profile, params: Omit<SetAdvancedKeysParams, "profile">) =>
       this.#keyboard.setAdvancedKeys({ ...params, profile }),
     update: updateArray,
+    invert: invertArray,
   })
   macros = new KeyboardResource({
     source: () => this.#globalState.profile,
@@ -95,6 +113,7 @@ export class KeyboardData {
     set: (profile, params: Omit<SetMacrosParams, "profile">) =>
       this.#keyboard.setMacros({ ...params, profile }),
     update: updateArray,
+    invert: invertArray,
   })
   gamepadButtons = new KeyboardResource({
     source: () => this.#globalState.profile,
@@ -102,6 +121,7 @@ export class KeyboardData {
     set: (profile, params: Omit<SetGamepadButtonsParams, "profile">) =>
       this.#keyboard.setGamepadButtons({ ...params, profile }),
     update: updateArray,
+    invert: invertArray,
   })
   gamepadOptions = new KeyboardResource({
     source: () => this.#globalState.profile,
@@ -109,6 +129,7 @@ export class KeyboardData {
     set: (profile, params: Omit<SetGamepadOptionsParams, "profile">) =>
       this.#keyboard.setGamepadOptions({ ...params, profile }),
     update: (_, { data }) => data,
+    invert: (data) => ({ data }),
   })
   tickRate = new KeyboardResource({
     source: () => this.#globalState.profile,
@@ -116,6 +137,7 @@ export class KeyboardData {
     set: (profile, params: Omit<SetTickRateParams, "profile">) =>
       this.#keyboard.setTickRate({ ...params, profile }),
     update: (_, { data }) => data,
+    invert: (data) => ({ data }),
   })
 
   constructor() {
@@ -137,8 +159,22 @@ export class KeyboardData {
     )
   }
 
+  async undo() {
+    const task = this.#history.undo()
+    this.#closeEmptyAdvancedKey()
+    await task
+    this.#closeEmptyAdvancedKey()
+  }
+  async redo() {
+    const task = this.#history.redo()
+    this.#closeEmptyAdvancedKey()
+    await task
+    this.#closeEmptyAdvancedKey()
+  }
+
   async factoryReset() {
     await this.#run(() => this.#keyboard.factoryReset())
+    this.#history.clear()
     void this.calibration.refetch()
     void this.options.refetch()
     this.refetchProfile(this.#globalState.profile)
@@ -161,6 +197,7 @@ export class KeyboardData {
   }
 
   refetchProfile(profile: number) {
+    this.#history.removeProfile(profile)
     if (this.#globalState.profile !== profile) return
     this.#advancedKeysState.setIndex(null)
     void this.keymap.refetch()
@@ -170,6 +207,15 @@ export class KeyboardData {
     void this.gamepadButtons.refetch()
     void this.gamepadOptions.refetch()
     void this.tickRate.refetch()
+  }
+
+  #closeEmptyAdvancedKey() {
+    const { index } = this.#advancedKeysState
+    if (index === null) return
+    const { type } = this.advancedKeys.current?.[index].action ?? {}
+    if (type === undefined || type === HMK_AKType.NONE) {
+      this.#advancedKeysState.setIndex(null)
+    }
   }
 
   async #run(task: () => Promise<void>) {

@@ -31,6 +31,7 @@ import {
 } from "../remap/context.svelte"
 import { DisplayLayout, displayLayoutContext } from "./display-layout.svelte"
 import { ConfiguratorGlobalState, globalStateContext } from "./global.svelte"
+import { ConfiguratorHistory, historyContext } from "./history.svelte"
 import { KeyboardData, keyboardDataContext } from "./keyboard-data.svelte"
 import { setConfiguratorPersistedState } from "./persisted"
 
@@ -42,5 +43,6 @@ export function setConfiguratorStateContext() {
   globalStateContext.set(new ConfiguratorGlobalState())
   setConfiguratorPersistedState()
   displayLayoutContext.set(new DisplayLayout())
+  historyContext.set(new ConfiguratorHistory())
   keyboardDataContext.set(new KeyboardData())
 }

@@ -19,10 +19,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Button } from "#lib/components/ui/button/index.js"
   import * as Empty from "#lib/components/ui/empty/index.js"
   import * as Tabs from "#lib/components/ui/tabs/index.js"
+  import { advancedKeysStateContext } from "#lib/configurator/advanced-keys/context.svelte.js"
   import {
     findEmptyMacroNode,
     getMacroSequence,
   } from "#lib/configurator/advanced-keys/metadata.js"
+  import { historyContext } from "#lib/configurator/state/history.svelte.js"
   import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
   import type { HMK_AKMacro } from "#lib/libhmk/advanced-keys.js"
   import { Keycode } from "#lib/libhmk/keycodes.js"
@@ -33,25 +35,25 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { configMenuStateContext } from "../context.svelte"
   import KeyTesterTab from "../key-tester-tab.svelte"
   import TickRateSlider from "../tick-rate-slider.svelte"
-  import {
-    MacroConfigMenuState,
-    macroConfigMenuStateContext,
-  } from "./context.svelte"
   import MacroBindingsTab from "./macro-bindings-tab.svelte"
   import MacroNode from "./macro-node.svelte"
 
-  const macroConfigMenuState = macroConfigMenuStateContext.set(
-    new MacroConfigMenuState(),
-  )
-
+  const advancedKeysState = advancedKeysStateContext.get()
   const configMenuState = configMenuStateContext.get()
   const action = $derived(configMenuState.advancedKey.action as HMK_AKMacro)
   const { advancedKeys, macros } = $derived(configMenuState)
-  const { macroNodeId } = $derived(macroConfigMenuState)
   const keyboardData = keyboardDataContext.get()
+  const history = historyContext.get()
 
   const macroSequence = $derived(getMacroSequence(macros, action.head))
   const emptyMacroNode = $derived(findEmptyMacroNode(macros, advancedKeys))
+
+  const binding = $derived(
+    advancedKeysState.binding !== null &&
+      macroSequence.includes(advancedKeysState.binding)
+      ? advancedKeysState.binding
+      : null,
+  )
 
   let isAdding = $state(false)
 
@@ -64,33 +66,37 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     const tail = macroSequence.at(-1)
     const tailNode = tail === undefined ? undefined : macros[tail]
 
-    const isSuccessful = await keyboardData.macros.set({
-      offset: head,
-      data: [
+    await history.group(async (step) => {
+      const isSuccessful = await keyboardData.macros.set(
         {
-          keycode: Keycode.KC_NO,
-          action: HMK_MacroAction.TAP,
-          delay: 0,
-          next: HMK_MACRO_NODE_NONE,
+          offset: head,
+          data: [
+            {
+              keycode: Keycode.KC_NO,
+              action: HMK_MacroAction.TAP,
+              delay: 0,
+              next: HMK_MACRO_NODE_NONE,
+            },
+          ],
         },
-      ],
-    })
-    if (isSuccessful) {
+        step,
+      )
+      if (!isSuccessful) return
       if (tail === undefined || !tailNode) {
-        await configMenuState.updateAction(newAction)
+        await configMenuState.updateAction(newAction, step)
       } else {
-        await keyboardData.macros.set({
-          offset: tail,
-          data: [{ ...tailNode, next: head }],
-        })
+        await keyboardData.macros.set(
+          { offset: tail, data: [{ ...tailNode, next: head }] },
+          step,
+        )
       }
-    }
+    })
 
     isAdding = false
   }
 </script>
 
-<BindingsPanel onDeselect={() => (macroConfigMenuState.macroNodeId = null)}>
+<BindingsPanel>
   <div class="grid text-sm">
     <span class="font-medium">Configure Macro Actions</span>
     <span class="text-muted-foreground">
@@ -119,8 +125,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     {:else}
       <ToggleGroup.Root
         bind:value={
-          () => stringNullable(macroNodeId),
-          (v) => (macroConfigMenuState.macroNodeId = numberNullable(v))
+          () => stringNullable(binding),
+          (v) => (advancedKeysState.binding = numberNullable(v))
         }
         class="grid grid-flow-row auto-rows-[1fr] gap-2"
         type="single"
@@ -145,7 +151,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     <div class="p-2">
       <Tabs.Content value="bindings">
         {#snippet child({ props })}
-          <MacroBindingsTab {...props} />
+          <MacroBindingsTab {binding} {...props} />
         {/snippet}
       </Tabs.Content>
       <Tabs.Content value="advanced">

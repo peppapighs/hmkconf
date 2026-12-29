@@ -15,26 +15,26 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
   import KeycodeAccordion from "#lib/components/keycode-accordion.svelte"
+  import { advancedKeysStateContext } from "#lib/configurator/advanced-keys/context.svelte.js"
   import type { HMK_AKToggle } from "#lib/libhmk/advanced-keys.js"
   import type { ComponentProps } from "svelte"
   import { configMenuStateContext } from "../context.svelte"
-  import { toggleConfigMenuStateContext } from "./context.svelte"
 
   const props: ComponentProps<typeof KeycodeAccordion> = $props()
 
   const configMenuState = configMenuStateContext.get()
   const action = $derived(configMenuState.advancedKey.action as HMK_AKToggle)
 
-  const toggleConfigMenuState = toggleConfigMenuStateContext.get()
-  const { bindingSelected } = $derived(toggleConfigMenuState)
+  const advancedKeysState = advancedKeysStateContext.get()
+  const { binding } = $derived(advancedKeysState)
 </script>
 
 <KeycodeAccordion
-  disabled={!bindingSelected}
+  disabled={binding === null}
   onKeycodeSelected={(keycode) => {
-    if (!bindingSelected) return
+    if (binding === null) return
     void configMenuState.updateAction({ ...action, keycode })
-    toggleConfigMenuState.bindingSelected = false
+    advancedKeysState.binding = null
   }}
   {...props}
 />

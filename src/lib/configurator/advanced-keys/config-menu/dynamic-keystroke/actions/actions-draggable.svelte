@@ -68,6 +68,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   const onmousedown = () => {
     isDragging = true
+    dksActionsState.isDragging = true
     updateCurrentBitmap()
   }
 
@@ -80,6 +81,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const onmouseup = () => {
     if (!isDragging) return
     isDragging = false
+    dksActionsState.isDragging = false
     draggableLeft = 0
     updateBitmap(currentBitmap)
   }
