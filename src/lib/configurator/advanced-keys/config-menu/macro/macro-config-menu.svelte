@@ -51,6 +51,42 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   const macroSequence = $derived(getMacroSequence(macros, action.head))
   const emptyMacroNode = $derived(findEmptyMacroNode(macros, advancedKeys))
+
+  let isAdding = $state(false)
+
+  const addMacroNode = async () => {
+    if (emptyMacroNode === null || isAdding) return
+    isAdding = true
+
+    const head = emptyMacroNode
+    const newAction = { ...action, head }
+    const tail = macroSequence.at(-1)
+    const tailNode = tail === undefined ? undefined : macros[tail]
+
+    const isSuccessful = await keyboardData.macros.set({
+      offset: head,
+      data: [
+        {
+          keycode: Keycode.KC_NO,
+          action: HMK_MacroAction.TAP,
+          delay: 0,
+          next: HMK_MACRO_NODE_NONE,
+        },
+      ],
+    })
+    if (isSuccessful) {
+      if (tail === undefined || !tailNode) {
+        await configMenuState.updateAction(newAction)
+      } else {
+        await keyboardData.macros.set({
+          offset: tail,
+          data: [{ ...tailNode, next: head }],
+        })
+      }
+    }
+
+    isAdding = false
+  }
 </script>
 
 <FixedScrollArea class="flex flex-col gap-4 p-4 pt-0">
@@ -64,34 +100,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   <div class="flex flex-col gap-4">
     <div class="flex justify-end">
       <Button
-        disabled={emptyMacroNode === null}
-        onclick={async () => {
-          if (emptyMacroNode === null) return
-          const isSuccessful = await keyboardData.macros.set({
-            offset: emptyMacroNode,
-            data: [
-              {
-                keycode: Keycode.KC_NO,
-                action: HMK_MacroAction.TAP,
-                delay: 0,
-                next: HMK_MACRO_NODE_NONE,
-              },
-            ],
-          })
-          if (!isSuccessful) return
-          if (macroSequence.length === 0) {
-            await configMenuState.updateAction({
-              ...action,
-              head: emptyMacroNode,
-            })
-          } else {
-            const tail = macroSequence[macroSequence.length - 1]
-            await keyboardData.macros.set({
-              offset: tail,
-              data: [{ ...macros[tail], next: emptyMacroNode }],
-            })
-          }
-        }}
+        disabled={emptyMacroNode === null || isAdding}
+        onclick={addMacroNode}
         size="sm"
         variant="outline"
       >

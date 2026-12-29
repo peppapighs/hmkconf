@@ -104,9 +104,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           }
           break
         case "subtract":
-          if (intersect === previousSelections.has(index)) {
+          if (intersect) {
             selections.delete(index)
-          } else {
+          } else if (previousSelections.has(index)) {
             selections.add(index)
           }
           break

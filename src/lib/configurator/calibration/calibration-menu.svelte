@@ -112,7 +112,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     </div>
   </FixedScrollArea>
   <FixedScrollArea class="flex flex-col gap-4 p-4">
-    <KeyTester.Root>
+    <KeyTester.Root class="flex flex-col gap-4">
       <div class="flex flex-col gap-2">
         <div class="text-sm font-medium">Pressed Keys</div>
         <KeyTester.Press class="h-32 w-full" />

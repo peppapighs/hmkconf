@@ -35,23 +35,33 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const { current: options } = $derived(keyboardData.gamepadOptions)
 
   let isDragging = $state(false)
+  let isMoved = false
   let tooltipOpen = $state(false)
 
   const onmousemove = (e: MouseEvent) => {
     if (!isDragging) return
-    analogCurveState.viewCurve[index] = {
-      x: clamp(viewCurve[index].x + e.movementX, [
+    const { x, y } = viewCurve[index]
+    const point = {
+      x: clamp(x + e.movementX, [
         viewCurve[index - 1]?.x ?? 0,
         viewCurve[index + 1]?.x ?? CURVE_VIEW_WIDTH,
       ]),
-      y: clamp(viewCurve[index].y + e.movementY, [0, CURVE_VIEW_HEIGHT]),
+      y: clamp(y + e.movementY, [0, CURVE_VIEW_HEIGHT]),
     }
+    if (point.x === x && point.y === y) return
+    analogCurveState.viewCurve[index] = point
+    isMoved = true
+  }
+
+  const onmousedown = () => {
+    isDragging = true
+    isMoved = false
   }
 
   const onmouseup = () => {
     if (!isDragging) return
     isDragging = false
-    if (options) {
+    if (options && isMoved) {
       keyboardData.gamepadOptions.set({ data: { ...options, analogCurve } })
     }
   }
@@ -68,7 +78,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   >
     <div
       class="size-full rounded-full bg-primary shadow-xs"
-      onmousedown={() => (isDragging = true)}
+      {onmousedown}
       role="none"
     ></div>
   </Tooltip.Trigger>

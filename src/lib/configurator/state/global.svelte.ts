@@ -63,6 +63,12 @@ export class ConfiguratorGlobalState {
     this.#advancedKeysState.reset()
     this.#gamepadState.reset()
   }
+  clearKeys() {
+    this.#remapState.key = null
+    this.#performanceState.keys.clear()
+    this.#advancedKeysState.createClearKeys()
+    this.#gamepadState.key = null
+  }
 }
 
 export const globalStateContext = new Context<ConfiguratorGlobalState>(

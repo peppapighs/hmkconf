@@ -24,17 +24,38 @@ export class KeyTesterState {
     pressed: boolean
   }[] = $state([])
 
-  constructor() {
+  #focusVisible = false
+
+  constructor(ref: () => HTMLElement | null) {
+    useEventListener(
+      () => document.body,
+      "focusin",
+      (e) => {
+        this.#focusVisible =
+          e.target instanceof Element && e.target.matches(":focus-visible")
+      },
+    )
     useEventListener(
       () => document.body,
       "keydown",
-      (e) =>
-        !e.repeat &&
+      (e) => {
+        if (!ref()?.checkVisibility()) return
+        if (
+          (e.key === "Enter" || e.key === " ") &&
+          !this.#focusVisible &&
+          !document.activeElement?.closest("[role=dialog], [role=alertdialog]")
+        ) {
+          e.preventDefault()
+          e.stopPropagation()
+        }
+        if (e.repeat) return
         this.keyEvents.push({
           webCode: e.code,
           display: e.code === "" ? e.key : e.code,
           pressed: true,
-        }),
+        })
+      },
+      { capture: true },
     )
     useEventListener(
       () => document.body,
@@ -43,9 +64,8 @@ export class KeyTesterState {
         const index = this.keyEvents.findIndex(
           ({ webCode, pressed }) => webCode === e.code && pressed,
         )
-        if (index !== -1) {
-          this.keyEvents[index].pressed = false
-        }
+        if (index === -1) return
+        this.keyEvents[index].pressed = false
         setTimeout(() => {
           const index = this.keyEvents.findIndex(
             ({ webCode, pressed }) => webCode === e.code && !pressed,

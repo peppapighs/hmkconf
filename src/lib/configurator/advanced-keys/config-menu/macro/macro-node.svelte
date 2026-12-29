@@ -25,10 +25,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { Keycode } from "#lib/libhmk/keycodes.js"
   import { HMK_MAX_MACRO_DELAY } from "#lib/libhmk/macro.js"
   import { unitToStyle } from "#lib/ui.js"
-  import { cn, type WithoutChild } from "#lib/utils.js"
+  import { clamp, cn, type WithoutChild } from "#lib/utils.js"
   import { ToggleGroup } from "bits-ui"
   import type { HTMLAttributes } from "svelte/elements"
-  import z from "zod"
   import { configMenuStateContext } from "../context.svelte"
 
   const {
@@ -48,7 +47,19 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
   const macroNode = $derived(macros[macroNodeId])
 
-  const delaySchema = z.coerce.number().min(0).max(HMK_MAX_MACRO_DELAY)
+  const updateDelay = async (input: HTMLInputElement) => {
+    const { delay } = macroNode
+    const newDelay = Number.isNaN(input.valueAsNumber)
+      ? delay
+      : clamp(Math.round(input.valueAsNumber), [0, HMK_MAX_MACRO_DELAY])
+    input.value = String(newDelay)
+    if (newDelay === delay) return
+    const isSuccessful = await keyboardData.macros.set({
+      offset: macroNodeId,
+      data: [{ ...macroNode, delay: newDelay }],
+    })
+    if (!isSuccessful) input.value = String(delay)
+  }
 </script>
 
 <div
@@ -85,6 +96,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       bind:value={
         () => String(macroNode.action),
         (v) => {
+          if (v === "") return
           keyboardData.macros.set({
             offset: macroNodeId,
             data: [{ ...macroNode, action: Number(v) }],
@@ -104,20 +116,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     <span>Delay</span>
     <div class="flex items-center gap-2">
       <Input
-        bind:value={
-          () => String(macroNode.delay),
-          (v) => {
-            const result = delaySchema.safeParse(v)
-            if (result.success) {
-              keyboardData.macros.set({
-                offset: macroNodeId,
-                data: [{ ...macroNode, delay: result.data }],
-              })
-            }
-          }
-        }
-        type="number"
         class="w-36"
+        max={HMK_MAX_MACRO_DELAY}
+        min={0}
+        onchange={(e) => updateDelay(e.currentTarget)}
+        step={1}
+        type="number"
+        value={macroNode.delay}
       />
       <span>ms</span>
     </div>

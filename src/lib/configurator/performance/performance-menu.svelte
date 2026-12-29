@@ -48,14 +48,21 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     },
   )
 
-  const updateActuation = (f: (actuation: HMK_Actuation) => HMK_Actuation) =>
-    !disabled &&
-    setToIntervals(keys).map(([offset, len]) =>
+  const updateActuation = (
+    update: Partial<HMK_Actuation>,
+    filter: (actuation: HMK_Actuation) => boolean = () => true,
+  ) => {
+    if (!actuationMap) return
+    const filteredKeys = [...keys].filter((key) => filter(actuationMap[key]))
+    for (const [offset, len] of setToIntervals(new Set(filteredKeys))) {
       keyboardData.actuationMap.set({
         offset,
-        data: Array(len).fill(f(currentActuation)),
-      }),
-    )
+        data: actuationMap
+          .slice(offset, offset + len)
+          .map((actuation) => ({ ...actuation, ...update })),
+      })
+    }
+  }
 </script>
 
 <div class="grid size-full grid-cols-[minmax(0,1fr)_24rem]">
@@ -63,8 +70,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     <DistanceSlider
       bind:committed={
         () => currentActuation?.actuationPoint ?? DEFAULT_ACTUATION_POINT,
-        (v) =>
-          updateActuation((actuation) => ({ ...actuation, actuationPoint: v }))
+        (v) => updateActuation({ actuationPoint: v })
       }
       description={rtEnabled
         ? "Set the specific distance at which Rapid Trigger activates and deactivates."
@@ -75,7 +81,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     <DistanceSlider
       bind:committed={
         () => currentActuation?.rtDown ?? DEFAULT_RT_SENSITIVITY,
-        (v) => updateActuation((actuation) => ({ ...actuation, rtDown: v }))
+        (v) => updateActuation({ rtDown: v }, ({ rtDown }) => rtDown > 0)
       }
       description={separatedRT
         ? "Set the minimum distance change required for Rapid Trigger to register a key press."
@@ -89,7 +95,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       <DistanceSlider
         bind:committed={
           () => currentActuation?.rtUp ?? DEFAULT_RT_SENSITIVITY,
-          (v) => updateActuation((actuation) => ({ ...actuation, rtUp: v }))
+          (v) => updateActuation({ rtUp: v }, ({ rtUp }) => rtUp > 0)
         }
         description="Set the minimum distance change required for Rapid Trigger to register a key release."
         disabled={disabled || !rtEnabled}
@@ -102,12 +108,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       bind:checked={
         () => rtEnabled ?? false,
         (v) =>
-          updateActuation((actuation) => ({
-            ...actuation,
-            rtDown: v ? DEFAULT_RT_SENSITIVITY : 0,
-            rtUp: 0,
-            continuous: false,
-          }))
+          updateActuation(
+            {
+              rtDown: v ? DEFAULT_RT_SENSITIVITY : 0,
+              rtUp: 0,
+              continuous: false,
+            },
+            ({ rtDown }) => rtDown > 0 !== v,
+          )
       }
       description="Rapid Trigger registers key presses and releases based on changes in key distance rather than absolute position. It activates and deactivates at the actuation point."
       {disabled}
@@ -119,10 +127,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       bind:checked={
         () => separatedRT ?? false,
         (v) =>
-          updateActuation((actuation) => ({
-            ...actuation,
-            rtUp: v ? DEFAULT_RT_SENSITIVITY : 0,
-          }))
+          updateActuation(
+            { rtUp: v ? DEFAULT_RT_SENSITIVITY : 0 },
+            ({ rtDown, rtUp }) => rtDown > 0 && rtUp > 0 !== v,
+          )
       }
       description="Configure sensitivity for key presses and releases independently."
       disabled={disabled || !rtEnabled}
@@ -133,10 +141,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       bind:checked={
         () => currentActuation?.continuous ?? false,
         (v) =>
-          updateActuation((actuation) => ({
-            ...actuation,
-            continuous: v,
-          }))
+          updateActuation(
+            { continuous: v },
+            ({ rtDown, continuous }) => rtDown > 0 && continuous !== v,
+          )
       }
       description="Deactivates Rapid Trigger only when the key is fully released, instead of at the actuation point."
       disabled={disabled || !rtEnabled}

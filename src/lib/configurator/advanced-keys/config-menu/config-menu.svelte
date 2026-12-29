@@ -16,13 +16,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import { Button } from "#lib/components/ui/button/index.js"
   import { keyboardDataContext } from "#lib/configurator/state/keyboard-data.svelte.js"
-  import { keyboardContext } from "#lib/keyboard/index.js"
   import AdvancedKeysDeleteDialog from "../advanced-keys-delete-dialog.svelte"
   import { advancedKeysStateContext } from "../context.svelte"
   import { getAdvancedKeyMetadata } from "../metadata"
   import ConfigMenuContent from "./config-menu-content.svelte"
 
-  const { version } = keyboardContext.get()
   const advancedKeysState = advancedKeysStateContext.get()
   const { index } = $derived(advancedKeysState)
 
@@ -41,7 +39,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   <div class="flex size-full flex-col">
     <div class="flex items-center justify-between gap-4 p-4">
       <div class="font-semibold">
-        {getAdvancedKeyMetadata(version).title}
+        {getAdvancedKeyMetadata(advancedKeys[index!].action.type).title}
       </div>
       <div class="flex items-center gap-2">
         <AdvancedKeysDeleteDialog

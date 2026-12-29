@@ -14,12 +14,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-  import type { Snippet } from "svelte"
+  import type { HTMLAttributes } from "svelte/elements"
   import { KeyTesterState, keyTesterStateContext } from "./context.svelte"
 
-  const { children }: { children?: Snippet } = $props()
+  const { children, ...props }: HTMLAttributes<HTMLDivElement> = $props()
 
-  keyTesterStateContext.set(new KeyTesterState())
+  let ref: HTMLElement | null = $state(null)
+
+  keyTesterStateContext.set(new KeyTesterState(() => ref))
 </script>
 
-{@render children?.()}
+<div bind:this={ref} {...props}>
+  {@render children?.()}
+</div>

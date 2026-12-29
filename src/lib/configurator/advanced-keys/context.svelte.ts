@@ -50,6 +50,10 @@ export class ConfiguratorAdvancedKeysState {
     this.create = null
     this.index = null
   }
+  createClearKeys() {
+    if (!this.create) return
+    this.createOpen(this.create.type)
+  }
   createSetKeyIndex(index: number) {
     if (!this.create) return
     this.create.keyIndex = index

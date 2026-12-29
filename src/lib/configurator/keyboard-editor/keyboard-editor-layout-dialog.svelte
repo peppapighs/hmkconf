@@ -21,11 +21,19 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import * as Popover from "#lib/components/ui/popover/index.js"
   import * as Select from "#lib/components/ui/select/index.js"
   import { keyboardContext } from "#lib/keyboard/index.js"
+  import { globalStateContext } from "../state/global.svelte"
   import { persistedStateContext } from "../state/persisted"
 
+  const globalState = globalStateContext.get()
   const persistedState = persistedStateContext.get()
   const { layoutOptions } = $derived(persistedState.current)
   const { labels } = keyboardContext.get().metadata.layout
+
+  const setLayoutOption = (index: number, option: number) => {
+    if (layoutOptions[index] === option) return
+    persistedState.current.layoutOptions[index] = option
+    globalState.clearKeys()
+  }
 </script>
 
 <Popover.Root>
@@ -38,8 +46,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       {#if typeof label === "string"}
         <Switch
           bind:checked={
-            () => layoutOptions[i] === 1,
-            (v) => (persistedState.current.layoutOptions[i] = v ? 1 : 0)
+            () => layoutOptions[i] === 1, (v) => setLayoutOption(i, v ? 1 : 0)
           }
           id={label}
           title={label}
@@ -52,7 +59,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
           <Select.Root
             bind:value={
               () => String(layoutOptions[i]),
-              (v) => (persistedState.current.layoutOptions[i] = Number(v))
+              (v) => setLayoutOption(i, Number(v))
             }
             type="single"
           >
