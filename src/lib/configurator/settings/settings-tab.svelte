@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import { keyboardContext } from "#lib/keyboard/index.js"
   import { isFeatureAvailable } from "#lib/libhmk/index.js"
   import { cn, type WithoutChildren } from "#lib/utils.js"
+  import { goto } from "$app/navigation"
   import type { HTMLAttributes } from "svelte/elements"
   import { showKeyboardError } from "../errors"
   import { keyboardDataContext } from "../state/keyboard-data.svelte"
@@ -34,11 +35,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   const {
     demo,
     version,
-    metadata: { usbHighSpeed },
+    metadata: { name, vendorId, productId, numKeys, usbHighSpeed },
   } = keyboard
 
   const keyboardData = keyboardDataContext.get()
   const { current: options } = $derived(keyboardData.options)
+
+  let isFlashing = $state(false)
 
   const handleRestart = async (restart: () => Promise<void>) => {
     try {
@@ -46,6 +49,19 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     } catch (err) {
       showKeyboardError(err)
     }
+  }
+
+  const handleFlash = async () => {
+    if (isFlashing) return
+    isFlashing = true
+    await handleRestart(async () => {
+      await keyboard.bootloader()
+      await goto("/firmware", {
+        state: { keyboard: { name, vendorId, productId, numKeys } },
+        persistState: true,
+      })
+    })
+    isFlashing = false
   }
 </script>
 
@@ -109,6 +125,25 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     </div>
     <div class="flex flex-col gap-2">
       <div class="grid text-sm text-wrap">
+        <span class="font-semibold">Flash Firmware</span>
+        <span class="text-muted-foreground">
+          The keyboard will restart and enter bootloader mode, then you can
+          select the firmware file. Please export your profiles first.
+        </span>
+      </div>
+      <div>
+        <Button
+          disabled={demo || isFlashing}
+          onclick={handleFlash}
+          size="sm"
+          variant="outline"
+        >
+          Flash Firmware
+        </Button>
+      </div>
+    </div>
+    <div class="flex flex-col gap-2">
+      <div class="grid text-sm text-wrap">
         <span class="font-semibold">Factory Reset</span>
         <span class="text-muted-foreground">
           Revert the keyboard to its factory settings defined by the firmware.
@@ -117,14 +152,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
       </div>
       <div>
         <Dialog.Root>
-          <Dialog.Trigger>
+          <Dialog.Trigger disabled={demo}>
             {#snippet child({ props })}
-              <Button
-                disabled={demo}
-                size="sm"
-                variant="destructive"
-                {...props}
-              >
+              <Button size="sm" variant="destructive" {...props}>
                 Factory Reset
               </Button>
             {/snippet}

@@ -17,4 +17,11 @@ import z from "zod"
 
 export const uint8Schema = z.int().min(0x00).max(0xff)
 export const uint16Schema = z.int().min(0x00).max(0xffff)
+export const uint16HexSchema = z.union([
+  uint16Schema,
+  z
+    .string()
+    .regex(/0x[0-9a-fA-F]{4}/)
+    .transform((val) => parseInt(val, 16)),
+])
 export const uint32Schema = z.int().min(0x00).max(0xffffffff)

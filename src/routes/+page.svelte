@@ -170,6 +170,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
             <ShapesIcon /> Try Demo
           </Button>
         </div>
+        <p class="mt-4 text-sm text-muted-foreground">
+          Need to install or update firmware?
+          <a
+            class="font-medium text-primary underline underline-offset-4"
+            href="/firmware"
+          >
+            Flash Firmware
+          </a>
+        </p>
       </div>
       <div class="mt-16 grid place-items-center">
         <div class="overflow-hidden rounded-xl border shadow-md">

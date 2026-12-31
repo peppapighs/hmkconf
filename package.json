@@ -26,6 +26,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/w3c-web-hid": "^1.0.7",
+    "@types/w3c-web-usb": "^1.0.14",
     "bits-ui": "^2.24.4",
     "clsx": "^2.1.1",
     "eslint": "^10.17.0",

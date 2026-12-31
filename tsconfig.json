@@ -3,7 +3,7 @@
   "compilerOptions": {
     "sourceMap": true,
     "strict": true,
-    "types": ["$app/types", "w3c-web-hid"]
+    "types": ["$app/types", "w3c-web-hid", "w3c-web-usb"]
   },
   "include": ["src", "vite.config.ts"]
 }

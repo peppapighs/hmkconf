@@ -13,7 +13,7 @@
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { uint8Schema, uint16Schema } from "#lib/integer-schema.js"
+import { uint8Schema, uint16HexSchema } from "#lib/integer-schema.js"
 import z from "zod"
 import {
   HMK_MAX_NUM_ADVANCED_KEYS,
@@ -24,14 +24,6 @@ import {
   HMK_MAX_NUM_PROFILES,
 } from "."
 import { Keycode, MO, PF } from "./keycodes"
-
-const uint16HexSchema = z.union([
-  uint16Schema,
-  z
-    .string()
-    .regex(/0x[0-9a-fA-F]{4}/)
-    .transform((val) => parseInt(val, 16)),
-])
 
 const keycodeSchema = z.union([
   uint8Schema,
